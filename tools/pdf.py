@@ -94,7 +94,7 @@ def sayfa(govde, ad):
 
 def kapak(alt, acik):
     return ('<div class="kapak"><div class="ust">ATAKAN ÜÇLER</div><h1>Python Usta</h1><p>%s</p><div class="kod">print("Merhaba, Python!")<br>for adim in range(1, 47):<br>&nbsp;&nbsp;&nbsp;&nbsp;ogren(adim)</div><div class="yazar">%s</div></div>' % (alt, acik) +
-            '<div class="kunye"><b>Python Usta — Python Eğitim Kitabı</b><br>Yazan: Atakan Üçler<br>© 2026 Atakan Üçler. Tüm hakları saklıdır. Yazarın yazılı izni olmadan çoğaltılamaz, dağıtılamaz.<br>Kod örneklerinin “Ekranda” çıktıları, kodlar gerçekten çalıştırılarak üretilmiştir (Python 3.13).<br>Uygulama %s ile aynı içerik.</div>' % SURUM)
+            '<div class="kunye"><b>Python Usta — Python Eğitim Kitabı</b><br>Yazan: Atakan Üçler<br>© 2026 Atakan Üçler. Tüm hakları saklıdır. Yazarın yazılı izni olmadan çoğaltılamaz, dağıtılamaz.<br>Kod örneklerinin “Ekranda” çıktıları, kodlar gerçekten çalıştırılarak üretilmiştir (Python 3.13).<br>Kodları bu PDF’ten kopyalamayın: PDF’ten kopyalanan metinde satır başı boşlukları (girintiler) ve boş satırlar kaybolabilir; Python kodu girintisiz çalışmaz. Kodu kendiniz yazın ya da sitedeki <b>Kopyala</b> düğmesini kullanın.<br>Uygulama %s ile aynı içerik.</div>' % SURUM)
 def foy_html(x, L):
     return '<section class="foy" id="foy%d"><div class="foyb"><small>ATÖLYE FÖYÜ %d · DERS %s · %d DK</small><h2 style="string-set:alt \'Atölye Föyü %d\'">%s</h2></div>%s</section>' % (x['foy'], x['foy'], x['num'], x.get('foy_min', 30), x['foy'], x['foy_title'], temiz(x['foy_html']))
 def coz_html(x):
@@ -102,38 +102,44 @@ def coz_html(x):
 
 PR = {}
 for s in D['practice']: PR.setdefault(s['lesson'], []).append(s)
-# ───────── kitap ─────────
-b = kapak('Python Eğitim Kitabı — sıfırdan projeye: %d seviye, %d ders, %d atölye föyü, %d alıştırma.' % (len(D['levels']), sum(len(L['lessons']) for L in D['levels']), sum(1 for L in D['levels'] for x in L['lessons'] if x.get('foy')), sum(len(s['items']) for s in D['practice'])), 'Atakan Üçler · 2026')
-ic = '<div class="icd"><h2>İçindekiler</h2>'
-for L in D['levels']:
-    ic += '<div class="sv" style="background:%s">Seviye %d — %s</div>' % (L['color'], L['n'], L['name'])
-    for x in L['lessons']: ic += '<a href="#d%s">%s &nbsp;%s</a>' % (x['num'].replace('.', '-'), x['num'], x['title'])
-    ic += '<a href="#sinav%d">Seviye %d sınavı</a>' % (L['n'], L['n'])
-ic += '<div class="sv" style="background:#334">Ekler</div><a href="#ak">Alıştırma cevapları</a><a href="#sk">Sınav cevap anahtarı</a>' + ''.join('<a href="#%s">%s</a>' % (e['id'], e['title']) for e in D.get('ekler', [])) + '</div>'
-b += ic
-ak = ''; sk = ''
-for L in D['levels']:
-    b += '<section class="sev"><div class="no" style="color:%s">%d</div><h1>%s</h1><p>%s</p><ol start="1">%s</ol></section>' % (L['color'], L['n'], L['name'], L['desc'], ''.join('<li value="%d">%s &nbsp;%s</li>' % (i + 1, x['num'], x['title']) for i, x in enumerate(L['lessons'])))
-    for x in L['lessons']:
-        k = x['num'].replace('.', '-')
-        b += '<section class="ders" id="d%s"><span class="et" style="background:%s">SEVİYE %d · DERS %s</span><h1>%s</h1>%s' % (k, L['color'], L['n'], x['num'], x['title'], temiz(x['html']))
-        if x.get('ex'): b += '<div class="bolum">İkinci örnek — %s</div>%s' % (x['ex_title'], temiz(x['ex']))
-        for s in PR.get(x['num'], []):
-            b += '<div class="bolum">Alıştırmalar — %s</div><p>%s Cevaplar kitabın sonunda.</p>' % (s['title'], s['intro'])
-            cv = []
-            for i, it in enumerate(s['items'], 1):
-                b += '<div class="als"><span class="no">%d.</span>%s<div class="cv">%s</div></div>' % (i, temiz(it['q']), ' &nbsp; '.join('%s: ………………' % f[0] for f in it['f']))
-                cv.append('<b>%d.</b> %s' % (i, '; '.join(E(str(f[1][0])) for f in it['f'])))
-            ak += '<p><b>Ders %s · %s</b> — %s</p>' % (x['num'], s['title'], ' &nbsp; '.join(cv))
-        o = D['odev'].get(x['num'])
-        if o: b += '<div class="bolum">Ödevler</div><ol class="num odev">%s</ol><p style="font-size:9pt;color:#556;break-before:avoid">Teslim: %s</p>' % (''.join('<li>%s</li>' % g for g in o['g']), o['t'])
-        b += '</section>'
-        if x.get('foy'): b += foy_html(x, L) + coz_html(x)
-    b += '<section class="ders" id="sinav%d"><span class="et" style="background:%s">SEVİYE %d</span><h1>Seviye %d Sınavı</h1>%s</section>' % (L['n'], L['color'], L['n'], L['n'], temiz(L['exam'], cevap=False))
-    sk += '<p><b>Seviye %d:</b> %s</p>' % (L['n'], ' &nbsp; '.join('%d-%s' % (i + 1, a) for i, a in enumerate(re.findall(r'class="quiz" data-a="(.)"', L['exam']))))
-b += '<section class="ders" id="ak"><h1>Alıştırma Cevapları</h1><div class="ak">%s</div></section><section class="ders" id="sk"><h1>Sınav Cevap Anahtarı</h1>%s<p>Bölüm B görevleri öğretmen tarafından değerlendirilir.</p></section>' % (ak, sk)
-b += ''.join('<section class="ders" id="%s"><span class="et" style="background:#334">EK</span><h1>%s</h1>%s</section>' % (e['id'], e['title'], temiz(e['html'])) for e in D.get('ekler', []))
-if '--foy' not in sys.argv: sayfa(b, 'Python-Usta-Egitim-Kitabi')
+# ───────── kitap (öğrenci sürümünde föy çözümleri, cevap anahtarları, öğretmen ekleri ve Flowgorithm cevapları yok) ─────────
+def kitap(ogrenci=False):
+    EK = [e for e in D.get('ekler', []) if not (ogrenci and e['title'].startswith('Öğretmen için'))]
+    t = (lambda h: re.sub(r'<details class="kkq fgd">.*?</details>', '', h, flags=re.S)) if ogrenci else (lambda h: h)
+    b = kapak(('Öğrenci kitabı — ' if ogrenci else '') + 'Python Eğitim Kitabı — sıfırdan projeye: %d seviye, %d ders, %d atölye föyü, %d alıştırma.' % (len(D['levels']), sum(len(L['lessons']) for L in D['levels']), sum(1 for L in D['levels'] for x in L['lessons'] if x.get('foy')), sum(len(s['items']) for s in D['practice'])), 'Atakan Üçler · 2026')
+    ic = '<div class="icd"><h2>İçindekiler</h2>'
+    for L in D['levels']:
+        ic += '<div class="sv" style="background:%s">Seviye %d — %s</div>' % (L['color'], L['n'], L['name'])
+        for x in L['lessons']: ic += '<a href="#d%s">%s &nbsp;%s</a>' % (x['num'].replace('.', '-'), x['num'], x['title'])
+        ic += '<a href="#sinav%d">Seviye %d sınavı</a>' % (L['n'], L['n'])
+    ic += '<div class="sv" style="background:#334">Ekler</div>' + ('' if ogrenci else '<a href="#ak">Alıştırma cevapları</a><a href="#sk">Sınav cevap anahtarı</a>') + ''.join('<a href="#%s">%s</a>' % (e['id'], e['title']) for e in EK) + '</div>'
+    b += ic
+    ak = ''; sk = ''
+    for L in D['levels']:
+        b += '<section class="sev"><div class="no" style="color:%s">%d</div><h1>%s</h1><p>%s</p><ol start="1">%s</ol></section>' % (L['color'], L['n'], L['name'], L['desc'], ''.join('<li value="%d">%s &nbsp;%s</li>' % (i + 1, x['num'], x['title']) for i, x in enumerate(L['lessons'])))
+        for x in L['lessons']:
+            k = x['num'].replace('.', '-')
+            b += '<section class="ders" id="d%s"><span class="et" style="background:%s">SEVİYE %d · DERS %s</span><h1>%s</h1>%s' % (k, L['color'], L['n'], x['num'], x['title'], temiz(t(x['html'])))
+            if x.get('ex'): b += '<div class="bolum">İkinci örnek — %s</div>%s' % (x['ex_title'], temiz(x['ex']))
+            for s in PR.get(x['num'], []):
+                b += '<div class="bolum">Alıştırmalar — %s</div><p>%s %s</p>' % (s['title'], s['intro'], 'Cevaplarını Python Usta uygulamasında kontrol edebilirsin.' if ogrenci else 'Cevaplar kitabın sonunda.')
+                cv = []
+                for i, it in enumerate(s['items'], 1):
+                    b += '<div class="als"><span class="no">%d.</span>%s<div class="cv">%s</div></div>' % (i, temiz(it['q']), ' &nbsp; '.join('%s: ………………' % f[0] for f in it['f']))
+                    cv.append('<b>%d.</b> %s' % (i, '; '.join(E(str(f[1][0])) for f in it['f'])))
+                ak += '<p><b>Ders %s · %s</b> — %s</p>' % (x['num'], s['title'], ' &nbsp; '.join(cv))
+            o = D['odev'].get(x['num'])
+            if o: b += '<div class="bolum">Ödevler</div><ol class="num odev">%s</ol><p style="font-size:9pt;color:#556;break-before:avoid">Teslim: %s</p>' % (''.join('<li>%s</li>' % g for g in o['g']), o['t'])
+            b += '</section>'
+            if x.get('foy'): b += foy_html(x, L) + ('' if ogrenci else coz_html(x))
+        b += '<section class="ders" id="sinav%d"><span class="et" style="background:%s">SEVİYE %d</span><h1>Seviye %d Sınavı</h1>%s</section>' % (L['n'], L['color'], L['n'], L['n'], temiz(L['exam'], cevap=False))
+        sk += '<p><b>Seviye %d:</b> %s</p>' % (L['n'], ' &nbsp; '.join('%d-%s' % (i + 1, a) for i, a in enumerate(re.findall(r'class="quiz" data-a="(.)"', L['exam']))))
+    if not ogrenci: b += '<section class="ders" id="ak"><h1>Alıştırma Cevapları</h1><div class="ak">%s</div></section><section class="ders" id="sk"><h1>Sınav Cevap Anahtarı</h1>%s<p>Bölüm B görevleri öğretmen tarafından değerlendirilir.</p></section>' % (ak, sk)
+    b += ''.join('<section class="ders" id="%s"><span class="et" style="background:#334">EK</span><h1>%s</h1>%s</section>' % (e['id'], e['title'], temiz(t(e['html']))) for e in EK)
+    return b
+if '--foy' not in sys.argv:
+    sayfa(kitap(), 'Python-Usta-Egitim-Kitabi')
+    sayfa(kitap(ogrenci=True), 'Python-Usta-Ogrenci-Kitabi')
 # ───────── föy kitabı ─────────
 f = kapak('Atölye Föyleri — %d föy ve çözümleri. Her föy bir dersin uygulamasıdır.' % sum(1 for L in D['levels'] for x in L['lessons'] if x.get('foy')), 'Atakan Üçler · 2026')
 f += '<div class="icd"><h2>Föy dizini</h2>'
