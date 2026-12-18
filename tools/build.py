@@ -7,7 +7,7 @@ SRC = os.path.join(HERE, 'kabuk.html')   # PT Usta kabuğunun içeriği boşalt�
 OUT = os.path.join(HERE, '..', 'index.html')
 import kit, s1, s2, s3, s4, s5, s6, s7, al, s4ek, s5ek, td_a, td_b, ekler, fg, fg_s1, fg_ornek, ornek_ek
 SEVIYELER = [s1.SEVIYE, s2.SEVIYE, s3.SEVIYE, s4.SEVIYE, s5.SEVIYE, s6.SEVIYE, s7.SEVIYE]
-SURUM = 19
+SURUM = 20
 
 D = {'levels': [], 'foys': [], 'cmd': '', 'ekler': [], 's6labs': [], 'labs13': [], 'practice': [], 'odev': {}, 'odev_sinav': {}}
 nums = set(); foys = []; SIRA = []
@@ -68,6 +68,20 @@ assert 'class="ogr">' not in _dj, 'sayfada çözüm kaldı (yeni bir yerde ogret
 os.makedirs(os.path.join(HERE, '..', 'cozum'), exist_ok=True)
 json.dump({'app': 'py', 'surum': SURUM, 'rows': [{'k': k, 'g': CZG[k], 'h': v} for k, v in sorted(CZ.items())]}, open(os.path.join(HERE, '..', 'cozum', 'pyusta-cozumler.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'sinav': SINAVK}, open(os.path.join(HERE, '..', 'cozum', 'pdf-ek.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+# Şifreli paket (sürüm 20): süper admin dosya indirmeden, Yönetim'e "çözüm kodu"nu yapıştırarak yükler.
+# cozum.bin = 12 bayt IV + AES-256-GCM şifreli JSON; herkese açık yayınlanır, anahtarsız işe yaramaz.
+# Anahtar cozum/anahtar.json'da; içerik değişmedikçe aynı anahtar ve aynı paket kalır. Kod: python3 tools/cozum_kodu.py
+from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+import base64 as _b64
+_ham = json.dumps({'app': 'py', 'surum': SURUM, 'rows': [{'k': k, 'g': CZG[k], 'h': v} for k, v in sorted(CZ.items())]}, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+_oz = hashlib.sha256(json.dumps(sorted((k, CZG[k], v) for k, v in CZ.items()), ensure_ascii=False).encode('utf-8')).hexdigest()
+_akd = os.path.join(HERE, '..', 'cozum', 'anahtar.json'); _bin = os.path.join(HERE, '..', 'cozum.bin')
+_ak = json.load(open(_akd, encoding='utf-8')) if os.path.exists(_akd) else {}
+if _ak.get('oz') != _oz or not os.path.exists(_bin):
+    _key = os.urandom(32); _iv = os.urandom(12)
+    open(_bin, 'wb').write(_iv + AESGCM(_key).encrypt(_iv, _ham, None))
+    json.dump({'oz': _oz, 'kod': _b64.urlsafe_b64encode(_key).decode().rstrip('=')}, open(_akd, 'w', encoding='utf-8'))
+    print('YENİ ÇÖZÜM KODU üretildi (python3 tools/cozum_kodu.py) — süper admin Yönetim’den yeniden yüklemeli')
 h = open(SRC, encoding='utf-8').read()
 h, k = re.subn(r'(?<=<script type="application/json" id="hwarsiv">)\{\}(?=</script>)', lambda _: json.dumps(HWA, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), h, count=1); assert k == 1
 m = re.search(r'(<script type="application/json" id="bookdata">)(.*?)(</script>)', h, re.S)
@@ -81,19 +95,27 @@ def rsub(pat, b):
 nl, nf = len(nums), len(foys)
 rep("+(L.n===7?' ve hazırlık':'')", '')
 rep("t.push(['cozum-'+x.foy,'Çözüm',0]);", "t.push(['cozum-'+x.foy,teacherOn()?'Çözüm':'🔒 Çözüm',0]);")
-CZCARD = ("h+='<div class=\"cls\" id=\"czCard\"><h3 style=\"margin:0 0 4px\">Öğretmen çözümleri</h3><p class=\"sk-mut\" style=\"margin:0 0 8px;font-size:13.5px\">Ödev, proje, föy ve sınav çözümleri sayfanın içinde değil, veritabanında durur; öğretmenler ve süper admin okur, öğrenci yalnız öğretmeninin sınıfına açtıklarını görür. Kitap güncellenince yeni çözüm dosyasını (<code>pyusta-cozumler.json</code> ya da <code>.txt</code>) buradan yükle.</p><p id=\"czSt\" style=\"margin:0 0 8px\">Denetleniyor…</p><label class=\"pill-btn\" style=\"cursor:pointer\">Çözüm dosyasını yükle<input type=\"file\" accept=\".json,.txt,application/json,text/plain\" id=\"czUp\" hidden></label></div>';")
+CZCARD = ("h+='<div class=\"cls\" id=\"czCard\"><h3 style=\"margin:0 0 4px\">Öğretmen çözümleri</h3><p class=\"sk-mut\" style=\"margin:0 0 8px;font-size:13.5px\">Ödev, proje, föy ve sınav çözümleri sayfanın içinde değil, veritabanında durur; öğretmenler ve süper admin okur, öğrenci yalnız öğretmeninin sınıfına açtıklarını görür. Kitap güncellenince sana verilen <b>çözüm kodunu</b> aşağıya yapıştırıp <b>Kodla yükle</b>’ye bas.</p><p id=\"czSt\" style=\"margin:0 0 8px\">Denetleniyor…</p><div style=\"display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px\"><input id=\"czKey\" placeholder=\"Çözüm kodu\" autocomplete=\"off\" spellcheck=\"false\" style=\"flex:1;min-width:200px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit\"><button type=\"button\" class=\"pill-btn\" id=\"czKeyBtn\">Kodla yükle</button></div><p class=\"sk-mut\" style=\"margin:0 0 6px;font-size:13px\">Ya da çözüm dosyası varsa:</p><label class=\"pill-btn\" style=\"cursor:pointer\">Çözüm dosyasını yükle<input type=\"file\" accept=\".json,.txt,application/json,text/plain\" id=\"czUp\" hidden></label></div>';")
 CZJS = ("  (async function(){ var st=$('#czSt',view); if(!st) return; var need=D.czk||[];"
         " var r=await ACC.sb.from('solutions').select('k').eq('app',APP);"
         " if(r.error){ st.innerHTML='<b style=\"color:var(--bad)\">Çözüm tablosu yok.</b> Önce veritabanı güncellemesini (göç 10) çalıştır.'; return }"
         " var have={}; (r.data||[]).forEach(function(x){have[x.k]=1}); var eks=need.filter(function(k){return !have[k]}).length;"
-        " st.innerHTML=eks?'<b style=\"color:var(--bad)\">'+eks+' çözüm eksik</b> (sunucuda '+(r.data||[]).length+', bu sürüm '+need.length+' bekliyor). Güncel dosyayı yükle.':'<b style=\"color:var(--ok)\">Güncel.</b> '+need.length+' çözüm sunucuda.' })();\n"
-        "  var czu=$('#czUp',view); if(czu) czu.addEventListener('change',async function(){ var f=this.files[0]; if(!f) return; var j;"
-        " try{ j=JSON.parse(await f.text()) }catch(e){ toast('Dosya okunamadı (JSON değil)'); return }"
-        " if(!j||j.app!==APP||!Array.isArray(j.rows)||!j.rows.length){ toast('Bu dosya bu kitabın çözüm dosyası değil'); return }"
+        " st.innerHTML=eks?'<b style=\"color:var(--bad)\">'+eks+' çözüm eksik</b> (sunucuda '+(r.data||[]).length+', bu sürüm '+need.length+' bekliyor). Sana verilen çözüm kodunu yapıştırıp Kodla yükle’ye bas.':'<b style=\"color:var(--ok)\">Güncel.</b> '+need.length+' çözüm sunucuda.' })();\n"
+        "  async function czPut(j){ if(!j||j.app!==APP||!Array.isArray(j.rows)||!j.rows.length){ toast('Bu, bu kitabın çözümleri değil'); return }"
         " var st=$('#czSt',view); st.innerHTML='<span class=\"spin\" aria-hidden=\"true\"></span>Yükleniyor…';"
-        " var x=await ACC.sb.rpc('put_solutions',{p_app:APP,p_rows:j.rows}); this.value='';"
-        " if(x.error){ toast(/put_solutions|function/.test(x.error.message||'')?'Önce veritabanı güncellemesini (göç 10) çalıştır':errTr(x.error)); adminPage(); return }"
-        " toast(x.data+' çözüm yüklendi'); czReset(); adminPage() });\n")
+        " var x=await ACC.sb.rpc('put_solutions',{p_app:APP,p_rows:j.rows});"
+        " if(x.error){ toast(/put_solutions|function/.test(x.error.message||'')?'Önce veritabanı güncellemesini (göç 11) çalıştır':errTr(x.error)); adminPage(); return }"
+        " toast(x.data+' çözüm yüklendi'); czReset(); adminPage() }\n"
+        "  var czu=$('#czUp',view); if(czu) czu.addEventListener('change',async function(){ var f=this.files[0]; if(!f) return; var j;"
+        " try{ j=JSON.parse(await f.text()) }catch(e){ toast('Dosya okunamadı (JSON değil)'); return } this.value=''; czPut(j) });\n"
+        "  var czk=$('#czKeyBtn',view); if(czk) czk.addEventListener('click',async function(){ var kv=($('#czKey',view).value||'').replace(/\\s+/g,''); if(!kv){ toast('Önce çözüm kodunu yapıştır'); return }"
+        " var st=$('#czSt',view), j; st.innerHTML='<span class=\"spin\" aria-hidden=\"true\"></span>Şifre çözülüyor…';"
+        " try{ var b=kv.replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='='; var raw=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)});"
+        " var r=await fetch('cozum.bin',{cache:'no-store'}); if(!r.ok) throw new Error('paket'); var buf=new Uint8Array(await r.arrayBuffer());"
+        " var key=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']);"
+        " j=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12)))) }"
+        " catch(e){ toast('Kod tutmadı: kodu eksiksiz yapıştırdığından emin ol (kod bu sürüme ait olmalı)'); adminPage(); return }"
+        " czPut(j) });\n")
 
 rep("function renderAcc(){", "function renderAcc(){document.body.classList.toggle('ogrt',teacherOn()); if(!window.CZ_TEST){ var czu=ACC&&ACC.user?ACC.user.id:null; if(czu!==CZU){ CZU=czu; czReset() } czFill(document.getElementById('view')) }")
 rep("function enhance(root){", 'var CZ=null,CZL=null,CZT=0,CZU=null,CZR=null,CZRL=null;\nfunction czStu(){return !!(ACC&&ACC.sb&&ACC.profile&&ACC.profile.role===\'student\'&&ACC.profile.approved)}\nfunction czOgrt(){return teacherOn()||!!window.CZ_TEST}\nfunction czOn(){return czOgrt()||czStu()}\nfunction czLoad(){\n  if(CZ||CZL) return; if(window.CZ_TEST){CZ=window.CZ_TEST; czFill(document.getElementById(\'view\')); return}\n  if(!czOn()||!ACC||!ACC.sb) return;\n  CZL=ACC.sb.from(\'solutions\').select(\'k,html\').eq(\'app\',APP).then(function(r){ CZL=null; CZT=Date.now();\n    if(r.error) CZ={__err:/solutions|relation|schema|exist|grp/i.test(r.error.message||\'\')?\'Çözümler sunucudan alınamadı: önce veritabanı güncellemesini (göç 11) çalıştır ve Yönetim’den çözüm dosyasını yükle.\':\'Çözümler alınamadı: \'+errTr(r.error)};\n    else { CZ={}; (r.data||[]).forEach(function(x){CZ[x.k]=x.html}) }\n    czFill(document.getElementById(\'view\')) });\n}\nfunction czFill(root){\n  if(!root||!czOn()) return;\n  if(!window.CZ_TEST&&ACC.profile&&ACC.profile.role===\'teacher\') czBars(root);\n  var el=$$(\'.ogr[data-cz]:not([data-ok])\',root); if(!el.length) return;\n  if(CZ&&!czOgrt()&&Date.now()-CZT>60000) CZ=null;\n  if(!CZ){czLoad(); return}\n  el.forEach(function(e){ var h=CZ[e.getAttribute(\'data-cz\')];\n    if(h){ e.setAttribute(\'data-ok\',\'1\'); e.innerHTML=h; e.classList.add(\'ogr-acik\'); enhance(e) }\n    else if(czOgrt()){ e.setAttribute(\'data-ok\',\'1\'); e.innerHTML=\'<p class="ogr-yok">\'+(CZ.__err||\'Bu çözüm sunucuda yok ya da eski. Süper admin Yönetim sayfasından güncel çözüm dosyasını yüklemeli.\')+\'</p>\' } });\n}\nfunction czReset(){ CZ=null; CZR=null; $$(\'.ogr[data-ok],.ogr.ogr-acik\').forEach(function(e){e.removeAttribute(\'data-ok\'); e.classList.remove(\'ogr-acik\'); e.textContent=\'Çözüm yükleniyor…\'}); $$(\'.czbar\').forEach(function(b){b.parentNode.removeChild(b)}) }\nfunction czRelLoad(){\n  if(CZR||CZRL||!ACC.user) return;\n  CZRL=Promise.all([ACC.sb.from(\'classes\').select(\'id,name\').eq(\'teacher_id\',ACC.user.id).eq(\'app\',APP).order(\'name\'), ACC.sb.from(\'solution_release\').select(\'class_id,grp\')]).then(function(q){ CZRL=null;\n    CZR={cls:q[0].data||[], rel:{}, err:q[1].error||q[0].error};\n    (q[1].data||[]).forEach(function(x){(CZR.rel[x.grp]=CZR.rel[x.grp]||{})[x.class_id]=1});\n    czBars(document.getElementById(\'view\')) });\n}\nfunction czBarHtml(g){\n  if(CZR.err) return \'<b>🔓 Sınıfına açma</b> için önce veritabanı güncellemesini (göç 11) çalıştırmak gerekiyor.\';\n  if(!CZR.cls.length) return \'<b>🔓 Sınıfına açma:</b> henüz sınıfın yok (Sınıflarım’dan sınıf aç).\';\n  return \'<b>🔓 Bu çözümü sınıfına aç:</b> \'+CZR.cls.map(function(c){var on=CZR.rel[g]&&CZR.rel[g][c.id]; return \'<button type="button" class="czb\'+(on?\' on\':\'\')+\'" data-c="\'+c.id+\'" data-g="\'+g+\'">\'+esc(c.name)+\': \'+(on?\'açık ✓\':\'kapalı\')+\'</button>\'}).join(\'\')+\'<small>Açtığın sınıfın onaylı öğrencileri bu çözümü görür; istediğin zaman kapatabilirsin.</small>\';\n}\nfunction czBars(root){\n  if(!CZR){czRelLoad(); return}\n  var seen={}; $$(\'.ogr[data-g]\',root).forEach(function(e){ var g=e.getAttribute(\'data-g\'); if(seen[g]) return; seen[g]=1;\n    if($(\'.czbar[data-g="\'+g+\'"]\',document.getElementById(\'view\')||document)) return;\n    var b=document.createElement(\'div\'); b.className=\'czbar\'; b.setAttribute(\'data-g\',g); b.innerHTML=czBarHtml(g);\n    var card=e.closest(\'details.card\'), at=e.closest(\'.exq\')||e;\n    if(card&&/^ek-/.test(g)){ var sm=$(\'summary\',card); sm.parentNode.insertBefore(b,sm.nextSibling) } else at.parentNode.insertBefore(b,at) });\n}\ndocument.addEventListener(\'click\',async function(ev){ var t=ev.target.closest&&ev.target.closest(\'.czb\'); if(!t||t.disabled) return;\n  var g=t.getAttribute(\'data-g\'), c=t.getAttribute(\'data-c\'), on=!(CZR.rel[g]&&CZR.rel[g][c]); t.disabled=true;\n  var x=await ACC.sb.rpc(\'release_solution\',{p_class:c,p_grp:g,p_on:on}); t.disabled=false;\n  if(x.error){ toast(/release_solution|function/.test(x.error.message||\'\')?\'Önce veritabanı güncellemesini (göç 11) çalıştır\':errTr(x.error)); return }\n  (CZR.rel[g]=CZR.rel[g]||{}); if(on) CZR.rel[g][c]=1; else delete CZR.rel[g][c];\n  $$(\'.czbar[data-g="\'+g+\'"]\').forEach(function(b){b.innerHTML=czBarHtml(g)});\n  toast(on?\'Çözüm sınıfa açıldı\':\'Çözüm sınıfa kapatıldı\') });\nfunction enhance(root){czFill(root);')
