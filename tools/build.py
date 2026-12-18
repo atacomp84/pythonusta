@@ -5,9 +5,9 @@ import re, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 SRC = os.path.join(HERE, 'kabuk.html')   # PT Usta kabuğunun içeriği boşaltılmış kopyası (tools/kabuk_al.py yeniler)
 OUT = os.path.join(HERE, '..', 'index.html')
-import s1, s2, al
-SEVIYELER = [s1.SEVIYE, s2.SEVIYE]
-SURUM = 2
+import s1, s2, s3, s4, s5, s6, s7, al
+SEVIYELER = [s1.SEVIYE, s2.SEVIYE, s3.SEVIYE, s4.SEVIYE, s5.SEVIYE, s6.SEVIYE, s7.SEVIYE]
+SURUM = 3
 
 D = {'levels': [], 'foys': [], 'cmd': '', 'ekler': [], 's6labs': [], 'labs13': [], 'practice': [], 'odev': {}, 'odev_sinav': {}}
 nums = set(); foys = []
@@ -33,28 +33,29 @@ def rsub(pat, b):
     global h
     h, k = re.subn(pat, lambda _: b, h, count=1, flags=re.S); assert k == 1, pat[:70]
 nl, nf = len(nums), len(foys)
+rep("+(L.n===7?' ve hazırlık':'')", '')
 rep('var SW=true', 'var SW=false')          # hesaplar ve çevrimdışı kayıt bu sürümde kapalı
 rsub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Python ile sıfırdan programlama: bol örnekli dersler, atölye föyleri, çözümler ve seviye sınavları.">')
 rep('PT Usta — Packet Tracer Eğitim Kitabı', 'Python Usta — Python Eğitim Kitabı', 0)
 rep('PT Usta', 'Python Usta', 0); rep("'ptusta-", "'pyusta-", 0)
 rep('Packet Tracer eğitim kitabı', 'Python eğitim kitabı', 0)
 rep('Subnetting ve adresleme alıştırmaları', 'Alıştırmalar', 0); rep('Subnetting alıştırmaları', 'Alıştırmalar', 0); rep("['#komutlar','Komut kütüphanesi','komutlar'],['#ekler','Hızlı başvuru ve ekler','ekler'],['#lab-kartlari','Lab kartları','lab-kartlari'],", '')
-rsub(r'<section class="hero"><h1>.*?</p></section>', '<section class="hero"><h1>Python ile sıfırdan programlama</h1><p>%d seviye, %d ders (yeni seviyeler ekleniyor). Her dersin örnekleri sayfanın içinde çalışır; her dersin bir atölye föyü ve çözümü var. Aşağıdaki panelde her kutu bir derstir; tamamladıkların yeşil yanar.</p></section>' % (len(SEVIYELER), nl))
+rsub(r'<section class="hero"><h1>.*?</p></section>', '<section class="hero"><h1>Python ile sıfırdan programlama</h1><p>%d seviye, %d ders. Her dersin örnekleri sayfanın içinde çalışır; her dersin bir atölye föyü ve çözümü var. Aşağıdaki panelde her kutu bir derstir; tamamladıkların yeşil yanar.</p></section>' % (len(SEVIYELER), nl))
 rsub(r'<div class="quick">.*?</div>\';', '<div class="quick"><a href="#notlar"><b>Notlarım</b><span>Sayfalara yazdığın kendi notların, tek yerde.</span></a><a href="#alistirmalar"><b>Alıştırmalar</b><span>%d çözümlü soru: cevabını yaz, uygulama kontrol etsin.</span></a><a href="#foyler"><b>Atölye föyleri</b><span>%d föy; her birinin yönergesi, soruları ve çözümü.</span></a><a href="#sinavlar"><b>Seviye sınavları</b><span>Her seviyenin sonunda kavram soruları ve uygulama görevleri.</span></a></div>\';' % (NAL, nf))
 rep('Packet Tracer’da yap ve .pkt dosyasını kaydet', 'Programı yaz, çalıştır ve .py dosyasını kaydet', 0)
 rep('<b>Föy</b> seni Packet Tracer’da tek başına çalıştırır', '<b>Föy</b> sana tek başına program yazdırır')
 rsub(r'<h3>Hesaplar</h3><p>.*?</p>', '<h3>Kod kutuları</h3><p>Kod kutularındaki <b>▶ Çalıştır</b> düğmesi kodu bu sayfanın içinde çalıştırır; kutuya tıklayıp kodu değiştirebilirsin. İlk çalıştırmada Python hazırlanır, birkaç saniye sürer. Bilgisayarında Python kuruluysa aynı kodu IDLE’da da çalıştırabilirsin.</p><h3>Hesaplar</h3><p>Öğretmen, sınıf ve ödev takibi Python Usta’ya sonraki adımda eklenecek; bu sürümde ilerlemen yalnızca bu cihazda saklanır.</p>')
 h = re.sub(r'(<meta (?:name|property)="[^"]*" content=")[^"]*Packet Tracer[^"]*(">)', lambda q: q.group(1) + 'Python ile sıfırdan programlama: bol örnekli dersler, atölye föyleri, çözümler ve seviye sınavları.' + q.group(2), h)
 h = re.sub(r'<span id="appv">[^<]*</span>', '<span id="appv">sürüm %d</span>' % SURUM, h)
-CSS = '''<style>/*py*/.cli.py pre{white-space:pre;outline:none;min-height:1.4em}.cli.alg pre{white-space:pre}.cli .pyrun{margin-left:auto;margin-right:6px;border:0;border-radius:6px;background:#2f8f5b;color:#fff;font:600 12px/1 inherit;padding:6px 10px;cursor:pointer}.cli .pyrun[disabled]{opacity:.6;cursor:wait}
+CSS = '''<style>/*py*/.pq{min-width:0;overflow-wrap:anywhere}.pq .cli{max-width:100%}.pq .cli pre,.cli.py pre,.cli.alg pre{overflow-x:auto}.cli.py pre{white-space:pre;outline:none;min-height:1.4em}.cli.alg pre{white-space:pre}.cli .pyrun{margin-left:auto;margin-right:6px;border:0;border-radius:6px;background:#2f8f5b;color:#fff;font:600 12px/1 inherit;padding:6px 10px;cursor:pointer}.cli .pyrun[disabled]{opacity:.6;cursor:wait}
 .pyo{margin:-6px 0 14px;border:1px solid var(--line);border-radius:0 0 10px 10px;background:var(--panel);padding:8px 12px}.pyo b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.pyo pre{margin:4px 0 0;white-space:pre-wrap;font-size:13px}.pyo.err pre{color:var(--warn-i)}
 .pyx{margin:-6px 0 14px;border-left:3px solid var(--line2);padding:2px 0 2px 12px}.pyx span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.pyx pre{margin:2px 0 0;font-size:13px;white-space:pre-wrap}.pyx.err{border-left-color:var(--warn-b)}.pyx.err pre{color:var(--warn-i)}</style>'''
 JS = r'''<script>/*py*/(function(){var PY=null,loading=null;
 function load(){if(PY)return Promise.resolve(PY);if(loading)return loading;loading=new Promise(function(ok,no){var s=document.createElement('script');s.src='py/pyodide.js';s.onload=function(){loadPyodide().then(function(p){PY=p;ok(p)},no)};s.onerror=function(){loading=null;no(new Error('Python yüklenemedi. Bu sayfa bir site adresinden açılmalı; internet bağlantını kontrol et.'))};document.head.appendChild(s)});return loading}
 function run(box,btn){var code=box.querySelector('pre').innerText.replace(/\u00a0/g,' ');var o=box.nextElementSibling;if(!o||!o.classList.contains('pyo')){o=document.createElement('div');o.className='pyo';box.parentNode.insertBefore(o,box.nextSibling)}
 o.className='pyo';o.innerHTML='<b>Çıktı</b><pre>Python hazırlanıyor… (ilk çalıştırmada birkaç saniye sürer)</pre>';btn.disabled=true;
-load().then(function(p){var out=[];p.setStdout({batched:function(t){out.push(t)}});p.setStderr({batched:function(t){out.push(t)}});
-try{p.runPython('import builtins,js\ndef _inp(m=""):\n    r=js.prompt(str(m))\n    r="" if r is None else r\n    print(str(m)+r)\n    return r\nbuiltins.input=_inp');p.runPython(code,{globals:p.toPy({})});o.querySelector('pre').textContent=out.join('\n')||'(ekrana bir şey yazılmadı)'}
+load().then(function(p){var out=[];
+try{p.runPython('import builtins,js,sys,io\nsys.stdout=io.StringIO()\ndef _inp(m=""):\n    r=js.prompt(str(m))\n    r="" if r is None else r\n    print(str(m)+r)\n    return r\nbuiltins.input=_inp');try{p.runPython(code,{globals:p.toPy({__name__:'__main__'})})}finally{var v=String(p.runPython('sys.stdout.getvalue()')).replace(/\n+$/,'');if(v)out.push(v)}o.querySelector('pre').textContent=out.join('\n')||'(ekrana bir şey yazılmadı)'}
 catch(e){var L=String(e.message||e).trim().split('\n');var k=L.findIndex(function(x){return /File "<exec>"/.test(x)});o.className='pyo err';o.querySelector('b').textContent='Hata';o.querySelector('pre').textContent=(out.length?out.join('\n')+'\n':'')+(k>=0?L.slice(k):L.slice(-3)).join('\n').replace(/File "<exec>", /g,'')}
 btn.disabled=false},function(e){o.className='pyo err';o.querySelector('pre').textContent=e.message;btn.disabled=false})}
 function arm(){document.querySelectorAll('.cli.py').forEach(function(b){if(b.dataset.py)return;b.dataset.py=1;var pre=b.querySelector('pre');pre.contentEditable='plaintext-only';if(pre.contentEditable!=='plaintext-only')pre.contentEditable='true';pre.spellcheck=false;

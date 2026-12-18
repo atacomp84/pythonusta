@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Python Usta içerik yardımcıları. Kod örneklerinin 'Ekranda' çıktısı elle yazılmaz: derleme sırasında kod gerçekten çalıştırılır."""
-import html, io, contextlib, builtins, traceback, re
+import json, html, io, contextlib, builtins, traceback, re
 E = lambda s: html.escape(s, quote=False)
 def p(*t): return ''.join('<p>%s</p>' % x for x in t)
 def h3(t): return '<h3>%s</h3>' % t
@@ -24,18 +24,22 @@ def run(code, inp=()):
     def _input(m=''):
         v = next(it); print(str(m) + str(v)); return str(v)
     g = {'__name__': '__main__', 'input': _input}
+    import os, tempfile, sys
+    cwd = os.getcwd(); tmp = tempfile.mkdtemp(); os.chdir(tmp); sys.path.insert(0, tmp)
     try:
         with contextlib.redirect_stdout(buf): exec(compile(code, 'program.py', 'exec'), g)
         return buf.getvalue().rstrip('\n'), False
     except StopIteration: raise SystemExit('input için değer eksik:\n' + code)
     except BaseException as e:
-        last = traceback.format_exception_only(type(e), e)[-1].strip()
+        last = list(traceback.TracebackException(type(e), e, e.__traceback__).format_exception_only())[-1].strip()
         return (buf.getvalue() + last).strip('\n'), True
+    finally:
+        os.chdir(cwd); sys.path.remove(tmp)
 def py(code, inp=(), name='ornek.py', show=True, expect_error=False):
     """çalıştırılabilir Python kutusu + gerçek çıktısı"""
     code = code.strip('\n'); out, err = run(code, inp)
     assert err == expect_error, ('BEKLENMEYEN ' + ('HATA' if err else 'BAŞARI') + ':\n' + code + '\n→ ' + out)
-    s = '<div class="cli py"><div class="bar"><i></i><i></i><i></i><span>Python — %s</span></div><pre>%s</pre></div>' % (name, E(code))
+    s = '<div class="cli py"%s><div class="bar"><i></i><i></i><i></i><span>Python — %s</span></div><pre>%s</pre></div>' % ((' data-inp="%s"' % E(json.dumps(list(inp), ensure_ascii=False)).replace('"', '&quot;')) if inp else '', name, E(code))
     if show: s += '<div class="pyx%s"><span>%s</span><pre>%s</pre></div>' % (' err' if err else '', 'Hata mesajı' if err else 'Ekranda', E(out) if out else '(ekrana bir şey yazılmaz)')
     return s
 def alg(lines, name='Algoritma'):
@@ -125,3 +129,46 @@ def hesap(q, cevaplar, adimlar):
     """elle çözülen soru: cevaplar = [(etiket, değer), …]"""
     return {'q': q, 'f': [[e, _var(v)] for e, v in cevaplar], 's': list(adimlar)}
 def seti(sid, ders_no, baslik, giris, sorular): return {'id': sid, 'lesson': ders_no, 'title': baslik, 'intro': giris, 'items': sorular}
+
+# ───────── kısa ders kurucu (Seviye 3+) ─────────
+_FOY = [0]
+def foy_baslat(n): _FOY[0] = n
+def mk(num, title, body, ex, ft, amac, adimlar, sorular, solcode, cevaplar, odev, solinp=(), dk=30, solhata=False, teslim='Program dosyası (.py) ya da ekran görüntüsü', solek=''):
+    """ders + ikinci örnek + föy + çözüm + ödev; föy numarası sırayla verilir"""
+    _FOY[0] += 1
+    return ders(num, title, ''.join(body), ex=ex, foyno=_FOY[0], foy_title=ft, foy_html=foy(amac, adimlar, sorular, dk),
+                sol_html=sol((py(solcode, inp=solinp, name='foy%02d.py' % _FOY[0], expect_error=solhata) if solcode else '') + solek, cevaplar), dk=dk, odev=odev, teslim=teslim)
+def kod(code, name='Python'):
+    """çalıştırma düğmesi olmayan kod kutusu (tarayıcıda çalışmayan örnekler: turtle, dosya yolu, git)"""
+    return '<div class="cli alg"><div class="bar"><i></i><i></i><i></i><span>%s</span></div><pre>%s</pre></div>' % (name, E(code.strip('\n')))
+
+# ───────── turtle: derlemede çizimi SVG'ye çevirir (tarayıcıda turtle çalışmaz) ─────────
+def kaplumbaga(code, name='cizim.py', w=300, h=220):
+    import math, types
+    segs = []; st = {'x': 0.0, 'y': 0.0, 'a': 0.0, 'down': True, 'col': '#1f6feb', 'w': 2}
+    REN = {'red': '#d1383d', 'blue': '#1f6feb', 'green': '#2f8f5b', 'orange': '#d0731b', 'purple': '#6d4fc2', 'black': '#222', 'yellow': '#d9a400', 'pink': '#d6489a'}
+    def go(nx, ny):
+        if st['down']: segs.append((st['x'], st['y'], nx, ny, st['col'], st['w']))
+        st['x'], st['y'] = nx, ny
+    def forward(d): go(st['x'] + d * math.cos(math.radians(st['a'])), st['y'] + d * math.sin(math.radians(st['a'])))
+    def left(a): st['a'] += a
+    def circle(r, extent=360):
+        n = max(12, int(abs(extent) / 10)); adim = 2 * math.pi * abs(r) * abs(extent) / 360 / n
+        for _ in range(n): left(extent / n / 2 * (1 if r > 0 else -1)); forward(adim); left(extent / n / 2 * (1 if r > 0 else -1))
+    m = types.ModuleType('turtle')
+    api = dict(forward=forward, fd=forward, backward=lambda d: forward(-d), bk=lambda d: forward(-d), left=left, lt=left, right=lambda a: left(-a), rt=lambda a: left(-a),
+               penup=lambda: st.update(down=False), pu=lambda: st.update(down=False), up=lambda: st.update(down=False), pendown=lambda: st.update(down=True), pd=lambda: st.update(down=True), down=lambda: st.update(down=True),
+               goto=lambda x, y=None: go(float(x), float(y)), setheading=lambda a: st.update(a=a), color=lambda c, *k: st.update(col=REN.get(c, c)), pencolor=lambda c: st.update(col=REN.get(c, c)),
+               pensize=lambda n: st.update(w=n), width=lambda n: st.update(w=n), circle=circle, speed=lambda *a: None, done=lambda: None, mainloop=lambda: None, hideturtle=lambda: None, shape=lambda *a: None, bgcolor=lambda *a: None, title=lambda *a: None, begin_fill=lambda: None, end_fill=lambda: None, fillcolor=lambda *a: None)
+    for k, v in api.items(): setattr(m, k, v)
+    m.Turtle = lambda: m; m.Screen = lambda: m
+    import sys; eski = sys.modules.get('turtle'); sys.modules['turtle'] = m
+    try: exec(compile(code.strip('\n'), name, 'exec'), {'__name__': '__main__'})
+    finally:
+        if eski is not None: sys.modules['turtle'] = eski
+        else: del sys.modules['turtle']
+    xs = [v for s_ in segs for v in (s_[0], s_[2])] or [0]; ys = [v for s_ in segs for v in (s_[1], s_[3])] or [0]
+    x0, x1, y0, y1 = min(xs) - 12, max(xs) + 12, min(ys) - 12, max(ys) + 12
+    body = ''.join('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%s" stroke-linecap="round"/>' % (a, -b, c, -d, col, ww) for a, b, c, d, col, ww in segs)
+    svg = '<svg viewBox="%.1f %.1f %.1f %.1f" style="max-width:%dpx;max-height:%dpx;width:100%%;background:#fff;border-radius:8px" xmlns="http://www.w3.org/2000/svg">%s</svg>' % (x0, -y1, x1 - x0, y1 - y0, w, h, body)
+    return kod(code, 'Python — %s (turtle: kurulu Python’da çalışır)' % name) + '<div class="pyx"><span>Turtle penceresinde</span><div style="padding:10px;text-align:center">%s</div></div>' % svg
