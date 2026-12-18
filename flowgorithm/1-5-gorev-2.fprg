@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="1&#8211;20 aras&#305;ndaki &#231;ift say&#305;lar"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - 1&#8211;20 aras&#305;ndaki &#231;ift say&#305;lar"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="i" type="Integer" array="False" size=""/>
+            <assign variable="i" expression="1"/>
+            <while expression="i &lt;= 20">
+                <if expression="i % 2 == 0">
+                    <then>
+                        <output expression="i" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+                <assign variable="i" expression="i + 1"/>
+            </while>
+        </body>
+    </function>
+</flowgorithm>

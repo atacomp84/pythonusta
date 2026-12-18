@@ -1,0 +1,23 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="&#220;&#231; say&#305;n&#305;n toplam&#305; ve ortalamas&#305;"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - &#220;&#231; say&#305;n&#305;n toplam&#305; ve ortalamas&#305;"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="a, b, c, toplam" type="Integer" array="False" size=""/>
+            <declare name="ort" type="Real" array="False" size=""/>
+            <input variable="a"/>
+            <input variable="b"/>
+            <input variable="c"/>
+            <assign variable="toplam" expression="a + b + c"/>
+            <assign variable="ort" expression="toplam / 3"/>
+            <output expression="&quot;Toplam=&quot; &amp; toplam" newline="True"/>
+            <output expression="&quot;Ortalama=&quot; &amp; ort" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

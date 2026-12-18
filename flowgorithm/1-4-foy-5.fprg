@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Hatal&#305; giri&#351; ve ge&#231;ti/kald&#305;"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - Hatal&#305; giri&#351; ve ge&#231;ti/kald&#305;"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="puan" type="Integer" array="False" size=""/>
+            <input variable="puan"/>
+            <if expression="puan &lt; 0 or puan &gt; 100">
+                <then>
+                    <output expression="&quot;Hatal&#305; giri&#351;&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="puan &gt;= 50">
+                        <then>
+                            <output expression="&quot;Ge&#231;ti&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <output expression="&quot;Kald&#305;&quot;" newline="True"/>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

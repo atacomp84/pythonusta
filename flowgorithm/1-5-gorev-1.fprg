@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="10&#8217;dan 1&#8217;e geri sayma"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - 10&#8217;dan 1&#8217;e geri sayma"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="sayac" type="Integer" array="False" size=""/>
+            <assign variable="sayac" expression="10"/>
+            <while expression="sayac &gt;= 1">
+                <output expression="sayac" newline="True"/>
+                <assign variable="sayac" expression="sayac - 1"/>
+            </while>
+        </body>
+    </function>
+</flowgorithm>

@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="E&#351;it mi, farkl&#305; m&#305;?"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - E&#351;it mi, farkl&#305; m&#305;?"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="sayi1, sayi2" type="Integer" array="False" size=""/>
+            <input variable="sayi1"/>
+            <input variable="sayi2"/>
+            <if expression="sayi1 == sayi2">
+                <then>
+                    <output expression="&quot;E&#351;it&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Farkl&#305;&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

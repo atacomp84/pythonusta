@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Takdir, te&#351;ekk&#252;r, ge&#231;ti"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - Takdir, te&#351;ekk&#252;r, ge&#231;ti"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="not1, not2" type="Integer" array="False" size=""/>
+            <declare name="ort" type="Real" array="False" size=""/>
+            <input variable="not1"/>
+            <input variable="not2"/>
+            <assign variable="ort" expression="(not1 + not2) / 2"/>
+            <if expression="ort &gt;= 85">
+                <then>
+                    <output expression="&quot;Takdir&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="ort &gt;= 70">
+                        <then>
+                            <output expression="&quot;Te&#351;ekk&#252;r&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="ort &gt;= 50">
+                                <then>
+                                    <output expression="&quot;Ge&#231;tiniz&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;Kald&#305;n&#305;z&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

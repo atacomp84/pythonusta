@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Toplam ve fark"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - Toplam ve fark"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="a, b, toplam, fark" type="Integer" array="False" size=""/>
+            <input variable="a"/>
+            <input variable="b"/>
+            <assign variable="toplam" expression="a + b"/>
+            <assign variable="fark" expression="a - b"/>
+            <output expression="&quot;Toplam=&quot; &amp; toplam" newline="True"/>
+            <output expression="&quot;Fark=&quot; &amp; fark" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

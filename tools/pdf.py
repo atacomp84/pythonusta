@@ -14,6 +14,10 @@ E = html.escape
 def temiz(s, cevap=True):
     """uygulama HTML'ini baskıya uyarlar"""
     s = re.sub(r' data-inp="[^"]*"', '', s)
+    def _fgboy(m):   # Flowgorithm çizimi: baskıda kesin boy (en çok 150 × 170 mm)
+        w, h = int(m.group(1)), int(m.group(2)); k = min(150 / (w * .2646), 170 / (h * .2646), 1.0)
+        return '<svg viewBox="0 0 %d %d" style="width:%.1fmm;height:%.1fmm"' % (w, h, w * .2646 * k, h * .2646 * k)
+    s = re.sub(r'<svg viewBox="0 0 (\d+) (\d+)" width="\d+" height="\d+" style="max-width:100%;height:auto"', _fgboy, s)
     s = re.sub(r'<details class="kkq"><summary>(.*?)</summary>', r'<div class="kkq"><p class="kks">\1</p>', s, flags=re.S).replace('</details>', '</div>')
     s = re.sub(r'<button class="opt" data-l="(.)"><span>.</span><em>(.*?)</em></button>', r'<div class="opt"><b>\1)</b> \2</div>', s, flags=re.S)
     s = re.sub(r'<div class="cli py">(<div class="bar">[^\n]*?</div><pre>)([^<]*)', lambda m: ('<div class="cli py uzun">' if m.group(2).count('\n') > 34 else '<div class="cli py">') + m.group(1) + m.group(2), s)
@@ -72,7 +76,7 @@ code{font:9pt "DejaVu Sans Mono",monospace;background:#eef2f6;padding:0 2px;bord
 .quiz{border:.6pt solid #c9d6e4;border-radius:1.5mm;padding:2mm 3mm;margin:3mm 0;break-inside:avoid}.quiz .q{margin-bottom:1.2mm}.opt{margin:.4mm 0 .4mm 3mm}
 .ans{margin-top:1.5mm;font-size:8.6pt;color:#556;border-top:.4pt dotted #8a97a6;padding-top:1mm}
 .step{display:flex;gap:2.5mm;margin:1.8mm 0;break-inside:avoid}.step .n{flex:none;width:5.5mm;height:5.5mm;line-height:5.5mm;text-align:center;border-radius:1.2mm;background:#e9f0f6;font:700 8.6pt "DM Sans"}
-.fig{text-align:center;margin:3mm 0;break-inside:avoid}.fig svg{max-width:120mm;max-height:150mm}.cap{font-size:8.6pt;color:#556}
+.fig{text-align:center;margin:3mm 0;break-inside:avoid}.fig svg{max-width:120mm;max-height:150mm}.fgw{border:.3mm solid #cfd6de;border-radius:2mm;margin:3mm 0;break-inside:avoid}.fgh{padding:1.5mm 3mm;border-bottom:.3mm solid #cfd6de;font-size:9.5pt}.fgh b{color:#7a52c7;font-size:7.5pt;letter-spacing:.08em;margin-right:3mm}.fgh span{font-weight:700}.fgh small{float:right;color:#667;font-size:7.5pt}.fgs{text-align:center;padding:2mm}.fgs svg{max-width:150mm}.fgc{margin:0;padding:1.5mm 3mm;font-size:8.6pt;color:#334}.fgp>div>.fig{margin-bottom:1mm}.cap{font-size:8.6pt;color:#556}
 ol.num{margin:2mm 0 3mm 5mm;padding:0}ol.num li{margin-bottom:1mm}
 .foy{break-before:page}.foyb{background:#1a2230;color:#fff;border-radius:1.5mm;padding:2.5mm 4mm;margin-bottom:3mm}.foyb small{font:700 8pt "DM Sans";letter-spacing:.14em;color:#9fe3bd}.foyb h1,.foyb h2{color:#fff;margin:0;font-size:15pt;border:0}
 .fhead{display:flex;gap:5mm;font-size:9pt;margin:0 0 3mm;border-bottom:.6pt solid #1a2230;padding-bottom:2mm}.fhead u{display:inline-block;width:38mm;border-bottom:.5pt solid #556;text-decoration:none}.fhead u.s{width:18mm}

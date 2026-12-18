@@ -1,0 +1,24 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Art&#305;k y&#305;l m&#305;?"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - Art&#305;k y&#305;l m&#305;?"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="yil" type="Integer" array="False" size=""/>
+            <input variable="yil"/>
+            <if expression="(yil % 4 == 0 and yil % 100 != 0) or yil % 400 == 0">
+                <then>
+                    <output expression="&quot;Art&#305;k y&#305;l&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Art&#305;k y&#305;l de&#287;il&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

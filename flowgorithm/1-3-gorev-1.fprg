@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Karenin alan&#305; ve &#231;evresi"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - Karenin alan&#305; ve &#231;evresi"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="kenar, alan, cevre" type="Integer" array="False" size=""/>
+            <input variable="kenar"/>
+            <assign variable="alan" expression="kenar * kenar"/>
+            <assign variable="cevre" expression="4 * kenar"/>
+            <output expression="&quot;Alan=&quot; &amp; alan" newline="True"/>
+            <output expression="&quot;&#199;evre=&quot; &amp; cevre" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

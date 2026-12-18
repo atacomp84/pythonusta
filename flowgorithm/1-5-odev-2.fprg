@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="S&#246;ylenen say&#305;da notun ortalamas&#305;"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - S&#246;ylenen say&#305;da notun ortalamas&#305;"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="sayac, toplam, adet, puan" type="Integer" array="False" size=""/>
+            <declare name="ort" type="Real" array="False" size=""/>
+            <assign variable="sayac" expression="0"/>
+            <assign variable="toplam" expression="0"/>
+            <input variable="adet"/>
+            <while expression="sayac &lt; adet">
+                <input variable="puan"/>
+                <assign variable="toplam" expression="toplam + puan"/>
+                <assign variable="sayac" expression="sayac + 1"/>
+            </while>
+            <assign variable="ort" expression="toplam / adet"/>
+            <output expression="&quot;Ortalama=&quot; &amp; ort" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

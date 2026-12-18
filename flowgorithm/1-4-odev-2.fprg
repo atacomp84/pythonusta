@@ -1,0 +1,32 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="&#220;&#231; say&#305;dan en b&#252;y&#252;&#287;&#252;"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - &#220;&#231; say&#305;dan en b&#252;y&#252;&#287;&#252;"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="a, b, c, enb" type="Integer" array="False" size=""/>
+            <input variable="a"/>
+            <input variable="b"/>
+            <input variable="c"/>
+            <assign variable="enb" expression="a"/>
+            <if expression="b &gt; enb">
+                <then>
+                    <assign variable="enb" expression="b"/>
+                </then>
+                <else/>
+            </if>
+            <if expression="c &gt; enb">
+                <then>
+                    <assign variable="enb" expression="c"/>
+                </then>
+                <else/>
+            </if>
+            <output expression="&quot;En b&#252;y&#252;k=&quot; &amp; enb" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

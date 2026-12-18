@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Dikd&#246;rtgenler prizmas&#305;n&#305;n hacmi"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - Dikd&#246;rtgenler prizmas&#305;n&#305;n hacmi"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="a, b, c, hacim" type="Integer" array="False" size=""/>
+            <input variable="a"/>
+            <input variable="b"/>
+            <input variable="c"/>
+            <assign variable="hacim" expression="a * b * c"/>
+            <output expression="&quot;Hacim=&quot; &amp; hacim" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="0 girilene kadar toplam"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye 1 - 0 girilene kadar toplam"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="sayi, toplam" type="Integer" array="False" size=""/>
+            <assign variable="toplam" expression="0"/>
+            <input variable="sayi"/>
+            <while expression="sayi != 0">
+                <assign variable="toplam" expression="toplam + sayi"/>
+                <input variable="sayi"/>
+            </while>
+            <output expression="&quot;Toplam=&quot; &amp; toplam" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
