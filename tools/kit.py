@@ -14,6 +14,9 @@ def geldik(b): return box('tip', 'Buraya nasıl geldik?', b)
 def kopru(b): return box('tip', 'Sonraki derse köprü', b)
 def kst(n, t): return '<p class="kst"><span>%d</span>%s</p>' % (n, t)
 def step(n, t): return '<div class="step"><span class="n">%d</span><div>%s</div></div>' % (n, t)
+def ogretmene(html, ne='Örnek çözüm'):
+    """yalnız öğretmen/admin girişinde görünen içerik; öğrenci PDF'inde çıkarılır, öğretmen PDF'inde kilit notu çıkarılır"""
+    return '<div class="ogr">%s</div><!--/ogr--><p class="ogr-kilit">🔒 %s yalnızca öğretmen hesabıyla giriş yapınca görünür.</p>' % (html, ne)
 def ol(*items): return '<ol class="num">%s</ol>' % ''.join('<li>%s</li>' % i for i in items)
 def tw(head, rows, widths=None):
     th = ''.join('<th%s>%s</th>' % ((' style="width:%s"' % widths[i]) if widths and widths[i] else '', h) for i, h in enumerate(head))

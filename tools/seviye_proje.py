@@ -2,14 +2,14 @@
 """Seviye projeleri (Seviye 1–6): her seviyenin son dersinde, “Sonraki derse köprü”den önce. Not/öğrenci dışı temalar seçildi
 (ATM, kafe, akıllı ev, harcama, kütüphane, stok). Örnek çözümler derlemede çalıştırılır; öğrenci PDF’inde (`kkq ogc`) çıkarılır.
 Yalnız o seviyeye kadar öğretilen konular kullanılır."""
-from kit import py, p, h3, ol, box, alg
+from kit import py, p, h3, ol, box, alg, ogretmene
 from fg import fg
 
 def proje(no, ad, amac, ozellik, test, sure, cozum):
     return box('task', 'Seviye %d projesi: %s' % (no, ad),
                p(amac) + h3('Program şunları yapmalı') + ol(*ozellik) + h3('Kendini dene') + p(test) +
                p('<b>Süre:</b> %s. Puanlama için Ekler’deki 100 puanlık proje ölçeği kullanılabilir. Önce kâğıt üzerinde algoritmayı yaz, sonra kodla; her özelliği ekledikçe çalıştırıp dene.' % sure) +
-               '<details class="kkq ogc"><summary>Öğretmen için: örnek çözüm</summary><div>%s</div></details>' % cozum)
+               ogretmene('<details class="kkq ogc"><summary>Öğretmen için: örnek çözüm</summary><div>%s</div></details>' % cozum, 'Projenin örnek çözümü'))
 
 I = 'Integer'
 def dec(t, ad): return ('dec', t, ad)

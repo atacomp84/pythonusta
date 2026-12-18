@@ -4,7 +4,7 @@ Kitabın 1.3–1.5 derslerinde zaten çözülmüş olanlar (iki sayının ortala
 üç sayının en büyüğü, artık yıl, suyun hâli) buraya alınmadı. Her çözüm derlemede örnek girdilerle çalıştırılıp doğrulanır."""
 import random
 from fg import fg, coz
-from kit import p, h3
+from kit import p, h3, ogretmene
 I, R, S, B = 'Integer', 'Real', 'String', 'Boolean'
 def dec(t, ad): return ('dec', t, ad)
 def dizi(t, ad, n): return ('arr', t, ad, n)
@@ -225,6 +225,6 @@ def _kart():
     gi = 0
     for no, baslik, soru, k in SORU:
         if gi < len(GRUP) and no == GRUP[gi][0]: s += h3(GRUP[gi][1]); gi += 1
-        s += p('<b>%d. %s.</b> %s' % (no, baslik, soru)) + coz('Cevap: Flowgorithm şeması', F[k])
+        s += p('<b>%d. %s.</b> %s' % (no, baslik, soru)) + ogretmene(coz('Cevap: Flowgorithm şeması', F[k]), 'Cevap')
     return s
 KART = {'id': 'ek-fg-set', 'title': 'Flowgorithm alıştırma seti: 42 örnek ve cevapları', 'html': _kart()}

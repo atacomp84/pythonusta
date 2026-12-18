@@ -2,7 +2,7 @@
 """Seviye 1 (1.3–1.5) akış şemalarının Flowgorithm çözümleri. Her program derlemede örnek girdilerle çalıştırılıp doğrulanır;
 .fprg dosyaları build.py tarafından flowgorithm/ klasörüne yazılır."""
 from fg import fg, ikili, coz
-from kit import p, h3, tw
+from kit import p, h3, tw, ogretmene
 I, R = 'Integer', 'Real'
 def dec(t, ad): return ('dec', t, ad)
 def gir(v): return ('in', v)
@@ -95,9 +95,9 @@ TANITIM = p('Kitaptaki her akış şemasının yanında aynı programın <b>Flow
 def gorev_coz(*anahtarlar, ek=''):
     return coz('Görevin Flowgorithm çözümleri', *[F[k] for k in anahtarlar], ek)
 
-ODEV_KART = {'id': 'ek-flowgorithm', 'title': 'Öğretmen için: Seviye 1 ödevlerinin Flowgorithm çözümleri', 'html':
+ODEV_KART = {'id': 'ek-flowgorithm', 'title': 'Öğretmen için: Seviye 1 ödevlerinin Flowgorithm çözümleri', 'html': ogretmene(
     p('Ders 1.3, 1.4 ve 1.5’in ödevlerinin (derste verilen üç ödev ve üç ek ödev) Flowgorithm çözümleri. Her çözüm derlemede örnek girdilerle çalıştırılarak denetlendi. Flowgorithm dosyaları (.fprg) kitabın deposundaki <code>flowgorithm/</code> klasöründedir; dosya adı aşağıdaki başlıktaki kimlikle aynıdır.') +
     h3('Ders 1.3 · Akış Şeması') + ''.join(F[k] for k in ['1-3-odev-1', '1-3-odev-2', '1-3-odev-3', '1-3-ek-1', '1-3-ek-2']) +
     p('1.3’ün üçüncü ek ödevi (bilerek hatalı şema) öğrencinin kendi çizimine bağlı olduğu için çözümü yoktur.') +
     h3('Ders 1.4 · Karar') + ''.join(F[k] for k in ['1-4-odev-1', '1-4-odev-2', '1-4-odev-3', '1-4-ek-1', '1-4-ek-2', '1-4-ek-3']) +
-    h3('Ders 1.5 · Döngü') + ''.join(F[k] for k in ['1-5-odev-1', '1-5-odev-2', '1-5-odev-3', '1-5-ek-1', '1-5-ek-2', '1-5-ek-3'])}
+    h3('Ders 1.5 · Döngü') + ''.join(F[k] for k in ['1-5-odev-1', '1-5-odev-2', '1-5-odev-3', '1-5-ek-1', '1-5-ek-2', '1-5-ek-3']), 'Ödev çözümleri')}
