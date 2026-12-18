@@ -53,9 +53,13 @@ def sira(q, a): return '<details class="kkq"><summary><b>Sıra sende:</b> %s</su
 def quiz(q, opts, a, why):
     L = 'ABCD'; assert a in L[:len(opts)]
     return '<div class="quiz" data-a="%s"><div class="q"><b>%s</b></div>%s<div class="ans"><b>Cevap: %s</b> — %s</div></div>' % (a, q, ''.join('<button class="opt" data-l="%s"><span>%s</span><em>%s</em></button>' % (L[i], L[i], t) for i, t in enumerate(opts)), a, why)
+def _sinav_sorusu(q):
+    """sınav sorusu: öğrenci şıkka dokununca cevap açılmaz; cevap ve açıklama yalnız öğretmen girişinde (data-k: PDF cevap anahtarı)"""
+    q = re.sub(r'<div class="quiz" data-a="(.)">', r'<div class="quiz sq" data-k="\1">', q)
+    return re.sub(r'(<div class="ans">.*?</div>)(</div>)$', lambda m: ogretmene(m.group(1), 'Cevap') + m.group(2), q, flags=re.S)
 def exam(note, qs, tasks):
-    s = '<div class="note">%s</div><h3>Bölüm A — Kavram soruları</h3>' % note
-    s += ''.join('<div class="exq"><div class="qn">%d</div>%s</div>' % (i + 1, q) for i, q in enumerate(qs))
+    s = '<div class="note">%s Cevaplar yalnızca öğretmen hesabıyla giriş yapınca görünür.</div><h3>Bölüm A — Kavram soruları</h3>' % note
+    s += ''.join('<div class="exq"><div class="qn">%d</div>%s</div>' % (i + 1, _sinav_sorusu(q)) for i, q in enumerate(qs))
     return s + '<h3>Bölüm B — Uygulama görevleri</h3>' + ''.join(step(i + 1, t) for i, t in enumerate(tasks))
 def foy(amac, adimlar, sorular, dk):
     s = '<div class="fhead"><span>Ad Soyad: <u></u></span><span>Sınıf / No: <u class="s"></u></span><span>Tarih: <u class="s"></u></span><span>Süre: <b>%d dk</b></span></div>' % dk

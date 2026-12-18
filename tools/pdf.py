@@ -21,7 +21,8 @@ def temiz(s, cevap=True):
     s = re.sub(r'<details class="kkq[^"]*"><summary>(.*?)</summary>', r'<div class="kkq"><p class="kks">\1</p>', s, flags=re.S).replace('</details>', '</div>')
     s = re.sub(r'<button class="opt" data-l="(.)"><span>.</span><em>(.*?)</em></button>', r'<div class="opt"><b>\1)</b> \2</div>', s, flags=re.S)
     s = re.sub(r'<div class="cli py">(<div class="bar">[^\n]*?</div><pre>)([^<]*)', lambda m: ('<div class="cli py uzun">' if m.group(2).count('\n') > 34 else '<div class="cli py">') + m.group(1) + m.group(2), s)
-    if not cevap: s = re.sub(r'<div class="ans">.*?</div>', '', s, flags=re.S)
+    if not cevap: s = re.sub(r'<p class="ogr-kilit">.*?</p>', '', s.replace(' Cevaplar yalnızca öğretmen hesabıyla giriş yapınca görünür.', ''))
+    if not cevap: s = re.sub(r'<p class="ogr-kilit">.*?</p>', '', re.sub(r'<div class="ogr"><div class="ans">.*?</div></div><!--/ogr-->|<div class="ans">.*?</div>', '', s, flags=re.S))
     return s
 
 CSS = '''
@@ -134,7 +135,7 @@ def kitap(ogrenci=False):
             b += '</section>'
             if x.get('foy'): b += foy_html(x, L) + ('' if ogrenci else coz_html(x))
         b += '<section class="ders" id="sinav%d"><span class="et" style="background:%s">SEVİYE %d</span><h1>Seviye %d Sınavı</h1>%s</section>' % (L['n'], L['color'], L['n'], L['n'], temiz(L['exam'], cevap=False))
-        sk += '<p><b>Seviye %d:</b> %s</p>' % (L['n'], ' &nbsp; '.join('%d-%s' % (i + 1, a) for i, a in enumerate(re.findall(r'class="quiz" data-a="(.)"', L['exam']))))
+        sk += '<p><b>Seviye %d:</b> %s</p>' % (L['n'], ' &nbsp; '.join('%d-%s' % (i + 1, a) for i, a in enumerate(re.findall(r'class="quiz sq" data-k="(.)"', L['exam']))))
     if not ogrenci: b += '<section class="ders" id="ak"><h1>Alıştırma Cevapları</h1><div class="ak">%s</div></section><section class="ders" id="sk"><h1>Sınav Cevap Anahtarı</h1>%s<p>Bölüm B görevleri öğretmen tarafından değerlendirilir.</p></section>' % (ak, sk)
     b += ''.join('<section class="ders" id="%s"><span class="et" style="background:#334">EK</span><h1>%s</h1>%s</section>' % (e['id'], e['title'], temiz(t(e['html']))) for e in EK)
     return b

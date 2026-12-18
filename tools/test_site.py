@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Python Usta sitesini gerçek tarayıcıda sınar: bütün sayfalar (hata, yatay taşma) ve bütün kod kutuları (sayfadaki çıktı = derlemedeki çıktı).
+1100 px öğretmen görünümüdür (öğretmene özel .ogr içerik açık, gizli çözümlerin kodları da çalıştırılır); 390 px öğrenci görünümüdür (.ogr görünmemeli).
 Kullanım: depo kökünde `python3 -m http.server 8765` çalışırken  python3 test_site.py"""
 import asyncio, json, re, sys
 from playwright.async_api import async_playwright
@@ -17,13 +18,14 @@ async def main():
         for width in (1100, 390):
             pg = await b.new_page(viewport={'width': width, 'height': 900})
             # misafir uyarısı (20 sn sonra çıkan “Yetkisiz giriş” penceresi) tıklamaları kapatmasın
-            await pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#gpop{display:none!important}';document.head.appendChild(s)})")
+            await pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#gpop{display:none!important}'+(%s);document.head.appendChild(s)})" % ("'.ogr{display:block!important}.ogr-kilit{display:none!important}'" if width == 1100 else "''"))
             pg.on('pageerror', lambda e: errs.append(str(e))); Q = []; pg.on('dialog', lambda d: asyncio.ensure_future(d.accept(str(Q.pop(0)) if Q else 'q')))
             for r in routes:
                 await pg.goto(BASE + '#' + r); await pg.wait_for_timeout(120)
                 if not await pg.evaluate("document.querySelector('#view,main,.view')?.innerText.length>40"): errs.append('boş sayfa: ' + r)
                 if await pg.evaluate("/Bu sayfa bulunamadı/.test(document.querySelector('.view h1')?.textContent||'')"): errs.append('bulunamadı: ' + r)
                 if await pg.evaluate("document.documentElement.scrollWidth>window.innerWidth+2"): over.append((width, r))
+                if width != 1100 and await pg.evaluate("[...document.querySelectorAll('.ogr')].some(e=>e.offsetParent!==null)"): errs.append('öğrenciye görünen öğretmen içeriği: ' + r)
                 if width != 1100 or not re.match(r'ders-|ornek-|cozum-', r): continue
                 await pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
                 n = await pg.locator('.cli.py').count()

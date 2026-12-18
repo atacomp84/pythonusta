@@ -210,7 +210,7 @@ d15 = ders('1.5', 'Akışta Döngü: Aynı İşi Tekrar Etmek', ''.join([
    ['Başlangıç değeri almak, koşulda kullanılmak, her turda değişmek.', 'Koşulu Hayır yapacak değişiklik döngünün içinde yapılmadığında.']),
  odev=['5’ten 50’ye beşer beşer sayan akış şemasını çiz.', 'Kullanıcının söylediği sayıda not okuyup ortalamasını yazan algoritmayı yaz; 3 not (60, 70, 80) için izle.', 'On sayı okuyup kaç tanesinin 50’den büyük olduğunu sayan algoritmayı yaz.'], teslim='Defter fotoğrafı ya da Flowgorithm dosyası')
 
-SINAV = exam('İki bölüm, 100 puan: A kavram soruları (40), B uygulama görevleri (60). Geçme notu 70. A’da bir şıkka dokununca cevap açılır.', [
+SINAV = exam('İki bölüm, 100 puan: A kavram soruları (40), B uygulama görevleri (60). Geçme notu 70.', [
   quiz('Algoritmanın özelliklerinden biri <b>değildir</b>?', ['Açık olmak', 'Sıralı olmak', 'Sonlu olmak', 'Uzun olmak'], 'D', 'Algoritma açık, sıralı ve sonlu olmalıdır; uzunluk bir özellik değildir.'),
   quiz('<code>10 - 2 * 3 + 4</code> kaç eder?', ['28', '8', '0', '12'], 'B', 'Önce çarpma: 2 * 3 = 6. Sonra soldan sağa: 10 − 6 = 4, 4 + 4 = 8.'),
   quiz('<code>2 ** 3 + 12 / 4</code> kaç eder?', ['11', '9', '5', '8'], 'A', 'Üs: 8. Bölme: 3. Toplama: 11.'),

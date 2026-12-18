@@ -348,7 +348,7 @@ d28 = ders('2.8', 'Kısa Atama ve Yazı Biçimlendirme', ''.join([
    ['<code>a = a + 1</code>.', 'Hata vermez; süslü parantezler ve içindeki ad olduğu gibi ekrana yazılır.']),
  odev=['Bir kumbara programı yaz: bakiye 0 ile başlasın, kullanıcıdan üç kez para alıp <code>+=</code> ile eklesin ve her adımda bakiyeyi f-string ile yazsın.', 'Kullanıcıdan üç not alıp ortalamayı iki basamakla, hizalı bir karne olarak yazdır.', 'Aynı çıktıyı bir kez virgülle, bir kez f-string ile, bir kez <code>format()</code> ile üret ve farkları not et.'])
 
-SINAV = exam('İki bölüm, 100 puan: A kavram soruları (40), B uygulama görevleri (60). Geçme notu 70. A’da bir şıkka dokununca cevap açılır; B’deki programları yazıp çalıştır.', [
+SINAV = exam('İki bölüm, 100 puan: A kavram soruları (40), B uygulama görevleri (60). Geçme notu 70. B’deki programları yazıp çalıştır.', [
   quiz('<code>print("4" + "4")</code> ekrana ne yazar?', ['8', '44', '4 4', 'Hata verir'], 'B', 'İki yazı toplanınca yan yana eklenir.'),
   quiz('Hangisi geçerli bir değişken adıdır?', ['1sayi', 'ad soyad', 'ad_soyad', 'print'], 'C', 'Sayıyla başlamaz, boşluk içermez, Python kelimesi olamaz.'),
   quiz('<code>print(17 // 5, 17 % 5)</code> ekrana ne yazar?', ['3.4 2', '3 2', '2 3', '3 5'], 'B', 'Tam bölüm 3, kalan 2.'),
