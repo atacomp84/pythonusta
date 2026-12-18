@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="&#304;ki de&#287;i&#351;keni yer de&#287;i&#351;tirme (swap)"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - &#304;ki de&#287;i&#351;keni yer de&#287;i&#351;tirme (swap)"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="a, b, gecici" type="Integer" array="False" size=""/>
+            <input variable="a"/>
+            <input variable="b"/>
+            <output expression="&quot;&#214;nce: A=&quot; &amp; a &amp; &quot; B=&quot; &amp; b" newline="True"/>
+            <assign variable="gecici" expression="a"/>
+            <assign variable="a" expression="b"/>
+            <assign variable="b" expression="gecici"/>
+            <output expression="&quot;Sonra: A=&quot; &amp; a &amp; &quot; B=&quot; &amp; b" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

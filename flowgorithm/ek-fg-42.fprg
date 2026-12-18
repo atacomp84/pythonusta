@@ -1,0 +1,50 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ATM men&#252;s&#252;"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - ATM men&#252;s&#252;"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="secim" type="Integer" array="False" size=""/>
+            <declare name="bakiye, miktar" type="Real" array="False" size=""/>
+            <assign variable="bakiye" expression="1000"/>
+            <assign variable="secim" expression="0"/>
+            <while expression="secim != 4">
+                <output expression="&quot;1-Bakiye 2-Yat&#305;r 3-&#199;ek 4-&#199;&#305;k&#305;&#351;&quot;" newline="True"/>
+                <input variable="secim"/>
+                <if expression="secim == 1">
+                    <then>
+                        <output expression="&quot;Bakiye=&quot; &amp; bakiye" newline="True"/>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="secim == 2">
+                    <then>
+                        <input variable="miktar"/>
+                        <assign variable="bakiye" expression="bakiye + miktar"/>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="secim == 3">
+                    <then>
+                        <input variable="miktar"/>
+                        <if expression="miktar &gt; bakiye">
+                            <then>
+                                <output expression="&quot;Yetersiz bakiye&quot;" newline="True"/>
+                            </then>
+                            <else>
+                                <assign variable="bakiye" expression="bakiye - miktar"/>
+                            </else>
+                        </if>
+                    </then>
+                    <else/>
+                </if>
+            </while>
+            <output expression="&quot;&#304;yi g&#252;nler&quot;" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

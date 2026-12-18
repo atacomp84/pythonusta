@@ -18,7 +18,7 @@ def temiz(s, cevap=True):
         w, h = int(m.group(1)), int(m.group(2)); k = min(150 / (w * .2646), 170 / (h * .2646), 1.0)
         return '<svg viewBox="0 0 %d %d" style="width:%.1fmm;height:%.1fmm"' % (w, h, w * .2646 * k, h * .2646 * k)
     s = re.sub(r'<svg viewBox="0 0 (\d+) (\d+)" width="\d+" height="\d+" style="max-width:100%;height:auto"', _fgboy, s)
-    s = re.sub(r'<details class="kkq"><summary>(.*?)</summary>', r'<div class="kkq"><p class="kks">\1</p>', s, flags=re.S).replace('</details>', '</div>')
+    s = re.sub(r'<details class="kkq[^"]*"><summary>(.*?)</summary>', r'<div class="kkq"><p class="kks">\1</p>', s, flags=re.S).replace('</details>', '</div>')
     s = re.sub(r'<button class="opt" data-l="(.)"><span>.</span><em>(.*?)</em></button>', r'<div class="opt"><b>\1)</b> \2</div>', s, flags=re.S)
     s = re.sub(r'<div class="cli py">(<div class="bar">[^\n]*?</div><pre>)([^<]*)', lambda m: ('<div class="cli py uzun">' if m.group(2).count('\n') > 34 else '<div class="cli py">') + m.group(1) + m.group(2), s)
     if not cevap: s = re.sub(r'<div class="ans">.*?</div>', '', s, flags=re.S)

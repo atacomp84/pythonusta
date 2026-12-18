@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Say&#305; tahmin oyunu"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - Say&#305; tahmin oyunu"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="hedef, tahmin, deneme" type="Integer" array="False" size=""/>
+            <assign variable="hedef" expression="Random(100) + 1"/>
+            <assign variable="deneme" expression="0"/>
+            <assign variable="tahmin" expression="0"/>
+            <while expression="tahmin != hedef">
+                <input variable="tahmin"/>
+                <assign variable="deneme" expression="deneme + 1"/>
+                <if expression="tahmin &lt; hedef">
+                    <then>
+                        <output expression="&quot;Daha b&#252;y&#252;k&quot;" newline="True"/>
+                    </then>
+                    <else>
+                        <if expression="tahmin &gt; hedef">
+                            <then>
+                                <output expression="&quot;Daha k&#252;&#231;&#252;k&quot;" newline="True"/>
+                            </then>
+                            <else/>
+                        </if>
+                    </else>
+                </if>
+            </while>
+            <output expression="&quot;Bildin! Deneme=&quot; &amp; deneme" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

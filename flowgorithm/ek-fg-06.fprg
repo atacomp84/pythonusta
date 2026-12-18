@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="&#220;&#231; basamakl&#305; say&#305;n&#305;n rakamlar&#305; toplam&#305;"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - &#220;&#231; basamakl&#305; say&#305;n&#305;n rakamlar&#305; toplam&#305;"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="sayi, yuzler, onlar, birler, toplam" type="Integer" array="False" size=""/>
+            <input variable="sayi"/>
+            <assign variable="yuzler" expression="Int(sayi / 100)"/>
+            <assign variable="onlar" expression="Int(sayi / 10) % 10"/>
+            <assign variable="birler" expression="sayi % 10"/>
+            <assign variable="toplam" expression="yuzler + onlar + birler"/>
+            <output expression="&quot;Toplam=&quot; &amp; toplam" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

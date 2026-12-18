@@ -1,0 +1,26 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Zar atma: frekans dizisi"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - Zar atma: frekans dizisi"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="frekans" type="Integer" array="True" size="6"/>
+            <declare name="i, zar" type="Integer" array="False" size=""/>
+            <for variable="i" start="0" end="5" direction="inc" step="1">
+                <assign variable="frekans[i]" expression="0"/>
+            </for>
+            <for variable="i" start="1" end="600" direction="inc" step="1">
+                <assign variable="zar" expression="Random(6)"/>
+                <assign variable="frekans[zar]" expression="frekans[zar] + 1"/>
+            </for>
+            <for variable="i" start="0" end="5" direction="inc" step="1">
+                <output expression="(i + 1) &amp; &quot;. y&#252;z: &quot; &amp; frekans[i]" newline="True"/>
+            </for>
+        </body>
+    </function>
+</flowgorithm>

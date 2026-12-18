@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Do&#287;rusal arama"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - Do&#287;rusal arama"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="dizi" type="Integer" array="True" size="10"/>
+            <declare name="i, aranan" type="Integer" array="False" size=""/>
+            <declare name="bulundu" type="Boolean" array="False" size=""/>
+            <for variable="i" start="0" end="9" direction="inc" step="1">
+                <input variable="dizi[i]"/>
+            </for>
+            <input variable="aranan"/>
+            <assign variable="bulundu" expression="false"/>
+            <for variable="i" start="0" end="9" direction="inc" step="1">
+                <if expression="dizi[i] == aranan">
+                    <then>
+                        <output expression="&quot;Bulundu, indeks=&quot; &amp; i" newline="True"/>
+                        <assign variable="bulundu" expression="true"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <if expression="not bulundu">
+                <then>
+                    <output expression="&quot;Bulunamad&#305;&quot;" newline="True"/>
+                </then>
+                <else/>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

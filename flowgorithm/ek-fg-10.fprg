@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="D&#246;rt i&#351;lem hesap makinesi"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - D&#246;rt i&#351;lem hesap makinesi"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="a, b" type="Real" array="False" size=""/>
+            <declare name="islem" type="String" array="False" size=""/>
+            <input variable="a"/>
+            <input variable="islem"/>
+            <input variable="b"/>
+            <if expression="islem == &quot;+&quot;">
+                <then>
+                    <output expression="a + b" newline="True"/>
+                </then>
+                <else>
+                    <if expression="islem == &quot;-&quot;">
+                        <then>
+                            <output expression="a - b" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="islem == &quot;*&quot;">
+                                <then>
+                                    <output expression="a * b" newline="True"/>
+                                </then>
+                                <else>
+                                    <if expression="islem == &quot;/&quot;">
+                                        <then>
+                                            <if expression="b == 0">
+                                                <then>
+                                                    <output expression="&quot;S&#305;f&#305;ra b&#246;l&#252;nemez&quot;" newline="True"/>
+                                                </then>
+                                                <else>
+                                                    <output expression="a / b" newline="True"/>
+                                                </else>
+                                            </if>
+                                        </then>
+                                        <else>
+                                            <output expression="&quot;Ge&#231;ersiz i&#351;lem&quot;" newline="True"/>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

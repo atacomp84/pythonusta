@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Rastgele dizide en b&#252;y&#252;k ve en k&#252;&#231;&#252;k"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - Rastgele dizide en b&#252;y&#252;k ve en k&#252;&#231;&#252;k"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="dizi" type="Integer" array="True" size="15"/>
+            <declare name="i, enb, enk" type="Integer" array="False" size=""/>
+            <for variable="i" start="0" end="14" direction="inc" step="1">
+                <assign variable="dizi[i]" expression="Random(100)"/>
+                <output expression="dizi[i] &amp; &quot; &quot;" newline="False"/>
+            </for>
+            <output expression="&quot;&quot;" newline="True"/>
+            <assign variable="enb" expression="dizi[0]"/>
+            <assign variable="enk" expression="dizi[0]"/>
+            <for variable="i" start="1" end="14" direction="inc" step="1">
+                <if expression="dizi[i] &gt; enb">
+                    <then>
+                        <assign variable="enb" expression="dizi[i]"/>
+                    </then>
+                    <else/>
+                </if>
+                <if expression="dizi[i] &lt; enk">
+                    <then>
+                        <assign variable="enk" expression="dizi[i]"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <output expression="&quot;En b&#252;y&#252;k=&quot; &amp; enb" newline="True"/>
+            <output expression="&quot;En k&#252;&#231;&#252;k=&quot; &amp; enk" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="&#199;arp&#305;m tablosu"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - &#199;arp&#305;m tablosu"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="sayi, i" type="Integer" array="False" size=""/>
+            <input variable="sayi"/>
+            <for variable="i" start="1" end="10" direction="inc" step="1">
+                <output expression="sayi &amp; &quot; x &quot; &amp; i &amp; &quot; = &quot; &amp; (sayi * i)" newline="True"/>
+            </for>
+        </body>
+    </function>
+</flowgorithm>

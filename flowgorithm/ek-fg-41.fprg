@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Sesli harf say&#305;s&#305;"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - Sesli harf say&#305;s&#305;"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="cumle, sesli" type="String" array="False" size=""/>
+            <declare name="i, j, adet" type="Integer" array="False" size=""/>
+            <input variable="cumle"/>
+            <assign variable="sesli" expression="&quot;ae&#305;io&#246;u&#252;&quot;"/>
+            <assign variable="adet" expression="0"/>
+            <for variable="i" start="0" end="Len(cumle) - 1" direction="inc" step="1">
+                <for variable="j" start="0" end="7" direction="inc" step="1">
+                    <if expression="Char(cumle, i) == Char(sesli, j)">
+                        <then>
+                            <assign variable="adet" expression="adet + 1"/>
+                        </then>
+                        <else/>
+                    </if>
+                </for>
+            </for>
+            <output expression="&quot;Sesli harf=&quot; &amp; adet" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

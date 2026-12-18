@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="1&#8217;den N&#8217;ye toplam (For)"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - 1&#8217;den N&#8217;ye toplam (For)"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="n, i, toplam" type="Integer" array="False" size=""/>
+            <input variable="n"/>
+            <assign variable="toplam" expression="0"/>
+            <for variable="i" start="1" end="n" direction="inc" step="1">
+                <assign variable="toplam" expression="toplam + i"/>
+            </for>
+            <output expression="&quot;Toplam=&quot; &amp; toplam" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>

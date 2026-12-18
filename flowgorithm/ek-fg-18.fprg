@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Asal m&#305;?"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - Asal m&#305;?"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="sayi, i, bolen" type="Integer" array="False" size=""/>
+            <input variable="sayi"/>
+            <assign variable="bolen" expression="0"/>
+            <for variable="i" start="2" end="sayi - 1" direction="inc" step="1">
+                <if expression="sayi % i == 0">
+                    <then>
+                        <assign variable="bolen" expression="bolen + 1"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <if expression="sayi &gt; 1 and bolen == 0">
+                <then>
+                    <output expression="&quot;Asal&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;Asal de&#287;il&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

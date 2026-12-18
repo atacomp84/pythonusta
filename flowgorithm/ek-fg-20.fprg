@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="M&#252;kemmel say&#305;"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - M&#252;kemmel say&#305;"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="sayi, i, toplam" type="Integer" array="False" size=""/>
+            <input variable="sayi"/>
+            <assign variable="toplam" expression="0"/>
+            <for variable="i" start="1" end="Int(sayi / 2)" direction="inc" step="1">
+                <if expression="sayi % i == 0">
+                    <then>
+                        <assign variable="toplam" expression="toplam + i"/>
+                    </then>
+                    <else/>
+                </if>
+            </for>
+            <if expression="toplam == sayi">
+                <then>
+                    <output expression="&quot;M&#252;kemmel say&#305;&quot;" newline="True"/>
+                </then>
+                <else>
+                    <output expression="&quot;M&#252;kemmel de&#287;il&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

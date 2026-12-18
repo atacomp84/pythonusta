@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="V&#252;cut kitle indeksi"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Al&#305;&#351;t&#305;rma seti - V&#252;cut kitle indeksi"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="boy, kilo, vki" type="Real" array="False" size=""/>
+            <input variable="boy"/>
+            <input variable="kilo"/>
+            <assign variable="vki" expression="kilo / (boy * boy)"/>
+            <if expression="vki &lt; 18.5">
+                <then>
+                    <output expression="&quot;Zay&#305;f&quot;" newline="True"/>
+                </then>
+                <else>
+                    <if expression="vki &lt; 25">
+                        <then>
+                            <output expression="&quot;Normal&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="vki &lt; 30">
+                                <then>
+                                    <output expression="&quot;Fazla kilolu&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;Obez&quot;" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>
