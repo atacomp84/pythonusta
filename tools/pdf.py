@@ -98,7 +98,7 @@ def kapak(alt, acik):
 def foy_html(x, L):
     return '<section class="foy" id="foy%d"><div class="foyb"><small>ATÖLYE FÖYÜ %d · DERS %s · %d DK</small><h2 style="string-set:alt \'Atölye Föyü %d\'">%s</h2></div>%s</section>' % (x['foy'], x['foy'], x['num'], x.get('foy_min', 30), x['foy'], x['foy_title'], temiz(x['foy_html']))
 def coz_html(x):
-    return '<section class="foy" id="coz%d"><div class="foyb"><small>ÇÖZÜM · FÖY %d · DERS %s</small><h2 style="string-set:alt \'Föy %d — Çözüm\'">%s</h2></div>%s</section>' % (x['foy'], x['foy'], x['num'], x['foy'], x['foy_title'], temiz(x['sol_html']))
+    return '<section class="foy" id="coz%d"><div class="foyb"><small>ÇÖZÜM · FÖY %d · DERS %s</small><h2 style="string-set:alt \'Föy %d — Çözüm\'">%s</h2></div>%s</section>' % (x['foy'], x['foy'], x['num'], x['foy'], x['foy_title'], temiz(re.sub(r'<p class="ogr-kilit">.*?</p>', '', x['sol_html'])))
 
 PR = {}
 for s in D['practice']: PR.setdefault(s['lesson'], []).append(s)
@@ -142,13 +142,12 @@ if '--foy' not in sys.argv:
     sayfa(kitap(), 'Python-Usta-Egitim-Kitabi')
     sayfa(kitap(ogrenci=True), 'Python-Usta-Ogrenci-Kitabi')
 # ───────── föy kitabı ─────────
-f = kapak('Atölye Föyleri — %d föy ve çözümleri. Her föy bir dersin uygulamasıdır.' % sum(1 for L in D['levels'] for x in L['lessons'] if x.get('foy')), 'Atakan Üçler · 2026')
+f = kapak('Atölye Föyleri — %d föy. Her föy bir dersin uygulamasıdır; çözümler öğretmen kitabındadır.' % sum(1 for L in D['levels'] for x in L['lessons'] if x.get('foy')), 'Atakan Üçler · 2026')
 f += '<div class="icd"><h2>Föy dizini</h2>'
 for L in D['levels']:
     f += '<div class="sv" style="background:%s">Seviye %d — %s</div>' % (L['color'], L['n'], L['name'])
     for x in L['lessons']:
         if x.get('foy'): f += '<a href="#foy%d">Föy %d &nbsp;%s &nbsp;(Ders %s · %d dk)</a>' % (x['foy'], x['foy'], x['foy_title'], x['num'], x.get('foy_min', 30))
-f += '<div class="sv" style="background:#334">Çözümler</div>' + ''.join('<a class="f" href="#coz%d">Föy %d çözümü</a>' % (x['foy'], x['foy']) for L in D['levels'] for x in L['lessons'] if x.get('foy')) + '</div>'
+f += '</div>'
 f += ''.join(foy_html(x, L) for L in D['levels'] for x in L['lessons'] if x.get('foy'))
-f += '<section class="sev"><h1>Çözümler</h1><p>Önce föyü kendin tamamla; çözüme sonra bak.</p></section>' + ''.join(coz_html(x) for L in D['levels'] for x in L['lessons'] if x.get('foy'))
 sayfa(f, 'Python-Usta-Atolye-Foyleri')

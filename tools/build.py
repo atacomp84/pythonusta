@@ -5,9 +5,9 @@ import re, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 SRC = os.path.join(HERE, 'kabuk.html')   # PT Usta kabuğunun içeriği boşaltılmış kopyası (tools/kabuk_al.py yeniler)
 OUT = os.path.join(HERE, '..', 'index.html')
-import s1, s2, s3, s4, s5, s6, s7, al, s4ek, s5ek, td_a, td_b, ekler, fg, fg_s1, fg_ornek, ornek_ek
+import kit, s1, s2, s3, s4, s5, s6, s7, al, s4ek, s5ek, td_a, td_b, ekler, fg, fg_s1, fg_ornek, ornek_ek
 SEVIYELER = [s1.SEVIYE, s2.SEVIYE, s3.SEVIYE, s4.SEVIYE, s5.SEVIYE, s6.SEVIYE, s7.SEVIYE]
-SURUM = 15
+SURUM = 16
 
 D = {'levels': [], 'foys': [], 'cmd': '', 'ekler': [], 's6labs': [], 'labs13': [], 'practice': [], 'odev': {}, 'odev_sinav': {}}
 nums = set(); foys = []; SIRA = []
@@ -18,7 +18,7 @@ for S in SEVIYELER:
         d = ornek_ek.ekle(dict(d)); o = d.pop('_odev', None)
         assert d['num'] not in nums, d['num']; nums.add(d['num']); SIRA.append(d['num'])
         if o: o = dict(o); o['g'] = list(o['g']) + EKO.get(d['num'], []); D['odev'][d['num']] = o
-        if 'foy' in d: foys.append(d['foy'])
+        if 'foy' in d: foys.append(d['foy']); d['sol_html'] = kit.ogretmene(d['sol_html'], 'Föy çözümü')
         L['lessons'].append(d)
     D['levels'].append(L)
 TUM = al.A + s4ek.A4 + s5ek.A5 + td_a.TD + td_b.TD
@@ -69,7 +69,7 @@ rep('Subnetting ve adresleme alıştırmaları', 'Alıştırmalar', 0); rep('Sub
 rep("<h1>Hızlı başvuru ve ekler</h1></header>", "<h1>Öğretmen ekleri ve atölye</h1><p>Ders kazanımları, süre planı, proje değerlendirme ölçeği ve kurulu Python’da yapılacak isteğe bağlı atölye. Kartı açmak için başlığına dokun.</p></header>")
 rep("'ekler':'Hızlı başvuru ve ekler'", "'ekler':'Öğretmen ekleri ve atölye'")
 rsub(r'<section class="hero"><h1>.*?</p></section>', '<section class="hero"><h1>Python ile sıfırdan programlama</h1><p>%d seviye, %d ders. Her dersin örnekleri sayfanın içinde çalışır; her dersin bir atölye föyü ve çözümü var. Aşağıdaki panelde her kutu bir derstir; tamamladıkların yeşil yanar.</p></section>' % (len(SEVIYELER), nl))
-rsub(r'<div class="quick">.*?</div>\';', '<div class="quick"><a href="#notlar"><b>Notlarım</b><span>Sayfalara yazdığın kendi notların, tek yerde.</span></a><a href="#alistirmalar"><b>Alıştırmalar</b><span>%d çözümlü soru: cevabını yaz, uygulama kontrol etsin.</span></a><a href="#foyler"><b>Atölye föyleri</b><span>%d föy; her birinin yönergesi, soruları ve çözümü.</span></a><a href="#sinavlar"><b>Seviye sınavları</b><span>Her seviyenin sonunda kavram soruları ve uygulama görevleri.</span></a></div>\';' % (NAL, nf))
+rsub(r'<div class="quick">.*?</div>\';', '<div class="quick"><a href="#notlar"><b>Notlarım</b><span>Sayfalara yazdığın kendi notların, tek yerde.</span></a><a href="#alistirmalar"><b>Alıştırmalar</b><span>%d çözümlü soru: cevabını yaz, uygulama kontrol etsin.</span></a><a href="#foyler"><b>Atölye föyleri</b><span>%d föy; yönergeler ve sorular (çözümler öğretmen girişinde).</span></a><a href="#sinavlar"><b>Seviye sınavları</b><span>Her seviyenin sonunda kavram soruları ve uygulama görevleri.</span></a></div>\';' % (NAL, nf))
 rep('Packet Tracer’da yap ve .pkt dosyasını kaydet', 'Python’da yaz, çalıştır ve .py dosyasını kaydet', 0)
 rep("/* 'pt' = Python Usta, 'py' = Python Usta", "/* 'pt' = PT Usta, 'py' = Python Usta")
 rep('<b>Föy</b> seni Packet Tracer’da tek başına çalıştırır', '<b>Föy</b> sana tek başına program yazdırır')
