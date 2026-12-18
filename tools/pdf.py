@@ -81,7 +81,7 @@ ol.num{margin:2mm 0 3mm 5mm;padding:0}ol.num li{margin-bottom:1mm}
 .note{font-size:9.4pt;color:#445;margin-bottom:3mm}
 .als{break-inside:avoid;margin:2.2mm 0;padding-left:7mm;position:relative}.als .no{position:absolute;left:0;font-weight:700}.als .cv{font-size:9pt;color:#556}
 .ak{columns:2;column-gap:8mm;font-size:8.8pt}.ak p{break-inside:avoid;margin-bottom:1.2mm}
-.odev li{margin-bottom:1mm}
+.odev li{margin-bottom:1mm;break-inside:avoid}.odev li:last-child{break-after:avoid}
 a{color:inherit;text-decoration:none}
 '''
 def sayfa(govde, ad):
@@ -122,7 +122,7 @@ for L in D['levels']:
                 cv.append('<b>%d.</b> %s' % (i, '; '.join(E(str(f[1][0])) for f in it['f'])))
             ak += '<p><b>Ders %s</b> — %s</p>' % (x['num'], ' &nbsp; '.join(cv))
         o = D['odev'].get(x['num'])
-        if o: b += '<div class="bolum">Ödevler</div><ol class="num odev">%s</ol><p style="font-size:9pt;color:#556">Teslim: %s</p>' % (''.join('<li>%s</li>' % g for g in o['g']), o['t'])
+        if o: b += '<div class="bolum">Ödevler</div><ol class="num odev">%s</ol><p style="font-size:9pt;color:#556;break-before:avoid">Teslim: %s</p>' % (''.join('<li>%s</li>' % g for g in o['g']), o['t'])
         b += '</section>'
         if x.get('foy'): b += foy_html(x, L) + coz_html(x)
     b += '<section class="ders" id="sinav%d"><span class="et" style="background:%s">SEVİYE %d</span><h1>Seviye %d Sınavı</h1>%s</section>' % (L['n'], L['color'], L['n'], L['n'], temiz(L['exam'], cevap=False))
