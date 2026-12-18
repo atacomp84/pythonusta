@@ -9,7 +9,7 @@ def proje(no, ad, amac, ozellik, test, sure, cozum):
     return box('task', 'Seviye %d projesi: %s' % (no, ad),
                p(amac) + h3('Program şunları yapmalı') + ol(*ozellik) + h3('Kendini dene') + p(test) +
                p('<b>Süre:</b> %s. Puanlama için Ekler’deki 100 puanlık proje ölçeği kullanılabilir. Önce kâğıt üzerinde algoritmayı yaz, sonra kodla; her özelliği ekledikçe çalıştırıp dene.' % sure) +
-               ogretmene('<details class="kkq ogc"><summary>Öğretmen için: örnek çözüm</summary><div>%s</div></details>' % cozum, 'Projenin örnek çözümü'))
+               ogretmene('<details class="kkq ogc"><summary>Örnek çözüm</summary><div>%s</div></details>' % cozum, 'Projenin örnek çözümü'))
 
 I = 'Integer'
 def dec(t, ad): return ('dec', t, ad)

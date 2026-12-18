@@ -13,7 +13,7 @@ _CZD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cozum')
 CZ = {r['k']: r['h'] for r in json.load(open(os.path.join(_CZD, 'pyusta-cozumler.json'), encoding='utf-8'))['rows']}
 SINAVK = json.load(open(os.path.join(_CZD, 'pdf-ek.json'), encoding='utf-8'))['sinav']
 def _geri(x):
-    if isinstance(x, str): return re.sub(r'<div class="ogr" data-cz="(\w+)">.*?</div><!--/ogr-->', lambda m: '<div class="ogr">%s</div><!--/ogr-->' % CZ[m.group(1)], x, flags=re.S)
+    if isinstance(x, str): return re.sub(r'<div class="ogr" data-cz="(\w+)"[^>]*>.*?</div><!--/ogr-->', lambda m: '<div class="ogr">%s</div><!--/ogr-->' % CZ[m.group(1)], x, flags=re.S)
     if isinstance(x, list): return [_geri(y) for y in x]
     if isinstance(x, dict): return {k: _geri(v) for k, v in x.items()}
     return x
@@ -31,7 +31,7 @@ def temiz(s, cevap=True):
     s = re.sub(r'<details class="kkq[^"]*"><summary>(.*?)</summary>', r'<div class="kkq"><p class="kks">\1</p>', s, flags=re.S).replace('</details>', '</div>')
     s = re.sub(r'<button class="opt" data-l="(.)"><span>.</span><em>(.*?)</em></button>', r'<div class="opt"><b>\1)</b> \2</div>', s, flags=re.S)
     s = re.sub(r'<div class="cli py">(<div class="bar">[^\n]*?</div><pre>)([^<]*)', lambda m: ('<div class="cli py uzun">' if m.group(2).count('\n') > 34 else '<div class="cli py">') + m.group(1) + m.group(2), s)
-    if not cevap: s = re.sub(r'<p class="ogr-kilit">.*?</p>', '', s.replace(' Cevaplar yalnızca öğretmen hesabıyla giriş yapınca görünür.', ''))
+    if not cevap: s = re.sub(r'<p class="ogr-kilit">.*?</p>', '', s.replace(' Cevaplar öğretmenin sınıfına açınca görünür.', ''))
     if not cevap: s = re.sub(r'<p class="ogr-kilit">.*?</p>', '', re.sub(r'<div class="ogr"><div class="ans">.*?</div></div><!--/ogr-->|<div class="ans">.*?</div>', '', s, flags=re.S))
     return s
 
@@ -117,7 +117,7 @@ for s in D['practice']: PR.setdefault(s['lesson'], []).append(s)
 def kitap(ogrenci=False):
     EK = [e for e in D.get('ekler', []) if not (ogrenci and e['title'].startswith('Öğretmen için'))]
     t0 = (lambda h: re.sub(r'<div class="ogr">.*?</div><!--/ogr-->', '', re.sub(r'<details class="kkq fgd">.*?</details>', '', h, flags=re.S), flags=re.S)) if ogrenci else (lambda h: re.sub(r'<p class="ogr-kilit">.*?</p>', '', h))
-    t = lambda h: re.sub(r'🔒 ([^<]*?) yalnızca öğretmen hesabıyla giriş yapınca görünür\.', r'🔒 \1 öğretmen kitabındadır.', t0(h))
+    t = lambda h: re.sub(r'🔒 ([^<]*?) öğretmenin sınıfına açınca görünür\.', r'🔒 \1 öğretmen kitabındadır.', t0(h))
     b = kapak(('Öğrenci kitabı — ' if ogrenci else '') + 'Python Eğitim Kitabı — sıfırdan projeye: %d seviye, %d ders, %d atölye föyü, %d alıştırma.' % (len(D['levels']), sum(len(L['lessons']) for L in D['levels']), sum(1 for L in D['levels'] for x in L['lessons'] if x.get('foy')), sum(len(s['items']) for s in D['practice'])), 'Atakan Üçler · 2026')
     ic = '<div class="icd"><h2>İçindekiler</h2>'
     for L in D['levels']:

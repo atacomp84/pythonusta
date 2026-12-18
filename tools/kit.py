@@ -16,7 +16,7 @@ def kst(n, t): return '<p class="kst"><span>%d</span>%s</p>' % (n, t)
 def step(n, t): return '<div class="step"><span class="n">%d</span><div>%s</div></div>' % (n, t)
 def ogretmene(html, ne='Örnek çözüm'):
     """yalnız öğretmen/admin girişinde görünen içerik; öğrenci PDF'inde çıkarılır, öğretmen PDF'inde kilit notu çıkarılır"""
-    return '<div class="ogr">%s</div><!--/ogr--><p class="ogr-kilit">🔒 %s yalnızca öğretmen hesabıyla giriş yapınca görünür.</p>' % (html, ne)
+    return '<div class="ogr">%s</div><!--/ogr--><p class="ogr-kilit">🔒 %s öğretmenin sınıfına açınca görünür.</p>' % (html, ne)
 def ol(*items): return '<ol class="num">%s</ol>' % ''.join('<li>%s</li>' % i for i in items)
 def tw(head, rows, widths=None):
     th = ''.join('<th%s>%s</th>' % ((' style="width:%s"' % widths[i]) if widths and widths[i] else '', h) for i, h in enumerate(head))
@@ -58,7 +58,7 @@ def _sinav_sorusu(q):
     q = re.sub(r'<div class="quiz" data-a="(.)">', r'<div class="quiz sq" data-k="\1">', q)
     return re.sub(r'(<div class="ans">.*?</div>)(</div>)$', lambda m: ogretmene(m.group(1), 'Cevap') + m.group(2), q, flags=re.S)
 def exam(note, qs, tasks):
-    s = '<div class="note">%s Cevaplar yalnızca öğretmen hesabıyla giriş yapınca görünür.</div><h3>Bölüm A — Kavram soruları</h3>' % note
+    s = '<div class="note">%s Cevaplar öğretmenin sınıfına açınca görünür.</div><h3>Bölüm A — Kavram soruları</h3>' % note
     s += ''.join('<div class="exq"><div class="qn">%d</div>%s</div>' % (i + 1, _sinav_sorusu(q)) for i, q in enumerate(qs))
     return s + '<h3>Bölüm B — Uygulama görevleri</h3>' + ''.join(step(i + 1, t) for i, t in enumerate(tasks))
 def foy(amac, adimlar, sorular, dk):
