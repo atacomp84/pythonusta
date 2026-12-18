@@ -7,7 +7,7 @@ SRC = os.path.join(HERE, 'kabuk.html')   # PT Usta kabuğunun içeriği boşalt�
 OUT = os.path.join(HERE, '..', 'index.html')
 import s1, s2, s3, s4, s5, s6, s7, al
 SEVIYELER = [s1.SEVIYE, s2.SEVIYE, s3.SEVIYE, s4.SEVIYE, s5.SEVIYE, s6.SEVIYE, s7.SEVIYE]
-SURUM = 3
+SURUM = 4
 
 D = {'levels': [], 'foys': [], 'cmd': '', 'ekler': [], 's6labs': [], 'labs13': [], 'practice': [], 'odev': {}, 'odev_sinav': {}}
 nums = set(); foys = []
@@ -23,7 +23,18 @@ for S in SEVIYELER:
 D['practice'] = [s for s in al.A if s['lesson'] in nums]; NAL = sum(len(s['items']) for s in D['practice'])
 assert foys == list(range(1, len(foys) + 1)), ('föy numaraları sıralı değil', foys)
 
+def _duz(x):
+    x = re.sub(r'<code>(.*?)</code>', lambda q: '`' + q.group(1) + '`', x); return re.sub(r'<[^>]+>', '', x).replace('&lt;', '<').replace('&gt;', '>').replace('&amp;', '&')
+HWA = {}
+for L in D['levels']:
+    for d in L['lessons']:
+        o = D['odev'].get(d['num'])
+        if not o: continue
+        g = [_duz(x) for x in o['g']]; parca = [g[0:2], g[2:4], g[4:]]
+        HWA[d['num']] = [{'lv': lv, 't': (_duz(d['title'])[:100] + ' — ' + lv.lower() + ' ödev'), 'a': 'Ders ' + d['num'] + ' konusunu pekiştirmek.', 'g': p, 'd': _duz(o.get('t', ''))}
+                         for lv, p in zip(['Kolay', 'Orta', 'Zor'], parca) if p]
 h = open(SRC, encoding='utf-8').read()
+h, k = re.subn(r'(?<=<script type="application/json" id="hwarsiv">)\{\}(?=</script>)', lambda _: json.dumps(HWA, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), h, count=1); assert k == 1
 m = re.search(r'(<script type="application/json" id="bookdata">)(.*?)(</script>)', h, re.S)
 h = h[:m.start(2)] + json.dumps(D, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/') + h[m.end(2):]
 def rep(a, b, n=1):
@@ -34,7 +45,8 @@ def rsub(pat, b):
     h, k = re.subn(pat, lambda _: b, h, count=1, flags=re.S); assert k == 1, pat[:70]
 nl, nf = len(nums), len(foys)
 rep("+(L.n===7?' ve hazırlık':'')", '')
-rep('var SW=true', 'var SW=false')          # hesaplar ve çevrimdışı kayıt bu sürümde kapalı
+rep("var APP='pt'", "var APP='py'")            # hesaplar açık; PT Usta hesaplarından ayrı (süper admin ortak)
+rep("if(SW&&'serviceWorker' in navigator", "if(false&&'serviceWorker' in navigator")   # sw.js yok
 rsub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Python ile sıfırdan programlama: bol örnekli dersler, atölye föyleri, çözümler ve seviye sınavları.">')
 rep('PT Usta — Packet Tracer Eğitim Kitabı', 'Python Usta — Python Eğitim Kitabı', 0)
 rep('PT Usta', 'Python Usta', 0); rep("'ptusta-", "'pyusta-", 0)
@@ -44,7 +56,7 @@ rsub(r'<section class="hero"><h1>.*?</p></section>', '<section class="hero"><h1>
 rsub(r'<div class="quick">.*?</div>\';', '<div class="quick"><a href="#notlar"><b>Notlarım</b><span>Sayfalara yazdığın kendi notların, tek yerde.</span></a><a href="#alistirmalar"><b>Alıştırmalar</b><span>%d çözümlü soru: cevabını yaz, uygulama kontrol etsin.</span></a><a href="#foyler"><b>Atölye föyleri</b><span>%d föy; her birinin yönergesi, soruları ve çözümü.</span></a><a href="#sinavlar"><b>Seviye sınavları</b><span>Her seviyenin sonunda kavram soruları ve uygulama görevleri.</span></a></div>\';' % (NAL, nf))
 rep('Packet Tracer’da yap ve .pkt dosyasını kaydet', 'Programı yaz, çalıştır ve .py dosyasını kaydet', 0)
 rep('<b>Föy</b> seni Packet Tracer’da tek başına çalıştırır', '<b>Föy</b> sana tek başına program yazdırır')
-rsub(r'<h3>Hesaplar</h3><p>.*?</p>', '<h3>Kod kutuları</h3><p>Kod kutularındaki <b>▶ Çalıştır</b> düğmesi kodu bu sayfanın içinde çalıştırır; kutuya tıklayıp kodu değiştirebilirsin. İlk çalıştırmada Python hazırlanır, birkaç saniye sürer. Bilgisayarında Python kuruluysa aynı kodu IDLE’da da çalıştırabilirsin.</p><h3>Hesaplar</h3><p>Öğretmen, sınıf ve ödev takibi Python Usta’ya sonraki adımda eklenecek; bu sürümde ilerlemen yalnızca bu cihazda saklanır.</p>')
+rsub(r'<h3>Hesaplar</h3><p>.*?</p>', '<h3>Kod kutuları</h3><p>Kod kutularındaki <b>▶ Çalıştır</b> düğmesi kodu bu sayfanın içinde çalıştırır; kutuya tıklayıp kodu değiştirebilirsin. İlk çalıştırmada Python hazırlanır, birkaç saniye sürer. Bilgisayarında Python kuruluysa aynı kodu IDLE’da da çalıştırabilirsin.</p><h3>Hesaplar</h3><p>Öğretmenin bir sınıf açar ve sana bir katılım kodu verir; “Öğrenci kaydı” sekmesinden bu kodla kaydol. Öğretmenin onaylayınca ilerlemen, ödevlerin ve sözlü notların hesabına kaydedilir. Python Usta hesapları PT Usta hesaplarından ayrıdır; PT Usta’daki kullanıcı adınla burada giremezsin, burada ayrı kayıt olursun.</p>')
 h = re.sub(r'(<meta (?:name|property)="[^"]*" content=")[^"]*Packet Tracer[^"]*(">)', lambda q: q.group(1) + 'Python ile sıfırdan programlama: bol örnekli dersler, atölye föyleri, çözümler ve seviye sınavları.' + q.group(2), h)
 h = re.sub(r'<span id="appv">[^<]*</span>', '<span id="appv">sürüm %d</span>' % SURUM, h)
 CSS = '''<style>/*py*/.pq{min-width:0;overflow-wrap:anywhere}.pq .cli{max-width:100%}.pq .cli pre,.cli.py pre,.cli.alg pre{overflow-x:auto}.cli.py pre{white-space:pre;outline:none;min-height:1.4em}.cli.alg pre{white-space:pre}.cli .pyrun{margin-left:auto;margin-right:6px;border:0;border-radius:6px;background:#2f8f5b;color:#fff;font:600 12px/1 inherit;padding:6px 10px;cursor:pointer}.cli .pyrun[disabled]{opacity:.6;cursor:wait}
