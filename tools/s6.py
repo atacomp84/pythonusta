@@ -61,7 +61,7 @@ d62 = mk('6.2', 'Parametreler ve Argümanlar', [
   kendin('<code>carpim_tablosu(sayi, son=10)</code> fonksiyonunu yaz: sayının 1’den <code>son</code>’a kadar çarpımlarını yazdırsın.', py('def carpim_tablosu(sayi, son=10):\n    for i in range(1, son + 1):\n        print(f"{sayi} x {i} = {sayi * i}")\n\ncarpim_tablosu(6, 4)', name='cozum.py')),
   quiz('<code>def f(a, b=5): print(a + b)</code> için <code>f(2)</code> ne yazar?', ['2', '5', '7', 'Hata'], 'C', 'b verilmediği için varsayılan 5 kullanılır.'),
   gorev('Görev: (1) Adı ve tekrar sayısını alıp adı o kadar kez yazdıran fonksiyon yaz. (2) Kenarları alıp dikdörtgenin alanını ve çevresini yazdıran fonksiyon yaz. (3) Varsayılan selamı “Merhaba” olan <code>selamla(ad, selam="Merhaba")</code> yaz ve üç farklı biçimde çağır.'),
-  kopru('Fonksiyonların sonucu şimdilik yalnızca ekrana yazdı. Ama <code>len("abc")</code> sana 3’ü <b>geri veriyor</b> ve sen onu bir hesapta kullanabiliyorsun. Ders 6.3: <code>return</code>.')],
+  kopru('Bu dersin fonksiyonları sonucu ekrana yazdı. Ama Ders 4.7’de kısaca gördüğün gibi <code>len("abc")</code> sana 3’ü <b>geri veriyor</b> ve sen onu bir hesapta kullanabiliyorsun. Ders 6.3: <code>return</code>’ün bütün ayrıntıları.')],
  ex=('Bilet fiyatı', py('def bilet(yas, ogrenci=False, tam_fiyat=200):\n    if yas < 7:\n        fiyat = 0\n    elif yas < 18 or ogrenci:\n        fiyat = tam_fiyat * 0.6\n    else:\n        fiyat = tam_fiyat\n    print(f"Yaş {yas}: {fiyat:.0f} TL")\n\nbilet(5)\nbilet(16)\nbilet(22, ogrenci=True)\nbilet(40, tam_fiyat=250)', name='bilet.py')),
  ft='Parametreler', amac='Fonksiyona parametreyle bilgi göndermek; pozisyonel, adlı ve varsayılan değerli parametreleri kullanmak.',
  adimlar=['Adı alıp “Hoş geldin, …” yazdıran fonksiyonu üç farklı adla çağır.', 'İki sayıyı alıp toplamını yazdıran fonksiyon yaz.', 'Aynı fonksiyonu tek argümanla çağır; hata mesajını yaz: ....................', 'İkinci parametreye varsayılan değer 0 ver ve tek argümanla yeniden çağır.', 'Argümanları adlarıyla, ters sırada göndererek çağır.'],
@@ -71,7 +71,7 @@ d62 = mk('6.2', 'Parametreler ve Argümanlar', [
  odev=['Sıcaklığı alıp suyun hâlini yazdıran fonksiyon yaz ve beş değerle dene.', 'Bir not listesini alıp geçenleri ve kalanları sayan fonksiyon yaz.', 'Karakteri ve yüksekliği parametre alan üçgen çizme fonksiyonu yaz (varsayılan karakter “*”).'])
 
 d63 = mk('6.3', 'return: Sonucu Geri Vermek', [
-  geldik('Ders 6.2’deki <code>ortalama_yaz()</code> sonucu ekrana yazdı ve iş bitti; o ortalamayı başka bir hesapta kullanamadın. <code>len()</code>, <code>sum()</code>, <code>int()</code> ise sonucu sana <b>geri verir</b>. Kendi fonksiyonun da bunu yapabilir.'),
+  geldik('<code>return</code> ile Ders 4.7’de tanıştın; bu derste ayrıntılarını öğreneceksin. Ders 6.2’deki <code>ortalama_yaz()</code> sonucu ekrana yazdı ve iş bitti; o ortalamayı başka bir hesapta kullanamadın. <code>len()</code>, <code>sum()</code>, <code>int()</code> ise sonucu sana <b>geri verir</b>. Kendi fonksiyonun da bunu yapabilir.'),
   py('def kare(sayi):\n    return sayi * sayi\n\nsonuc = kare(5)\nprint(sonuc)\nprint(kare(3) + kare(4))', name='return1.py'),
   p('<code>return</code> iki iş yapar: değeri çağrının yapıldığı yere <b>gönderir</b> ve fonksiyonu <b>bitirir</b>. Çağrı, dönen değerin yerine geçer: <code>kare(3) + kare(4)</code> → <code>9 + 16</code>.'),
   h3('1. adım: print ile return farkı'),

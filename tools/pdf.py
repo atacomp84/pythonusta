@@ -105,7 +105,7 @@ for s in D['practice']: PR.setdefault(s['lesson'], []).append(s)
 # ───────── kitap (öğrenci sürümünde föy çözümleri, cevap anahtarları, öğretmen ekleri ve Flowgorithm cevapları yok) ─────────
 def kitap(ogrenci=False):
     EK = [e for e in D.get('ekler', []) if not (ogrenci and e['title'].startswith('Öğretmen için'))]
-    t = (lambda h: re.sub(r'<details class="kkq fgd">.*?</details>', '', h, flags=re.S)) if ogrenci else (lambda h: h)
+    t = (lambda h: re.sub(r'<details class="kkq (?:fgd|ogc)">.*?</details>', '', h, flags=re.S)) if ogrenci else (lambda h: h)
     b = kapak(('Öğrenci kitabı — ' if ogrenci else '') + 'Python Eğitim Kitabı — sıfırdan projeye: %d seviye, %d ders, %d atölye föyü, %d alıştırma.' % (len(D['levels']), sum(len(L['lessons']) for L in D['levels']), sum(1 for L in D['levels'] for x in L['lessons'] if x.get('foy')), sum(len(s['items']) for s in D['practice'])), 'Atakan Üçler · 2026')
     ic = '<div class="icd"><h2>İçindekiler</h2>'
     for L in D['levels']:

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="ATM&#8217;den para &#231;ekme"/>
+        <attribute name="authors" value="Atakan &#220;&#231;ler"/>
+        <attribute name="about" value="Python Usta - Seviye projesi - ATM&#8217;den para &#231;ekme"/>
+        <attribute name="saved" value="2026-12-18 10:00:00 AM"/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="sifre, hak, bakiye, tutar" type="Integer" array="False" size=""/>
+            <assign variable="hak" expression="3"/>
+            <assign variable="bakiye" expression="1500"/>
+            <input variable="sifre"/>
+            <while expression="sifre != 1234 and hak &gt; 1">
+                <assign variable="hak" expression="hak - 1"/>
+                <output expression="&quot;Yanl&#305;&#351; &#351;ifre. Kalan hak: &quot; &amp; hak" newline="True"/>
+                <input variable="sifre"/>
+            </while>
+            <if expression="sifre == 1234">
+                <then>
+                    <input variable="tutar"/>
+                    <if expression="tutar % 20 != 0">
+                        <then>
+                            <output expression="&quot;Tutar 20 TL&#8217;nin kat&#305; olmal&#305;&quot;" newline="True"/>
+                        </then>
+                        <else>
+                            <if expression="tutar &gt; bakiye">
+                                <then>
+                                    <output expression="&quot;Yetersiz bakiye&quot;" newline="True"/>
+                                </then>
+                                <else>
+                                    <assign variable="bakiye" expression="bakiye - tutar"/>
+                                    <output expression="&quot;Paran&#305;z&#305; al&#305;n. Kalan bakiye: &quot; &amp; bakiye" newline="True"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </then>
+                <else>
+                    <output expression="&quot;Kart&#305;n&#305;z bloke edildi&quot;" newline="True"/>
+                </else>
+            </if>
+        </body>
+    </function>
+</flowgorithm>

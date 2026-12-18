@@ -7,7 +7,7 @@ SRC = os.path.join(HERE, 'kabuk.html')   # PT Usta kabuğunun içeriği boşalt�
 OUT = os.path.join(HERE, '..', 'index.html')
 import s1, s2, s3, s4, s5, s6, s7, al, s4ek, s5ek, td_a, td_b, ekler, fg, fg_s1, fg_ornek, ornek_ek
 SEVIYELER = [s1.SEVIYE, s2.SEVIYE, s3.SEVIYE, s4.SEVIYE, s5.SEVIYE, s6.SEVIYE, s7.SEVIYE]
-SURUM = 13
+SURUM = 14
 
 D = {'levels': [], 'foys': [], 'cmd': '', 'ekler': [], 's6labs': [], 'labs13': [], 'practice': [], 'odev': {}, 'odev_sinav': {}}
 nums = set(); foys = []; SIRA = []

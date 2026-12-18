@@ -132,7 +132,14 @@ ek_sure = p('Plan bir öğretim yılını <b>36 hafta</b>, haftada <b>2 ders saa
     ol('İki haftalık satırları birleştir: bir haftada dört ders işlenir. Seviye 1–7 dersleri ve sınavları yaklaşık <b>18–20 haftada</b> biter.',
        'Her seviye sınavından önce bir saatlik tekrar bırak; sınavı haftanın son saatine koy.',
        'Kazanılan 14–16 haftayı uygulamaya ayır: 4.8 ve 5.10 için ek alıştırma setleri, 7.5–7.6 projelerine birer hafta daha, Ekler’deki Tkinter ve SQLite atölyeleri ve 4–5 haftalık bir bitirme projesi.',
-       'Blok derslerde (2+2) ilk saati ders ve örneklere, ikinci saati föye ayırmak verimli olur.')
+       'Blok derslerde (2+2) ilk saati ders ve örneklere, ikinci saati föye ayırmak verimli olur.') + \
+    h3('Üç düzeyli uygulama: minimum, normal, genişletme') + \
+    p('Her dersin bütün örneklerine ve föyün tamamına her sınıfta zaman yetmez. Dersleri sınıfın hızına göre üç düzeyde planla; düzey dersten derse değişebilir.') + \
+    tw(['Düzey', 'Derste yapılanlar', 'Ne zaman?'], [
+        ['<b>Minimum</b> (40 dk’ya sığar)', '“Buraya nasıl geldik?”, numaralı adımların ilk örnekleri, “Ara kontrol”, “Şimdi kendin yap”, föyün ilk iki maddesi. Kalan föy ödev olur.', 'Kalabalık ya da yavaş ilerleyen sınıf; tatil nedeniyle kısalan hafta.'],
+        ['<b>Normal</b> (1 ders saati + ödev)', 'Dersin bütün adımları, föyün tamamı, testin ve görevin sınıfta konuşulması; ikinci örnek ve alıştırma setleri ödev.', 'Planın varsaydığı durum.'],
+        ['<b>Genişletme</b> (hızlı öğrenciler)', '“Daha fazla örnek” kutuları, “Tamamla ve düzelt” seti, ek ödevlerin Zor olanları, Ekler’deki Flowgorithm alıştırma seti.', 'Föyü erken bitiren öğrenci ya da 4 saatlik program.']], ['22%', None, '28%']) + \
+    tip('Seviye projeleri', 'Seviye 1–6’nın son dersinde birer <b>seviye projesi</b> var (ATM, kafe fişi, akıllı ev, harcama takibi, kütüphane, stok takibi; Seviye 1–3 birer, 4–6 ikişer ders saati, toplam ≈9 saat). Bunları tekrar haftalarına (8, 18, 24, 29) ve seviye sınavından önceki saate yerleştir; zaman yoksa ödev olarak ver ve 100 puanlık ölçekle değerlendir. Projelerin örnek çözümleri öğretmen kitabındadır, öğrenci kitabında yoktur.')
 
 # ───────────────────────── 3. Rubrik ─────────────────────────
 RUB = [

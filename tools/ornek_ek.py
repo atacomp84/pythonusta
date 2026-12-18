@@ -2,7 +2,7 @@
 """Derslere eklenen “Daha fazla örnek” kutuları. Konu listesi yaygın Python alıştırmalarından (1kodum.com “Python Örnekleri”
 sayfasıyla karşılaştırılıp kitapta olmayanlar) seçildi; kod, sayılar ve açıklamalar kitabın kendi yazımıdır, kopyalanmadı.
 Her kod derlemede çalıştırılır (kit.py). build.py kutuyu dersin “Sonraki derse köprü” kutusundan hemen önce ekler."""
-from kit import py, p, box
+from kit import py, p, box, h3, ol, tw, alg
 
 def ornek(baslik, aciklama, kod, inp=(), ad='ornek.py', sonra=''):
     return '<h4 class="dfo">%s</h4>' % baslik + p(aciklama) + py(kod, inp=inp, name=ad) + (p(sonra) if sonra else '')
@@ -96,10 +96,31 @@ E['6.7'] = kutu(ornek('Yaş hesaplamak',
     'from datetime import date\n\ndef yas_hesapla(dogum, bugun):\n    yas = bugun.year - dogum.year\n    if (bugun.month, bugun.day) < (dogum.month, dogum.day):\n        yas -= 1\n    return yas\n\nbugun = date(2026, 12, 18)\nprint(yas_hesapla(date(2011, 5, 23), bugun))\nprint(yas_hesapla(date(2011, 12, 25), bugun))\nprint("Yaşanan gün:", (bugun - date(2011, 5, 23)).days)', ad='yas.py',
     sonra='İkinci kişi de 2011’de doğdu ama doğum günü (25 Aralık) 18 Aralık’tan sonra geldiği için henüz 14 yaşında.'))
 
+E['4.2'] = box('warn', 'Hata ayıklama: hatayı bulmanın yolu',
+    p('Program yazan herkes hata yapar; iyi programcı hatayı <b>hızlı bulan</b>dır. Üç tür hata vardır:') +
+    tw(['Tür', 'Ne olur?', 'Örnek'], [['Yazım (sözdizimi) hatası', 'Program hiç başlamaz; Python satırı gösterir.', 'Unutulan <code>:</code>, kapanmayan parantez → <code>SyntaxError</code>'],
+        ['Çalışma zamanı hatası', 'Program başlar, hatalı satıra gelince durur.', 'Sıfıra bölme, sayı yerine yazı → <code>ZeroDivisionError</code>, <code>ValueError</code>'],
+        ['Mantık hatası', 'Program çalışır, hata vermez ama <b>sonuç yanlıştır</b>. En sinsi türdür.', 'Toplamı döngünün içinde sıfırlamak, <code>&lt;</code> yerine <code>&lt;=</code>']]) +
+    h3('1. Hata mesajını sondan başa oku') +
+    p('IDLE’da ya da Thonny’de bir çalışma zamanı hatası şöyle görünür:') +
+    alg('Traceback (most recent call last):\n  File "ortalama.py", line 4, in <module>\n    print(toplam / adet)\nZeroDivisionError: division by zero', name='Hata mesajı') +
+    p('Son satır <b>hatanın türü</b> ve kısa açıklamasıdır (sıfıra bölme). Üstündeki satır hatanın <b>nerede</b> olduğunu söyler: 4. satır, <code>print(toplam / adet)</code>. Önce o satıra git; asıl neden çoğu zaman o satırda ya da hemen öncesindedir (burada <code>adet</code> neden 0 kaldı?).') +
+    h3('2. Mantık hatasını print ile izle') +
+    p('Şu program 1’den 5’e kadar olan sayıların toplamını (15) bulmalı ama 5 yazıyor. Hata mesajı yok; nerede yanlış?') +
+    py('for i in range(1, 6):\n    toplam = 0\n    toplam += i\nprint(toplam)', name='hatali_toplam.py') +
+    p('Döngünün içine geçici bir <code>print</code> koyup her turda değerlere bak (iz tablosu, Ders 1.1):') +
+    py('for i in range(1, 6):\n    toplam = 0\n    toplam += i\n    print("tur", i, "toplam", toplam)   # geçici kontrol satırı\nprint(toplam)', name='izle.py') +
+    p('Toplam her turda sıfırlanıyor: <code>toplam = 0</code> döngünün <b>önüne</b> alınmalı. Hatayı bulunca kontrol satırını sil.') +
+    h3('3. Adım adım çalıştır') +
+    p('Thonny’de <b>Debug</b> (böcek simgesi), IDLE’da <b>Debug → Debugger</b> ile program satır satır yürütülür ve her adımda değişkenlerin değeri görünür. Uzun döngülerde <code>print</code> daha pratik, karmaşık kararlarda adım adım çalıştırmak daha öğreticidir.') +
+    h3('Hata ayıklama sırası') +
+    ol('Mesajı oku: tür ve satır numarası.', 'O satıra ve bir önceki satırlara bak.', 'Ne olması gerektiğini tahmin et (elle hesapla).', 'Şüpheli yerlere <code>print</code> koyup değerleri gör.', 'Tek bir şeyi değiştir, tekrar çalıştır; düzelince kontrol satırlarını sil.'))
+
 KONUM = '<div class="box tip"><div class="lbl">Sonraki derse köprü</div>'
 def ekle(d):
     """ders sözlüğünün html'ine, varsa, “Daha fazla örnek” kutusunu köprüden önce ekler"""
-    k = E.get(d['num'])
+    import seviye_proje
+    k = E.get(d['num'], '') + seviye_proje.P.get(d['num'], '')
     if not k: return d
     h = d['html']
     d['html'] = h.replace(KONUM, k + KONUM, 1) if KONUM in h else h + k
