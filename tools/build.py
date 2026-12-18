@@ -5,22 +5,29 @@ import re, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 SRC = os.path.join(HERE, 'kabuk.html')   # PT Usta kabuğunun içeriği boşaltılmış kopyası (tools/kabuk_al.py yeniler)
 OUT = os.path.join(HERE, '..', 'index.html')
-import s1, s2, s3, s4, s5, s6, s7, al
+import s1, s2, s3, s4, s5, s6, s7, al, s4ek, s5ek, td_a, td_b, ekler
 SEVIYELER = [s1.SEVIYE, s2.SEVIYE, s3.SEVIYE, s4.SEVIYE, s5.SEVIYE, s6.SEVIYE, s7.SEVIYE]
-SURUM = 5
+SURUM = 6
 
 D = {'levels': [], 'foys': [], 'cmd': '', 'ekler': [], 's6labs': [], 'labs13': [], 'practice': [], 'odev': {}, 'odev_sinav': {}}
-nums = set(); foys = []
+nums = set(); foys = []; SIRA = []
+EKO = dict(al.EK); EKO.update(s4ek.EK4); EKO.update(s5ek.EK5)
 for S in SEVIYELER:
     L = dict(S); L['lessons'] = []
     for d in S['lessons']:
         d = dict(d); o = d.pop('_odev', None)
-        assert d['num'] not in nums, d['num']; nums.add(d['num'])
-        if o: o = dict(o); o['g'] = list(o['g']) + al.EK.get(d['num'], []); D['odev'][d['num']] = o
+        assert d['num'] not in nums, d['num']; nums.add(d['num']); SIRA.append(d['num'])
+        if o: o = dict(o); o['g'] = list(o['g']) + EKO.get(d['num'], []); D['odev'][d['num']] = o
         if 'foy' in d: foys.append(d['foy'])
         L['lessons'].append(d)
     D['levels'].append(L)
-D['practice'] = [s for s in al.A if s['lesson'] in nums]; NAL = sum(len(s['items']) for s in D['practice'])
+TUM = al.A + s4ek.A4 + s5ek.A5 + td_a.TD + td_b.TD
+assert len({s['id'] for s in TUM}) == len(TUM), 'alıştırma seti kimliği tekrar ediyor'
+assert {s['lesson'] for s in TUM} == nums, ('alıştırması olmayan ya da fazla ders', nums ^ {s['lesson'] for s in TUM})
+assert all(any(s['lesson'] == n and s['id'].startswith('td') for s in TUM) for n in nums), 'tamamla/düzelt seti eksik ders var'
+TUM.sort(key=lambda s: (SIRA.index(s['lesson']), s['id'].startswith('td')))   # ders sırası; her derste önce ana set, sonra tamamla/düzelt
+D['practice'] = TUM
+D['ekler'] = ekler.EKLER; NAL = sum(len(s['items']) for s in D['practice'])
 assert foys == list(range(1, len(foys) + 1)), ('föy numaraları sıralı değil', foys)
 
 def _duz(x):
@@ -45,13 +52,16 @@ def rsub(pat, b):
     h, k = re.subn(pat, lambda _: b, h, count=1, flags=re.S); assert k == 1, pat[:70]
 nl, nf = len(nums), len(foys)
 rep("+(L.n===7?' ve hazırlık':'')", '')
+h = h.replace(r'(\d)-(\d)$/', r'(\d)-(\d+)$/'); assert h.count(r'(\d)-(\d+)$/') == 6   # 5.10 gibi iki basamaklı ders numaraları
 rep("var APP='pt'", "var APP='py'")            # hesaplar açık; PT Usta hesaplarından ayrı (süper admin ortak)
 rep("if(SW&&'serviceWorker' in navigator", "if(false&&'serviceWorker' in navigator")   # sw.js yok
 rsub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="Python ile sıfırdan programlama: bol örnekli dersler, atölye föyleri, çözümler ve seviye sınavları.">')
 rep('PT Usta — Packet Tracer Eğitim Kitabı', 'Python Usta — Python Eğitim Kitabı', 0)
 rep('PT Usta', 'Python Usta', 0); rep("'ptusta-", "'pyusta-", 0)
 rep('Packet Tracer eğitim kitabı', 'Python eğitim kitabı', 0)
-rep('Subnetting ve adresleme alıştırmaları', 'Alıştırmalar', 0); rep('Subnetting alıştırmaları', 'Alıştırmalar', 0); rep("['#komutlar','Komut kütüphanesi','komutlar'],['#ekler','Hızlı başvuru ve ekler','ekler'],['#lab-kartlari','Lab kartları','lab-kartlari'],", '')
+rep('Subnetting ve adresleme alıştırmaları', 'Alıştırmalar', 0); rep('Subnetting alıştırmaları', 'Alıştırmalar', 0); rep("['#komutlar','Komut kütüphanesi','komutlar'],['#ekler','Hızlı başvuru ve ekler','ekler'],['#lab-kartlari','Lab kartları','lab-kartlari'],", "['#ekler','Öğretmen ekleri ve atölye','ekler'],")
+rep("<h1>Hızlı başvuru ve ekler</h1></header>", "<h1>Öğretmen ekleri ve atölye</h1><p>Ders kazanımları, süre planı, proje değerlendirme ölçeği ve kurulu Python’da yapılacak isteğe bağlı atölye. Kartı açmak için başlığına dokun.</p></header>")
+rep("'ekler':'Hızlı başvuru ve ekler'", "'ekler':'Öğretmen ekleri ve atölye'")
 rsub(r'<section class="hero"><h1>.*?</p></section>', '<section class="hero"><h1>Python ile sıfırdan programlama</h1><p>%d seviye, %d ders. Her dersin örnekleri sayfanın içinde çalışır; her dersin bir atölye föyü ve çözümü var. Aşağıdaki panelde her kutu bir derstir; tamamladıkların yeşil yanar.</p></section>' % (len(SEVIYELER), nl))
 rsub(r'<div class="quick">.*?</div>\';', '<div class="quick"><a href="#notlar"><b>Notlarım</b><span>Sayfalara yazdığın kendi notların, tek yerde.</span></a><a href="#alistirmalar"><b>Alıştırmalar</b><span>%d çözümlü soru: cevabını yaz, uygulama kontrol etsin.</span></a><a href="#foyler"><b>Atölye föyleri</b><span>%d föy; her birinin yönergesi, soruları ve çözümü.</span></a><a href="#sinavlar"><b>Seviye sınavları</b><span>Her seviyenin sonunda kavram soruları ve uygulama görevleri.</span></a></div>\';' % (NAL, nf))
 rep('Packet Tracer’da yap ve .pkt dosyasını kaydet', 'Programı yaz, çalıştır ve .py dosyasını kaydet', 0)

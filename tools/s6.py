@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 from kit import *
-foy_baslat(32)
+foy_baslat(37)
 
 d61 = mk('6.1', 'Fonksiyon Tanımlamak: def', [
-  geldik('<code>print()</code>, <code>input()</code>, <code>len()</code>, <code>sum()</code>: Seviye 2’den beri başkalarının yazdığı fonksiyonları adıyla çağırıyorsun. Kendi programlarında da aynı satırları tekrar tekrar yazdığın oldu. Bu derste kendi fonksiyonunu yazıyorsun: bir işe ad ver, bir kez yaz, istediğin kadar çağır.'),
+  geldik('Ders 4.7’de ilk fonksiyonlarını yazdın: <code>def</code> ile bir işe ad verdin, çağırdın, tek bir parametre gönderdin; Ders 4.8’de algoritmaları fonksiyonlara koydun. Seviye 6 bu temeli derinleştiriyor: önce programın akışını ve tanım sırasını yakından izleyecek, büyük bir programı fonksiyonlara bölmeyi (modüler programlama) öğreneceksin; sonraki derslerde birden çok parametre, <code>return</code> ve etki alanı gelecek.'),
   py('def selamla():\n    print("Merhaba!")\n    print("Python Usta’ya hoş geldin")\n\nselamla()', name='def1.py'),
   tw(['Parça', 'Görevi'], [['<code>def</code>', '“Tanımla” demektir (define).'], ['<code>selamla</code>', 'Fonksiyonun adı; değişken adı kurallarıyla, küçük harf ve alt çizgiyle.'], ['<code>():</code>', 'Parantez ve iki nokta şart.'], ['Girintili blok', 'Fonksiyonun gövdesi: çağrıldığında çalışacak satırlar.'], ['<code>selamla()</code>', 'Çağrı: gövdeyi çalıştırır.']]),
   h3('1. adım: tanımlamak çalıştırmak değildir'),
@@ -24,7 +24,7 @@ d61 = mk('6.1', 'Fonksiyon Tanımlamak: def', [
   kendin('<code>menu_goster()</code> adında, üç seçenekli bir menüyü yazdıran fonksiyon yaz ve iki kez çağır.', py('def menu_goster():\n    print("1) Ekle")\n    print("2) Listele")\n    print("3) Çıkış")\n\nmenu_goster()\nmenu_goster()', name='cozum.py')),
   quiz('Bir fonksiyon tanımlanıp hiç çağrılmazsa ne olur?', ['Hata verir', 'Gövdesi bir kez çalışır', 'Gövdesi hiç çalışmaz', 'Program durur'], 'C', 'def yalnızca tanımlar; gövdeyi çağrı çalıştırır.'),
   gorev('Görev: (1) Adını, sınıfını ve okulunu yazdıran <code>kartvizit()</code> fonksiyonunu yaz. (2) 5 satırlık yıldız üçgeni çizen bir fonksiyon yaz ve üç kez çağır. (3) Eski programlarından birini en az üç fonksiyona böl.'),
-  kopru('<code>cizgi()</code> hep 20 karakter çiziyor, <code>selamla()</code> herkese aynı şeyi söylüyor. <code>print("...")</code> gibi parantezin içine bilgi verebilsen? Ders 6.2: parametreler.')],
+  kopru('<code>cizgi()</code> hep 20 karakter çiziyor, <code>selamla()</code> herkese aynı şeyi söylüyor. Ders 4.7’de tek parametreyle bunu çözmüştün; ya çizginin hem uzunluğunu hem karakterini vermek istersen? Ders 6.2: birden çok parametre.')],
  ex=('Tekrarlayan işi fonksiyona almak', p('Önce:') + py('print("*" * 10)\nprint("Ali")\nprint("*" * 10)\nprint("*" * 10)\nprint("Ece")\nprint("*" * 10)', name='once.py', show=False) + p('Sonra:') + py('def yildiz():\n    print("*" * 10)\n\nyildiz()\nprint("Ali")\nyildiz()\nyildiz()\nprint("Ece")\nyildiz()', name='sonra.py')),
  ft='Fonksiyon Tanımlamak', amac='def ile fonksiyon tanımlamak, çağırmak ve programı fonksiyonlara bölmek.',
  adimlar=['Ekrana “Günaydın” yazdıran <code>gunaydin()</code> fonksiyonunu tanımla ve üç kez çağır.', 'Çağrıyı tanımın üstüne taşı. Hata mesajı: ....................', '30 karakterlik çizgi çizen bir fonksiyon yaz; bir başlığın altında ve üstünde kullan.', 'Bir fonksiyonun içinden başka bir fonksiyon çağır; çıktının sırasını tahmin et, sonra çalıştır.', '1’den 5’e kadar sayıları yazdıran bir fonksiyon yaz.'],
@@ -34,7 +34,7 @@ d61 = mk('6.1', 'Fonksiyon Tanımlamak: def', [
  odev=['Bir şarkının nakaratını fonksiyon yap; kıtalar arasında çağır.', 'Çarpım tablosunu (7’lik) yazdıran fonksiyon yaz ve çağır.', 'Menü gösteren, karşılayan ve veda eden üç fonksiyonla küçük bir program iskeleti kur.'])
 
 d62 = mk('6.2', 'Parametreler ve Argümanlar', [
-  geldik('Ders 6.1’deki fonksiyonlar her çağrıda aynı işi yaptı. <code>print("Merhaba")</code> ise parantez içine ne verirsen onu yazıyor. Kendi fonksiyonuna da böyle bilgi gönderebilirsin.'),
+  geldik('Ders 4.7’de <code>def selamla(ad):</code> gibi tek parametreli fonksiyon yazdın. Bu derste parametreyi baştan, daha ayrıntılı ele alıyoruz: birden çok parametre, argümanların sırası, varsayılan değer ve adıyla argüman göndermek.'),
   py('def selamla(ad):\n    print("Merhaba", ad)\n\nselamla("Ali")\nselamla("Ece")', name='param1.py'),
   tw(['Terim', 'Nerede?', 'Örnek'], [['Parametre', 'Tanımda: gelen değeri karşılayan değişken', '<code>ad</code>'], ['Argüman', 'Çağrıda: gönderilen değer', '<code>"Ali"</code>']]),
   p('Çağrıda verilen değer parametreye kopyalanır ve gövde o değerle çalışır.'),
@@ -275,7 +275,7 @@ d68 = mk('6.8', 'Hata Yakalama: try-except', [
   py('def sayi_al(mesaj, alt, ust):\n    """alt-ust aralığında geçerli bir tam sayı girilene kadar sorar."""\n    while True:\n        try:\n            deger = int(input(mesaj))\n        except ValueError:\n            print("Lütfen sayı gir")\n            continue\n        if alt <= deger <= ust:\n            return deger\n        print(f"{alt} ile {ust} arasında olmalı")\n\npuan = sayi_al("Not (0-100): ", 0, 100)\nprint("Kaydedildi:", puan)', inp=['yetmiş', '170', '70'], name='dogrula.py'),
   p('İki ayrı kontrol var: <b>tür</b> (sayı mı?) <code>try-except</code> ile, <b>aralık</b> (mantıklı mı?) <code>if</code> ile. Bu fonksiyonu bundan sonraki bütün programlarında kullanabilirsin. Kullanıcıdan gelen hiçbir veriye denetlemeden güvenme.'),
   h3('5. adım: hata ayıklama'),
-  ol(['Hata mesajının <b>son satırını</b> oku: tür ve açıklama.', 'Satır numarasına git; o satırdaki değişkenlerin o anda ne olduğunu <code>print()</code> ile yazdır.', 'Sorunu en küçük örneğe indir: hatayı veren üç satırı ayrı bir dosyada dene.', 'Bir seferde <b>tek</b> şey değiştir ve yeniden çalıştır.', 'Mantık hatasında Ders 1.1’deki gibi elle çalıştır: iz tablosu doldur.']),
+  ol('Hata mesajının <b>son satırını</b> oku: tür ve açıklama.', 'Satır numarasına git; o satırdaki değişkenlerin o anda ne olduğunu <code>print()</code> ile yazdır.', 'Sorunu en küçük örneğe indir: hatayı veren üç satırı ayrı bir dosyada dene.', 'Bir seferde <b>tek</b> şey değiştir ve yeniden çalıştır.', 'Mantık hatasında Ders 1.1’deki gibi elle çalıştır: iz tablosu doldur.'),
   warn('<code>try</code> bloğunu küçük tut: yalnızca hata verebilecek satırları içine al. Bütün programı tek bir <code>try</code> içine almak hatanın nerede olduğunu gizler.'),
   kendin('Kullanıcıdan bir liste indeksini al ve o sıradaki meyveyi yazdır. Hem sayı olmayan girişi hem sınır dışı indeksi ele al.', py('meyveler = ["elma", "armut", "kiraz"]\ntry:\n    i = int(input("Sıra (0-2): "))\n    print(meyveler[i])\nexcept ValueError:\n    print("Sayı girmelisin")\nexcept IndexError:\n    print("O sırada meyve yok")', inp=['5'], name='cozum.py')),
   quiz('<code>try</code> bloğunda hata oluşmazsa hangi bloklar çalışır?', ['except ve finally', 'else ve finally', 'Yalnızca except', 'Hiçbiri'], 'B', 'Hata yoksa except atlanır; else ve finally çalışır.'),

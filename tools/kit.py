@@ -172,3 +172,31 @@ def kaplumbaga(code, name='cizim.py', w=300, h=220):
     body = ''.join('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%s" stroke-linecap="round"/>' % (a, -b, c, -d, col, ww) for a, b, c, d, col, ww in segs)
     svg = '<svg viewBox="%.1f %.1f %.1f %.1f" style="max-width:%dpx;max-height:%dpx;width:100%%;background:#fff;border-radius:8px" xmlns="http://www.w3.org/2000/svg">%s</svg>' % (x0, -y1, x1 - x0, y1 - y0, w, h, body)
     return kod(code, 'Python — %s (turtle: kurulu Python’da çalışır)' % name) + '<div class="pyx"><span>Turtle penceresinde</span><div style="padding:10px;text-align:center">%s</div></div>' % svg
+
+# ───────── "eksik kodu tamamla" ve "hatalı programı düzelt" (alıştırma bankası; derlemede doğrulanır) ─────────
+def _kutu(code, ad='Python', k='py'):
+    return '<div class="cli %s">' % k + '<div class="bar"><i></i><i></i><i></i><span>%s</span></div><pre>%s</pre></div>' % (ad, E(code))
+def _cozum_kutu(code, inp=()):
+    out, err = run(code, inp); assert not err, ('çözüm hata verdi', code, out)
+    return '<div class="cli alg"><div class="bar"><i></i><i></i><i></i><span>Doğru program</span></div><pre>%s</pre></div><div class="pyx"><span>Ekranda</span><pre>%s</pre></div>' % (E(code), E(out) if out else '(ekrana bir şey yazılmaz)')
+def tamamla(q, code, bosluklar, inp=(), acikla='', beklenen=None):
+    """code içindeki her ____ bir boşluktur; bosluklar = [[kabul edilen cevaplar], …] (ilki doğru kodda kullanılır).
+    Doğru program çalıştırılır; beklenen verilirse çıktısı ona eşit olmalı."""
+    code = code.strip('\n'); n = code.count('____'); assert n == len(bosluklar) and n >= 1, ('boşluk sayısı', code)
+    tam = code
+    for b in bosluklar: tam = tam.replace('____', b[0], 1)
+    out, err = run(tam, inp); assert not err, ('tamamlanmış kod hata verdi', tam, out)
+    if beklenen is not None: assert out == beklenen.strip('\n'), ('beklenen çıktı tutmadı', tam, out)
+    f = [[('Boşluk' if n == 1 else '%d. boşluk' % (i + 1)), [str(x) for x in b]] for i, b in enumerate(bosluklar)]
+    return {'q': q + _kutu(code, 'Python — eksik kod'), 'f': f, 's': ([acikla] if acikla else []) + [_cozum_kutu(tam, inp)]}
+def duzelt(q, code, satir, dogrular, inp=(), acikla=''):
+    """code hatalı programdır; satir (1'den) hatalı satır, dogrular o satırın kabul edilen doğru hâlleri (ilki çözümde kullanılır).
+    Hatalı program ya hata vermeli ya da düzeltilmiş programdan farklı çıktı vermeli."""
+    code = code.strip('\n'); L = code.split('\n'); assert 1 <= satir <= len(L)
+    girinti = L[satir - 1][:len(L[satir - 1]) - len(L[satir - 1].lstrip())]
+    D = list(L); D[satir - 1] = girinti + dogrular[0].strip(); tam = '\n'.join(D)
+    o1, e1 = run(code, inp); o2, e2 = run(tam, inp)
+    assert not e2, ('düzeltilmiş kod hata verdi', tam, o2); assert e1 or o1 != o2, ('hatalı kod zaten doğru çalışıyor', code)
+    numarali = '\n'.join('%2d  %s' % (i + 1, l) for i, l in enumerate(L))
+    return {'q': q + _kutu(numarali, 'Python — hatalı program (satır numaralı)', 'alg'), 'f': [['Hatalı satır no', [str(satir)]], ['Satırın doğrusu', [d.strip() for d in dogrular]]],
+            's': ([acikla] if acikla else []) + [_cozum_kutu(tam, inp)]}

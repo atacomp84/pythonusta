@@ -20,6 +20,7 @@ async def main():
             for r in routes:
                 await pg.goto(BASE + '#' + r); await pg.wait_for_timeout(120)
                 if not await pg.evaluate("document.querySelector('#view,main,.view')?.innerText.length>40"): errs.append('boş sayfa: ' + r)
+                if await pg.evaluate("/Bu sayfa bulunamadı/.test(document.querySelector('.view h1')?.textContent||'')"): errs.append('bulunamadı: ' + r)
                 if await pg.evaluate("document.documentElement.scrollWidth>window.innerWidth+2"): over.append((width, r))
                 if width != 1100 or not re.match(r'ders-|ornek-|cozum-', r): continue
                 await pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")

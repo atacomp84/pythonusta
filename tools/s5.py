@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 from kit import *
-foy_baslat(25)
+foy_baslat(27)
 
 d51 = mk('5.1', 'Yazıda İndeks ve Dilim', [
   geldik('Ders 2.5’te yazının (<code>str</code>) tırnak içindeki karakterler olduğunu öğrendin; Ders 4.3’te <code>for harf in "Python"</code> ile harfleri tek tek gezdin. Şimdi yazının içinden istediğin harfe ya da parçaya doğrudan ulaşacaksın.'),
@@ -238,7 +238,7 @@ d57 = mk('5.7', 'Sözlük: Anahtar–Değer Çiftleri', [
   kendin('Bir Türkçe–İngilizce mini sözlük oluştur (en az dört kelime). Kullanıcının yazdığı kelimenin karşılığını göster; yoksa “Sözlükte yok” yaz.', py('sozluk = {"elma": "apple", "kitap": "book", "okul": "school", "su": "water"}\nkelime = input("Kelime: ").strip().lower()\nprint(sozluk.get(kelime, "Sözlükte yok"))', inp=['Kitap'], name='cozum.py')),
   quiz('<code>d = {"a": 1}</code>; <code>d["b"] = 2</code>; <code>d["a"] = 5</code>. <code>d</code> nedir?', ["{'a': 1, 'b': 2}", "{'a': 5, 'b': 2}", "{'a': 1, 'a': 5, 'b': 2}", 'Hata'], 'B', 'Yeni anahtar eklenir; var olan güncellenir.'),
   gorev('Görev: (1) Kendi bilgilerinle (ad, yaş, şehir, hobi) bir sözlük kur ve döngüyle yazdır. (2) Ürün–fiyat sözlüğünde en pahalı ürünü bul. (3) Bir cümledeki her harfin kaç kez geçtiğini sözlükle say.'),
-  kopru('Seviye 5 bitti: verileri liste, demet ve sözlükte saklayabiliyorsun. Programların uzadıkça aynı kod parçalarını tekrar tekrar yazdığını fark etmişsindir. Seviye 6’da bir işi bir kez yazıp adıyla çağırmayı öğreneceksin: fonksiyonlar.')],
+  kopru('Sözlükte bir anahtar yalnızca bir kez bulunabilir. Ya yalnızca “tekrarsız değerler” istiyorsan? Kayıt listesinde iki kez yazılmış öğrencileri ayıklamak, iki kulübe birden üye olanları bulmak… Ders 5.8: kümeler.')],
  ex=('Stok takibi', py('stok = {"kalem": 12, "defter": 5, "silgi": 0}\nurun = input("Satılan ürün: ").strip().lower()\nif urun not in stok:\n    print("Böyle bir ürün yok")\nelif stok[urun] == 0:\n    print("Stokta kalmadı")\nelse:\n    stok[urun] -= 1\n    print("Satıldı. Kalan:", stok[urun])\nfor ad, adet in stok.items():\n    if adet < 6:\n        print("Azalan:", ad, adet)', inp=['Defter'], name='stok.py')),
  ft='Sözlük', amac='Sözlük oluşturmak, değerlere anahtarla ulaşmak, eklemek, silmek ve döngüyle gezmek.', dk=35,
  adimlar=['Üç ürün ve fiyatından bir sözlük oluştur; bir ürünün fiyatını yazdır.', 'Yeni bir ürün ekle, birinin fiyatını güncelle.', 'Olmayan bir ürünü önce köşeli parantezle, sonra <code>get</code> ile sorgula. Fark: ....................', 'Bütün ürünleri <code>items()</code> ile “ürün: fiyat TL” biçiminde yazdır.', 'Fiyatların toplamını ve ortalamasını bul.'],
@@ -246,6 +246,8 @@ d57 = mk('5.7', 'Sözlük: Anahtar–Değer Çiftleri', [
  solcode='f = {"kalem": 15, "defter": 60, "silgi": 10}\nprint(f["defter"])\nf["çanta"] = 450\nf["kalem"] = 18\nprint(f.get("cetvel", "yok"))\nfor u, tl in f.items():\n    print(f"{u}: {tl} TL")\nprint(sum(f.values()), sum(f.values()) / len(f))',
  cevaplar=['Anahtarla.', 'Anahtar yoksa hata vermek yerine varsayılan değer döndürür.'],
  odev=['Telefon rehberi: ad–numara sözlüğü; ekle, ara, sil, listele (menülü).', 'Öğrenci–not sözlüğünde geçenleri ve kalanları iki ayrı listeye ayır.', 'Bir metindeki kelimelerin kaç kez geçtiğini say ve en çok geçen kelimeyi bul.'])
+
+from s5ek import d58, d59, d510
 
 SINAV = exam('İki bölüm, 100 puan: A kavram soruları (40), B uygulama görevleri (60). Geçme notu 70.', [
   quiz('<code>"Python"[1:4]</code> sonucu nedir?', ['"Pyt"', '"yth"', '"ytho"', '"tho"'], 'B', 'İndeks 1, 2, 3.'),
@@ -255,6 +257,9 @@ SINAV = exam('İki bölüm, 100 puan: A kavram soruları (40), B uygulama görev
   quiz('<code>a = [5, 2, 8]</code>; <code>a.sort()</code>; <code>a[0]</code> kaçtır?', ['5', '2', '8', 'Hata'], 'B', 'Sıralı liste [2, 5, 8].'),
   quiz('<code>"a,b,c".split(",")</code> ne verir?', ['Bir yazı', 'Üç elemanlı liste', 'Bir demet', 'Bir sözlük'], 'B', 'split liste verir.'),
   quiz('<code>len({"a": 1, "b": 2})</code> kaçtır?', ['1', '2', '3', '4'], 'B', 'İki anahtar–değer çifti var.'),
-  quiz('<code>for x in liste: x += 1</code> listeyi değiştirir mi?', ['Evet', 'Hayır', 'Yalnızca ilk elemanı', 'Hata verir'], 'B', 'x elemanın kopyasıdır.')],
-  ['Kullanıcıdan alınan cümlenin kelime sayısını, en uzun kelimesini ve tersten yazılışını gösteren programı yaz (20 puan).', 'Not listesi: kullanıcıdan notları al; ortalamayı, en yüksek ve en düşük notu, ortalamanın üstündekileri yazdır (20 puan).', 'Ürün–fiyat sözlüğüyle çalışan menülü program: ekle, fiyat güncelle, sil, listele, toplam (20 puan).'])
-SEVIYE = {'n': 5, 'name': 'Veri Yapıları', 'short': 'Veri yapıları', 'color': '#b8336a', 'desc': 'Çok sayıda değeri düzenli saklamak: yazı işlemleri, liste, demet ve sözlük.', 'lessons': [d51, d52, d53, d54, d55, d56, d57], 'exam': SINAV}
+  quiz('<code>for x in liste: x += 1</code> listeyi değiştirir mi?', ['Evet', 'Hayır', 'Yalnızca ilk elemanı', 'Hata verir'], 'B', 'x elemanın kopyasıdır.'),
+  quiz('<code>len({3, 1, 3, 2, 1})</code> kaçtır?', ['5', '3', '2', 'Hata'], 'B', 'Küme tekrarları atar: {1, 2, 3}.'),
+  quiz('<code>a = [1, 2]</code>; <code>b = a</code>; <code>b.append(3)</code>. <code>a</code> nedir?', ['[1, 2]', '[1, 2, 3]', '[3]', 'Hata'], 'B', 'b = a yeni liste yapmaz; iki ad aynı listeyi gösterir. Kopya için a.copy().'),
+  quiz('<code>[x * x for x in range(4) if x % 2 == 0]</code> ne verir?', ['[0, 4]', '[0, 1, 4, 9]', '[4]', '[1, 9]'], 'A', 'Yalnızca 0 ve 2 süzgeçten geçer; kareleri 0 ve 4.')],
+  ['Kullanıcıdan alınan cümlenin kelime sayısını, en uzun kelimesini ve tersten yazılışını gösteren programı yaz (20 puan).', 'Not listesi: kullanıcıdan notları al; ortalamayı, en yüksek ve en düşük notu, ortalamanın üstündekileri yazdır (20 puan).', 'Ürün–fiyat sözlüğüyle çalışan menülü program: ekle, fiyat güncelle, sil, listele, toplam (20 puan).', 'İki sınıfın kulüp listelerinden (tekrarlı kayıtlarla) iki kulübe birden üye olanları kümeyle, 70 ve üstü notları liste üreteciyle bulan program (bonus 10 puan).'])
+SEVIYE = {'n': 5, 'name': 'Veri Yapıları', 'short': 'Veri yapıları', 'color': '#b8336a', 'desc': 'Çok sayıda değeri düzenli saklamak: yazı işlemleri, liste, demet, sözlük, küme, iç içe yapılar ve kopyalama, liste üreteçleri ve sıralama.', 'lessons': [d51, d52, d53, d54, d55, d56, d57, d58, d59, d510], 'exam': SINAV}

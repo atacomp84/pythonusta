@@ -96,7 +96,8 @@ def foy_html(x, L):
 def coz_html(x):
     return '<section class="foy" id="coz%d"><div class="foyb"><small>ÇÖZÜM · FÖY %d · DERS %s</small><h2 style="string-set:alt \'Föy %d — Çözüm\'">%s</h2></div>%s</section>' % (x['foy'], x['foy'], x['num'], x['foy'], x['foy_title'], temiz(x['sol_html']))
 
-PR = {s['lesson']: s for s in D['practice']}
+PR = {}
+for s in D['practice']: PR.setdefault(s['lesson'], []).append(s)
 # ───────── kitap ─────────
 b = kapak('Python Eğitim Kitabı — sıfırdan projeye: %d seviye, %d ders, %d atölye föyü, %d alıştırma.' % (len(D['levels']), sum(len(L['lessons']) for L in D['levels']), sum(1 for L in D['levels'] for x in L['lessons'] if x.get('foy')), sum(len(s['items']) for s in D['practice'])), 'Atakan Üçler · 2026')
 ic = '<div class="icd"><h2>İçindekiler</h2>'
@@ -104,7 +105,7 @@ for L in D['levels']:
     ic += '<div class="sv" style="background:%s">Seviye %d — %s</div>' % (L['color'], L['n'], L['name'])
     for x in L['lessons']: ic += '<a href="#d%s">%s &nbsp;%s</a>' % (x['num'].replace('.', '-'), x['num'], x['title'])
     ic += '<a href="#sinav%d">Seviye %d sınavı</a>' % (L['n'], L['n'])
-ic += '<div class="sv" style="background:#334">Ekler</div><a href="#ak">Alıştırma cevapları</a><a href="#sk">Sınav cevap anahtarı</a></div>'
+ic += '<div class="sv" style="background:#334">Ekler</div><a href="#ak">Alıştırma cevapları</a><a href="#sk">Sınav cevap anahtarı</a>' + ''.join('<a href="#%s">%s</a>' % (e['id'], e['title']) for e in D.get('ekler', [])) + '</div>'
 b += ic
 ak = ''; sk = ''
 for L in D['levels']:
@@ -113,14 +114,13 @@ for L in D['levels']:
         k = x['num'].replace('.', '-')
         b += '<section class="ders" id="d%s"><span class="et" style="background:%s">SEVİYE %d · DERS %s</span><h1>%s</h1>%s' % (k, L['color'], L['n'], x['num'], x['title'], temiz(x['html']))
         if x.get('ex'): b += '<div class="bolum">İkinci örnek — %s</div>%s' % (x['ex_title'], temiz(x['ex']))
-        s = PR.get(x['num'])
-        if s:
+        for s in PR.get(x['num'], []):
             b += '<div class="bolum">Alıştırmalar — %s</div><p>%s Cevaplar kitabın sonunda.</p>' % (s['title'], s['intro'])
             cv = []
             for i, it in enumerate(s['items'], 1):
                 b += '<div class="als"><span class="no">%d.</span>%s<div class="cv">%s</div></div>' % (i, temiz(it['q']), ' &nbsp; '.join('%s: ………………' % f[0] for f in it['f']))
                 cv.append('<b>%d.</b> %s' % (i, '; '.join(E(str(f[1][0])) for f in it['f'])))
-            ak += '<p><b>Ders %s</b> — %s</p>' % (x['num'], ' &nbsp; '.join(cv))
+            ak += '<p><b>Ders %s · %s</b> — %s</p>' % (x['num'], s['title'], ' &nbsp; '.join(cv))
         o = D['odev'].get(x['num'])
         if o: b += '<div class="bolum">Ödevler</div><ol class="num odev">%s</ol><p style="font-size:9pt;color:#556;break-before:avoid">Teslim: %s</p>' % (''.join('<li>%s</li>' % g for g in o['g']), o['t'])
         b += '</section>'
@@ -128,6 +128,7 @@ for L in D['levels']:
     b += '<section class="ders" id="sinav%d"><span class="et" style="background:%s">SEVİYE %d</span><h1>Seviye %d Sınavı</h1>%s</section>' % (L['n'], L['color'], L['n'], L['n'], temiz(L['exam'], cevap=False))
     sk += '<p><b>Seviye %d:</b> %s</p>' % (L['n'], ' &nbsp; '.join('%d-%s' % (i + 1, a) for i, a in enumerate(re.findall(r'class="quiz" data-a="(.)"', L['exam']))))
 b += '<section class="ders" id="ak"><h1>Alıştırma Cevapları</h1><div class="ak">%s</div></section><section class="ders" id="sk"><h1>Sınav Cevap Anahtarı</h1>%s<p>Bölüm B görevleri öğretmen tarafından değerlendirilir.</p></section>' % (ak, sk)
+b += ''.join('<section class="ders" id="%s"><span class="et" style="background:#334">EK</span><h1>%s</h1>%s</section>' % (e['id'], e['title'], temiz(e['html'])) for e in D.get('ekler', []))
 if '--foy' not in sys.argv: sayfa(b, 'Python-Usta-Egitim-Kitabi')
 # ───────── föy kitabı ─────────
 f = kapak('Atölye Föyleri — %d föy ve çözümleri. Her föy bir dersin uygulamasıdır.' % sum(1 for L in D['levels'] for x in L['lessons'] if x.get('foy')), 'Atakan Üçler · 2026')
