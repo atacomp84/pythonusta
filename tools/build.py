@@ -77,7 +77,7 @@ def rsub(pat, b):
 nl, nf = len(nums), len(foys)
 rep("+(L.n===7?' ve hazırlık':'')", '')
 rep("t.push(['cozum-'+x.foy,'Çözüm',0]);", "t.push(['cozum-'+x.foy,teacherOn()?'Çözüm':'🔒 Çözüm',0]);")
-CZCARD = ("h+='<div class=\"cls\" id=\"czCard\"><h3 style=\"margin:0 0 4px\">Öğretmen çözümleri</h3><p class=\"sk-mut\" style=\"margin:0 0 8px;font-size:13.5px\">Ödev, proje, föy ve sınav çözümleri sayfanın içinde değil, veritabanında durur; yalnız öğretmenler ve süper admin okuyabilir. Kitap güncellenince yeni çözüm dosyasını (<code>pyusta-cozumler.json</code>) buradan yükle.</p><p id=\"czSt\" style=\"margin:0 0 8px\">Denetleniyor…</p><label class=\"pill-btn\" style=\"cursor:pointer\">Çözüm dosyasını yükle<input type=\"file\" accept=\".json,application/json\" id=\"czUp\" hidden></label></div>';")
+CZCARD = ("h+='<div class=\"cls\" id=\"czCard\"><h3 style=\"margin:0 0 4px\">Öğretmen çözümleri</h3><p class=\"sk-mut\" style=\"margin:0 0 8px;font-size:13.5px\">Ödev, proje, föy ve sınav çözümleri sayfanın içinde değil, veritabanında durur; yalnız öğretmenler ve süper admin okuyabilir. Kitap güncellenince yeni çözüm dosyasını (<code>pyusta-cozumler.json</code> ya da <code>.txt</code>) buradan yükle.</p><p id=\"czSt\" style=\"margin:0 0 8px\">Denetleniyor…</p><label class=\"pill-btn\" style=\"cursor:pointer\">Çözüm dosyasını yükle<input type=\"file\" accept=\".json,.txt,application/json,text/plain\" id=\"czUp\" hidden></label></div>';")
 CZJS = ("  (async function(){ var st=$('#czSt',view); if(!st) return; var need=D.czk||[];"
         " var r=await ACC.sb.from('solutions').select('k').eq('app',APP);"
         " if(r.error){ st.innerHTML='<b style=\"color:var(--bad)\">Çözüm tablosu yok.</b> Önce veritabanı güncellemesini (göç 10) çalıştır.'; return }"
