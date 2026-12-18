@@ -16,6 +16,8 @@ async def main():
         b = await p.chromium.launch(); errs = []; over = []; boxes = same = diff = 0; bad = []
         for width in (1100, 390):
             pg = await b.new_page(viewport={'width': width, 'height': 900})
+            # misafir uyarısı (20 sn sonra çıkan “Yetkisiz giriş” penceresi) tıklamaları kapatmasın
+            await pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#gpop{display:none!important}';document.head.appendChild(s)})")
             pg.on('pageerror', lambda e: errs.append(str(e))); Q = []; pg.on('dialog', lambda d: asyncio.ensure_future(d.accept(str(Q.pop(0)) if Q else 'q')))
             for r in routes:
                 await pg.goto(BASE + '#' + r); await pg.wait_for_timeout(120)
