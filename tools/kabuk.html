@@ -606,7 +606,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
  .sk-tw{overflow:visible}
  .stat{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}.stat div{padding:10px 11px}.stat b{font-size:21px}.stat small{font-size:12px;line-height:1.3;display:block}
 }
-</style>
+/*cz*/.quiz.sq .ogr .ans{display:block}.quiz.sq .ogr-kilit{display:none}.ogr-yok{color:var(--bad);font-size:14px}.ogr.ogr-acik{display:block}.ogr.ogr-acik+.ogr-kilit{display:none}.czbar{border:1px dashed var(--lv);border-radius:10px;padding:8px 10px;margin:10px 0;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.czbar small{flex-basis:100%;color:var(--muted)}.czb{border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:transparent;color:inherit;cursor:pointer;font:inherit}.czb.on{background:var(--ok);border-color:var(--ok);color:#fff}.quiz.sq .opt{cursor:default}.ogr{display:none}body.ogrt .ogr{display:block}body.ogrt .ogr-kilit{display:none}.ogr-kilit{font-size:13px;color:var(--ink2);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}</style>
 </head>
 <body>
 <div class="shell" id="shell">
@@ -617,7 +617,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 40</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 41</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -691,7 +691,57 @@ function linkify(html){
               .replace(/\b(Ders|ders) ([1-7])\.(\d)(?![\d.])/g,function(m,w,a,b){return BYNUM[a+'.'+b]?'<a href="#ders-'+a+'-'+b+'">'+m+'</a>':m});
   });
 }
-function enhance(root){
+var CZ=null,CZL=null,CZT=0,CZU=null,CZR=null,CZRL=null;
+function czStu(){return !!(ACC&&ACC.sb&&ACC.profile&&ACC.profile.role==='student'&&ACC.profile.approved)}
+function czOgrt(){return teacherOn()||!!window.CZ_TEST}
+function czOn(){return czOgrt()||czStu()}
+function czLoad(){
+  if(CZ||CZL) return; if(window.CZ_TEST){CZ=window.CZ_TEST; czFill(document.getElementById('view')); return}
+  if(!czOn()||!ACC||!ACC.sb) return;
+  CZL=ACC.sb.from('solutions').select('k,html').eq('app',APP).then(function(r){ CZL=null; CZT=Date.now();
+    if(r.error) CZ={__err:/solutions|relation|schema|exist|grp/i.test(r.error.message||'')?'Çözümler sunucudan alınamadı: önce veritabanı güncellemesini (göç 11) çalıştır ve Yönetim’den çözüm dosyasını yükle.':'Çözümler alınamadı: '+errTr(r.error)};
+    else { CZ={}; (r.data||[]).forEach(function(x){CZ[x.k]=x.html}) }
+    czFill(document.getElementById('view')) });
+}
+function czFill(root){
+  if(!root||!czOn()) return;
+  if(!window.CZ_TEST&&ACC.profile&&ACC.profile.role==='teacher') czBars(root);
+  var el=$$('.ogr[data-cz]:not([data-ok])',root); if(!el.length) return;
+  if(CZ&&!czOgrt()&&Date.now()-CZT>60000) CZ=null;
+  if(!CZ){czLoad(); return}
+  el.forEach(function(e){ var h=CZ[e.getAttribute('data-cz')];
+    if(h){ e.setAttribute('data-ok','1'); e.innerHTML=h; e.classList.add('ogr-acik'); enhance(e) }
+    else if(czOgrt()){ e.setAttribute('data-ok','1'); e.innerHTML='<p class="ogr-yok">'+(CZ.__err||'Bu çözüm sunucuda yok ya da eski. Süper admin Yönetim sayfasından güncel çözüm dosyasını yüklemeli.')+'</p>' } });
+}
+function czReset(){ CZ=null; CZR=null; $$('.ogr[data-ok],.ogr.ogr-acik').forEach(function(e){e.removeAttribute('data-ok'); e.classList.remove('ogr-acik'); e.textContent='Çözüm yükleniyor…'}); $$('.czbar').forEach(function(b){b.parentNode.removeChild(b)}) }
+function czRelLoad(){
+  if(CZR||CZRL||!ACC.user) return;
+  CZRL=Promise.all([ACC.sb.from('classes').select('id,name').eq('teacher_id',ACC.user.id).eq('app',APP).order('name'), ACC.sb.from('solution_release').select('class_id,grp')]).then(function(q){ CZRL=null;
+    CZR={cls:q[0].data||[], rel:{}, err:q[1].error||q[0].error};
+    (q[1].data||[]).forEach(function(x){(CZR.rel[x.grp]=CZR.rel[x.grp]||{})[x.class_id]=1});
+    czBars(document.getElementById('view')) });
+}
+function czBarHtml(g){
+  if(CZR.err) return '<b>🔓 Sınıfına açma</b> için önce veritabanı güncellemesini (göç 11) çalıştırmak gerekiyor.';
+  if(!CZR.cls.length) return '<b>🔓 Sınıfına açma:</b> henüz sınıfın yok (Sınıflarım’dan sınıf aç).';
+  return '<b>🔓 Bu çözümü sınıfına aç:</b> '+CZR.cls.map(function(c){var on=CZR.rel[g]&&CZR.rel[g][c.id]; return '<button type="button" class="czb'+(on?' on':'')+'" data-c="'+c.id+'" data-g="'+g+'">'+esc(c.name)+': '+(on?'açık ✓':'kapalı')+'</button>'}).join('')+'<small>Açtığın sınıfın onaylı öğrencileri bu çözümü görür; istediğin zaman kapatabilirsin.</small>';
+}
+function czBars(root){
+  if(!CZR){czRelLoad(); return}
+  var seen={}; $$('.ogr[data-g]',root).forEach(function(e){ var g=e.getAttribute('data-g'); if(seen[g]) return; seen[g]=1;
+    if($('.czbar[data-g="'+g+'"]',document.getElementById('view')||document)) return;
+    var b=document.createElement('div'); b.className='czbar'; b.setAttribute('data-g',g); b.innerHTML=czBarHtml(g);
+    var card=e.closest('details.card'), at=e.closest('.exq')||e;
+    if(card&&/^ek-/.test(g)){ var sm=$('summary',card); sm.parentNode.insertBefore(b,sm.nextSibling) } else at.parentNode.insertBefore(b,at) });
+}
+document.addEventListener('click',async function(ev){ var t=ev.target.closest&&ev.target.closest('.czb'); if(!t||t.disabled) return;
+  var g=t.getAttribute('data-g'), c=t.getAttribute('data-c'), on=!(CZR.rel[g]&&CZR.rel[g][c]); t.disabled=true;
+  var x=await ACC.sb.rpc('release_solution',{p_class:c,p_grp:g,p_on:on}); t.disabled=false;
+  if(x.error){ toast(/release_solution|function/.test(x.error.message||'')?'Önce veritabanı güncellemesini (göç 11) çalıştır':errTr(x.error)); return }
+  (CZR.rel[g]=CZR.rel[g]||{}); if(on) CZR.rel[g][c]=1; else delete CZR.rel[g][c];
+  $$('.czbar[data-g="'+g+'"]').forEach(function(b){b.innerHTML=czBarHtml(g)});
+  toast(on?'Çözüm sınıfa açıldı':'Çözüm sınıfa kapatıldı') });
+function enhance(root){czFill(root);
   $$('.cli',root).forEach(function(c){
     if($('.cp',c)) return; var b=document.createElement('button'); b.className='cp'; b.textContent='Kopyala'; b.type='button';
     b.addEventListener('click',function(){
@@ -765,7 +815,7 @@ function tabsHtml(x,cur){
   var s=slug(x.num), t=[['ders-'+s,'Ders',ST.done[x.num]]];
   if(x.ex) t.push(['ornek-'+s,'İkinci örnek',0]);
   if(PR[x.num]) t.push(['alistirma-'+s,'Alıştırmalar ('+PR[x.num].reduce(function(a,b){return a+b.items.length},0)+')',0]);
-  if(x.foy){t.push(['foy-'+x.foy,'Föy '+x.foy,ST.foy[x.foy]]); t.push(['cozum-'+x.foy,'Çözüm',0]);}
+  if(x.foy){t.push(['foy-'+x.foy,'Föy '+x.foy,ST.foy[x.foy]]); t.push(['cozum-'+x.foy,teacherOn()?'Çözüm':'🔒 Çözüm',0]);}
   return '<nav class="tabs" aria-label="Ders bölümleri">'+t.map(function(a){return '<a href="#'+a[0]+'"'+(a[0]===cur?' aria-current="page"':'')+(a[2]?' class="done"':'')+'><span class="d"></span>'+a[1]+'</a>'}).join('')+'</nav>';
 }
 function pager(x){
@@ -899,7 +949,7 @@ function about(){
   view.className='view';
   $('#resetBtn').addEventListener('click',function(){if(confirm('Tamamlanan dersler, föyler ve yazdığın cevaplar silinsin mi?')){ST={done:{},foy:{},ans:{},pr:{},notes:ST.notes||{},last:''}; save(); buildNav(); toast('İlerleme sıfırlandı')}});
 }
-function strip(h){return h.replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<img[^>]*>/g,' ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/\s+/g,' ')}
+function strip(h){return h.replace(/<div class="ogr"[^>]*>[\s\S]*?<\/div><!--\/ogr-->/g,' ').replace(/<svg[\s\S]*?<\/svg>/g,' ').replace(/<img[^>]*>/g,' ').replace(/<[^>]+>/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/\s+/g,' ')}
 function trl(s){return s.replace(/İ/g,'i').replace(/I/g,'ı').toLowerCase()}
 var IDX=null;
 function buildIdx(){IDX=[]; LESS.forEach(function(x){
@@ -1222,7 +1272,7 @@ function bottomAcc(){ var a=$('#bAcc'); if(!a) return; if(!ACCOUNTS){ a.style.di
   var p=ACC.user&&ACC.profile, r=p?p.role:'', h='#hesap', l=ACC.user?'Hesabım':'Giriş', n=0;
   if(r==='teacher'){ h='#sinifim'; l='Sınıflarım'; n=ACC.pend||0 } else if(r==='admin'){ h='#yonetim'; l='Yönetim'; n=ACC.sup||0 }
   a.setAttribute('href',h); $('#bAccL').textContent=l; var b=$('.bn',a); if(n){ if(!b){ b=document.createElement('b'); b.className='bn'; a.appendChild(b) } b.textContent=n } else if(b) b.remove() }
-function renderAcc(){
+function renderAcc(){document.body.classList.toggle('ogrt',teacherOn()); if(!window.CZ_TEST){ var czu=ACC&&ACC.user?ACC.user.id:null; if(czu!==CZU){ CZU=czu; czReset() } czFill(document.getElementById('view')) }
   bottomAcc();
   var box=$('#accBox'); if(!box) return;
   if(!ACCOUNTS){ box.style.display='none'; return }
@@ -1971,7 +2021,7 @@ async function adminPage(){
   var lbd=lb?Math.floor((Date.now()-new Date(lb))/864e5):null;
   h+='<div class="cls bkp"><h3 style="margin:0 0 4px">Veri yedeği</h3><p class="sk-mut" style="margin:0 0 8px;font-size:13.5px">Bütün kullanıcıları, sınıfları, ilerlemeyi, notları, ödevleri, sözlü kayıtlarını ve istekleri tek bir JSON dosyası olarak bilgisayarına indirir. Şifreler yedeğe girmez. '+(lb?'Son yedek: <b style="color:'+(lbd>7?'#dc2626':'#16a34a')+'">'+(lbd?lbd+' gün önce':'bugün')+'</b>.':'<b style="color:#dc2626">Bu tarayıcıdan hiç yedek alınmadı.</b>')+' Haftada bir almanı öneririm.</p><div class="pbtns" style="margin:0"><button class="pri" type="button" id="bkpGo">Yedeği indir</button></div><p class="sk-mut" id="bkpS" style="margin:6px 0 0;font-size:13px"></p></div>';
   if(ACC.sup) h+='<div class="cls" style="border-left:6px solid #d97706"><h3 style="margin:0">'+ACC.sup+' yardım isteği cevap bekliyor</h3><p style="margin:6px 0 0"><a class="pill-btn" href="#destek">İsteklere git →</a></p></div>';
-  h+='<div class="stat"><div><b>'+n('student')+'</b><small>öğrenci</small></div><div><b>'+n('teacher')+'</b><small>öğretmen</small></div><div><b>'+cs.length+'</b><small>sınıf</small></div><div><b>'+ps.filter(function(p){return p.last_seen&&Date.now()-new Date(p.last_seen)<7*864e5}).length+'</b><small>son 7 günde aktif</small></div></div>';
+  h+='<div class="cls" id="czCard"><h3 style="margin:0 0 4px">Öğretmen çözümleri</h3><p class="sk-mut" style="margin:0 0 8px;font-size:13.5px">Ödev, proje, föy ve sınav çözümleri sayfanın içinde değil, veritabanında durur; öğretmenler ve süper admin okur, öğrenci yalnız öğretmeninin sınıfına açtıklarını görür. Kitap güncellenince sana verilen <b>çözüm kodunu</b> aşağıya yapıştırıp <b>Kodla yükle</b>’ye bas.</p><p id="czSt" style="margin:0 0 8px">Denetleniyor…</p><div style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px"><input id="czKey" placeholder="Çözüm kodu" autocomplete="off" spellcheck="false" style="flex:1;min-width:200px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit"><button type="button" class="pill-btn" id="czKeyBtn">Kodla yükle</button></div><p class="sk-mut" style="margin:0 0 6px;font-size:13px">Ya da çözüm dosyası varsa:</p><label class="pill-btn" style="cursor:pointer">Çözüm dosyasını yükle<input type="file" accept=".json,.txt,application/json,text/plain" id="czUp" hidden></label></div>';h+='<div class="stat"><div><b>'+n('student')+'</b><small>öğrenci</small></div><div><b>'+n('teacher')+'</b><small>öğretmen</small></div><div><b>'+cs.length+'</b><small>sınıf</small></div><div><b>'+ps.filter(function(p){return p.last_seen&&Date.now()-new Date(p.last_seen)<7*864e5}).length+'</b><small>son 7 günde aktif</small></div></div>';
   var pend=ps.filter(function(p){return p.role==='pending'});
   if(pend.length) h+='<div class="cls"><h3>Onay bekleyen öğretmenler</h3>'+(pend.length?'<table class="ptab">'+pend.map(function(p){return '<tr><td>'+esc(p.full_name||p.username)+'<br><small style="color:var(--muted)">@'+esc(p.username)+' · '+fmtDate(p.created_at)+'</small></td><td style="text-align:right"><button class="pill-btn" type="button" data-role="teacher" data-id="'+p.id+'" style="padding:6px 14px;font-size:13px">Onayla</button> <button class="pill-btn ghost" type="button" data-role="student" data-id="'+p.id+'" style="padding:6px 14px;font-size:13px">Reddet</button> <button class="pill-btn ghost tdel" type="button" data-tdel="'+p.id+'" data-nm="'+esc(p.full_name||p.username)+'" data-u="'+esc(p.username)+'" data-nc="0" data-ns="0" style="padding:6px 14px;font-size:13px">Sil</button></td></tr>'}).join('')+'</table>':'<p style="color:var(--muted)">Bekleyen yok.</p>')+'</div>';
   h+='<div class="cls"><h3>Öğretmenler ve sınıfları</h3><table class="ptab"><tr><th>Öğretmen</th><th>Sınıflar</th><th>Öğrenci</th><th>Rol</th><th></th></tr>'+ps.filter(function(p){return p.role==='teacher'||p.role==='admin'}).map(function(t){ var mine=cs.filter(function(c){return c.teacher_id===t.id}); var st=ps.filter(function(p){return p.role==='student'&&mine.some(function(c){return c.id===p.class_id})}).length;
@@ -1983,6 +2033,10 @@ async function adminPage(){
   h+='<div class="cls"><h3>Bütün öğrenciler ('+stu.length+')</h3>'+(stu.length?'<table class="ptab"><tr><th>Öğrenci</th><th>Sınıf · öğretmen</th><th>Durum</th><th>Son 7 gün</th><th>Son görülme</th></tr>'+stu.map(function(p){var c=cby[p.class_id], t=c&&by[c.teacher_id]; return '<tr><td><a href="#ogrenci-'+p.id+'">'+esc(p.full_name||p.username)+'</a><br><small style="color:var(--muted)">@'+esc(p.username)+'</small></td><td>'+(c?'<a href="#sinif-'+c.id+'">'+esc(c.name)+'</a>'+(t?'<br><small style="color:var(--muted)">'+esc(t.full_name||t.username)+'</small>':''):'—')+'</td><td>'+(p.approved===false?'onay bekliyor':'onaylı')+'</td><td class="num">'+(AC.error?'—':fmtDur(mins[p.id]||0))+'</td><td>'+(p.last_seen?fmtDate(p.last_seen):'—')+'</td></tr>'}).join('')+'</table>':'<p style="color:var(--muted)">Henüz öğrenci yok.</p>')+'</div>';
   view.innerHTML=h;
   $$('[data-sap]',view).forEach(function(b){b.addEventListener('click',async function(){ var ok=this.dataset.ok==='1'; if(!ok&&!confirm('Bu öğrencinin kaydı reddedilsin mi? Öğrenci sınıftan çıkarılır.')) return; var r=await ACC.sb.rpc('approve_student',{p_user:this.dataset.sap,p_ok:ok}); if(r.error) toast(errTr(r.error)); else {toast(ok?'Öğrenci onaylandı':'Kayıt reddedildi'); adminPage()}})});
+  (async function(){ var st=$('#czSt',view); if(!st) return; var need=D.czk||[]; var r=await ACC.sb.from('solutions').select('k').eq('app',APP); if(r.error){ st.innerHTML='<b style="color:var(--bad)">Çözüm tablosu yok.</b> Önce veritabanı güncellemesini (göç 10) çalıştır.'; return } var have={}; (r.data||[]).forEach(function(x){have[x.k]=1}); var eks=need.filter(function(k){return !have[k]}).length; st.innerHTML=eks?'<b style="color:var(--bad)">'+eks+' çözüm eksik</b> (sunucuda '+(r.data||[]).length+', bu sürüm '+need.length+' bekliyor). Sana verilen çözüm kodunu yapıştırıp Kodla yükle’ye bas.':'<b style="color:var(--ok)">Güncel.</b> '+need.length+' çözüm sunucuda.' })();
+  async function czPut(j){ if(!j||j.app!==APP||!Array.isArray(j.rows)||!j.rows.length){ toast('Bu, bu kitabın çözümleri değil'); return } var st=$('#czSt',view); st.innerHTML='<span class="spin" aria-hidden="true"></span>Yükleniyor…'; var x=await ACC.sb.rpc('put_solutions',{p_app:APP,p_rows:j.rows}); if(x.error){ toast(/put_solutions|function/.test(x.error.message||'')?'Önce veritabanı güncellemesini (göç 11) çalıştır':errTr(x.error)); adminPage(); return } toast(x.data+' çözüm yüklendi'); czReset(); adminPage() }
+  var czu=$('#czUp',view); if(czu) czu.addEventListener('change',async function(){ var f=this.files[0]; if(!f) return; var j; try{ j=JSON.parse(await f.text()) }catch(e){ toast('Dosya okunamadı (JSON değil)'); return } this.value=''; czPut(j) });
+  var czk=$('#czKeyBtn',view); if(czk) czk.addEventListener('click',async function(){ var kv=($('#czKey',view).value||'').replace(/\s+/g,''); if(!kv){ toast('Önce çözüm kodunu yapıştır'); return } var st=$('#czSt',view), j; st.innerHTML='<span class="spin" aria-hidden="true"></span>Şifre çözülüyor…'; try{ var b=kv.replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='='; var raw=Uint8Array.from(atob(b),function(c){return c.charCodeAt(0)}); var r=await fetch('cozum.bin',{cache:'no-store'}); if(!r.ok) throw new Error('paket'); var buf=new Uint8Array(await r.arrayBuffer()); var key=await crypto.subtle.importKey('raw',raw,{name:'AES-GCM'},false,['decrypt']); j=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12)))) } catch(e){ toast('Kod tutmadı: kodu eksiksiz yapıştırdığından emin ol (kod bu sürüme ait olmalı)'); adminPage(); return } czPut(j) });
   $$('[data-role]',view).forEach(function(b){b.addEventListener('click',async function(){var r=await ACC.sb.rpc('set_role',{p_user:this.dataset.id,p_role:this.dataset.role}); if(r.error) toast(errTr(r.error)); else {toast(this.dataset.role==='teacher'?'Öğretmen onaylandı':'Reddedildi'); adminPage()}})});
   $$('[data-tdel]',view).forEach(function(b){b.addEventListener('click',async function(){ var nm=this.dataset.nm, u=this.dataset.u, nc=+this.dataset.nc, ns=+this.dataset.ns;
     if(!confirm('“'+nm+'” öğretmen hesabı silinsin mi?\n\n'+(nc?'Öğretmenin '+nc+' sınıfı ve bu sınıflardaki '+ns+' öğrenci hesabı da silinir (ilerlemeleri, notları, sözlüleri, ödev teslimleri).\n':'Öğretmenin sınıfı yok.\n')+'Verdiği ödevler, sözlü kayıtları ve destek istekleri de gider.')) return;
