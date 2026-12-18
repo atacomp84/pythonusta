@@ -625,7 +625,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
 "use strict";
 var PTI=JSON.parse(document.getElementById('pticons').textContent);
 var D=JSON.parse(document.getElementById('bookdata').textContent.replace(/ptico:(\w+)/g,function(m,k){return PTI[k]||m}));
-var SW=true; var APP='py'; /* 'pt' = Python Usta, 'py' = Python Usta: hesaplar ayrı, süper admin ortak */
+var SW=true; var APP='py'; /* 'pt' = PT Usta, 'py' = Python Usta: hesaplar ayrı, süper admin ortak */
 var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var view=$('#view');
 /* ---------- storage ---------- */
@@ -1026,7 +1026,7 @@ function odevTemplate(o,c){
     s+='\nTeslim edilecekler: '+od.t+'\n';
     if(o.x) s+='Uygulamada: Ders '+o.x.num+(o.x.foy?' → Föy '+o.x.foy:'')+'.\n';
   } else {
-    s+='Görevler:\n1) Dersteki görevi Programı yaz, çalıştır ve .py dosyasını kaydet.\n2) Ders sonundaki soruları yazılı olarak cevapla.\n';
+    s+='Görevler:\n1) Dersteki görevi Python’da yaz, çalıştır ve .py dosyasını kaydet.\n2) Ders sonundaki soruları yazılı olarak cevapla.\n';
   }
   s+='\nKolay gelsin.\n'+(c.imza||'');
   return s;
