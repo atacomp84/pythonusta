@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Python Usta sitesini gerçek tarayıcıda sınar: bütün sayfalar (hata, yatay taşma) ve bütün kod kutuları (sayfadaki çıktı = derlemedeki çıktı).
-1100 px öğretmen görünümüdür (öğretmene özel .ogr içerik açık, gizli çözümlerin kodları da çalıştırılır); 390 px öğrenci görünümüdür (.ogr görünmemeli).
+1100 px öğretmen görünümüdür (öğretmene özel .ogr içerik cozum/pyusta-cozumler.json'dan doldurulur ve açılır, gizli çözümlerin kodları da çalıştırılır); 390 px öğrenci görünümüdür (.ogr görünmemeli).
 Kullanım: depo kökünde `python3 -m http.server 8765` çalışırken  python3 test_site.py"""
 import asyncio, json, re, sys
 from playwright.async_api import async_playwright
@@ -19,6 +19,9 @@ async def main():
             pg = await b.new_page(viewport={'width': width, 'height': 900})
             # misafir uyarısı (20 sn sonra çıkan “Yetkisiz giriş” penceresi) tıklamaları kapatmasın
             await pg.add_init_script("document.addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent='#gpop{display:none!important}'+(%s);document.head.appendChild(s)})" % ("'.ogr{display:block!important}.ogr-kilit{display:none!important}'" if width == 1100 else "''"))
+            if width == 1100:   # öğretmen görünümü: çözümler sunucu yerine derlemenin yazdığı cozum/ dosyasından (window.CZ_TEST)
+                CZ = {r['k']: r['h'] for r in json.load(open(__file__.replace('tools/test_site.py', 'cozum/pyusta-cozumler.json'), encoding='utf-8'))['rows']}
+                await pg.add_init_script('window.CZ_TEST=' + json.dumps(CZ, ensure_ascii=False) + ';')
             pg.on('pageerror', lambda e: errs.append(str(e))); Q = []; pg.on('dialog', lambda d: asyncio.ensure_future(d.accept(str(Q.pop(0)) if Q else 'q')))
             for r in routes:
                 await pg.goto(BASE + '#' + r); await pg.wait_for_timeout(120)

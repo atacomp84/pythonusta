@@ -7,7 +7,7 @@ SRC = os.path.join(HERE, 'kabuk.html')   # PT Usta kabuğunun içeriği boşalt�
 OUT = os.path.join(HERE, '..', 'index.html')
 import kit, s1, s2, s3, s4, s5, s6, s7, al, s4ek, s5ek, td_a, td_b, ekler, fg, fg_s1, fg_ornek, ornek_ek
 SEVIYELER = [s1.SEVIYE, s2.SEVIYE, s3.SEVIYE, s4.SEVIYE, s5.SEVIYE, s6.SEVIYE, s7.SEVIYE]
-SURUM = 17
+SURUM = 18
 
 D = {'levels': [], 'foys': [], 'cmd': '', 'ekler': [], 's6labs': [], 'labs13': [], 'practice': [], 'odev': {}, 'odev_sinav': {}}
 nums = set(); foys = []; SIRA = []
@@ -44,6 +44,26 @@ for L in D['levels']:
         g = [_duz(x) for x in o['g']]; parca = [g[0:2], g[2:4], g[4:]]
         HWA[d['num']] = [{'lv': lv, 't': (_duz(d['title'])[:100] + ' — ' + lv.lower() + ' ödev'), 'a': 'Ders ' + d['num'] + ' konusunu pekiştirmek.', 'g': p, 'd': _duz(o.get('t', ''))}
                          for lv, p in zip(['Kolay', 'Orta', 'Zor'], parca) if p]
+# ───────── öğretmene özel içerik sayfadan çıkar (sürüm 18): .ogr içi veritabanına (solutions tablosu) gider ─────────
+# Sayfada yalnız yer tutucu <div class="ogr" data-cz="anahtar"> kalır; öğretmen/admin girişinde içerik Supabase'den okunur (RLS).
+# cozum/pyusta-cozumler.json → süper admin Yönetim'den yükler; cozum/ git'e girmez. PDF ve test bu dosyayı kullanır.
+import hashlib
+CZ = {}; SINAVK = {}
+def _cz(m):
+    k = hashlib.sha1(m.group(1).encode('utf-8')).hexdigest()[:16]; CZ[k] = m.group(1)
+    return '<div class="ogr" data-cz="%s">Çözüm yükleniyor…</div><!--/ogr-->' % k
+def _gez(x):
+    if isinstance(x, str): return re.sub(r'<div class="ogr">(.*?)</div><!--/ogr-->', _cz, x, flags=re.S)
+    if isinstance(x, list): return [_gez(y) for y in x]
+    if isinstance(x, dict): return {a: _gez(b) for a, b in x.items()}
+    return x
+for L in D['levels']:
+    SINAVK[str(L['n'])] = re.findall(r'class="quiz sq" data-k="(.)"', L['exam']); L['exam'] = re.sub(r' data-k="."', '', L['exam'])
+D = _gez(D); D['czk'] = sorted(CZ)
+assert 'class="ogr">' not in json.dumps(D, ensure_ascii=False), 'sayfada çözüm kaldı'
+os.makedirs(os.path.join(HERE, '..', 'cozum'), exist_ok=True)
+json.dump({'app': 'py', 'surum': SURUM, 'rows': [{'k': k, 'h': v} for k, v in sorted(CZ.items())]}, open(os.path.join(HERE, '..', 'cozum', 'pyusta-cozumler.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+json.dump({'sinav': SINAVK}, open(os.path.join(HERE, '..', 'cozum', 'pdf-ek.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 h = open(SRC, encoding='utf-8').read()
 h, k = re.subn(r'(?<=<script type="application/json" id="hwarsiv">)\{\}(?=</script>)', lambda _: json.dumps(HWA, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/'), h, count=1); assert k == 1
 m = re.search(r'(<script type="application/json" id="bookdata">)(.*?)(</script>)', h, re.S)
@@ -57,8 +77,25 @@ def rsub(pat, b):
 nl, nf = len(nums), len(foys)
 rep("+(L.n===7?' ve hazırlık':'')", '')
 rep("t.push(['cozum-'+x.foy,'Çözüm',0]);", "t.push(['cozum-'+x.foy,teacherOn()?'Çözüm':'🔒 Çözüm',0]);")
-rep("function renderAcc(){", "function renderAcc(){document.body.classList.toggle('ogrt',teacherOn());")
-rep("function strip(h){return h.replace(", "function strip(h){return h.replace(/<div class=\"ogr\">[\\s\\S]*?<\\/div><!--\\/ogr-->/g,' ').replace(")
+CZCARD = ("h+='<div class=\"cls\" id=\"czCard\"><h3 style=\"margin:0 0 4px\">Öğretmen çözümleri</h3><p class=\"sk-mut\" style=\"margin:0 0 8px;font-size:13.5px\">Ödev, proje, föy ve sınav çözümleri sayfanın içinde değil, veritabanında durur; yalnız öğretmenler ve süper admin okuyabilir. Kitap güncellenince yeni çözüm dosyasını (<code>pyusta-cozumler.json</code>) buradan yükle.</p><p id=\"czSt\" style=\"margin:0 0 8px\">Denetleniyor…</p><label class=\"pill-btn\" style=\"cursor:pointer\">Çözüm dosyasını yükle<input type=\"file\" accept=\".json,application/json\" id=\"czUp\" hidden></label></div>';")
+CZJS = ("  (async function(){ var st=$('#czSt',view); if(!st) return; var need=D.czk||[];"
+        " var r=await ACC.sb.from('solutions').select('k').eq('app',APP);"
+        " if(r.error){ st.innerHTML='<b style=\"color:var(--bad)\">Çözüm tablosu yok.</b> Önce veritabanı güncellemesini (göç 10) çalıştır.'; return }"
+        " var have={}; (r.data||[]).forEach(function(x){have[x.k]=1}); var eks=need.filter(function(k){return !have[k]}).length;"
+        " st.innerHTML=eks?'<b style=\"color:var(--bad)\">'+eks+' çözüm eksik</b> (sunucuda '+(r.data||[]).length+', bu sürüm '+need.length+' bekliyor). Güncel dosyayı yükle.':'<b style=\"color:var(--ok)\">Güncel.</b> '+need.length+' çözüm sunucuda.' })();\n"
+        "  var czu=$('#czUp',view); if(czu) czu.addEventListener('change',async function(){ var f=this.files[0]; if(!f) return; var j;"
+        " try{ j=JSON.parse(await f.text()) }catch(e){ toast('Dosya okunamadı (JSON değil)'); return }"
+        " if(!j||j.app!==APP||!Array.isArray(j.rows)||!j.rows.length){ toast('Bu dosya bu kitabın çözüm dosyası değil'); return }"
+        " var st=$('#czSt',view); st.innerHTML='<span class=\"spin\" aria-hidden=\"true\"></span>Yükleniyor…';"
+        " var x=await ACC.sb.rpc('put_solutions',{p_app:APP,p_rows:j.rows}); this.value='';"
+        " if(x.error){ toast(/put_solutions|function/.test(x.error.message||'')?'Önce veritabanı güncellemesini (göç 10) çalıştır':errTr(x.error)); adminPage(); return }"
+        " toast(x.data+' çözüm yüklendi'); czReset(); adminPage() });\n")
+
+rep("function renderAcc(){", "function renderAcc(){document.body.classList.toggle('ogrt',teacherOn()); if(window.CZ_TEST){} else if(!teacherOn()){ if(CZ) czReset() } else czFill(document.getElementById('view'));")
+rep("function enhance(root){", 'var CZ=null,CZL=null;\nfunction czOn(){return teacherOn()||!!window.CZ_TEST}\nfunction czLoad(){\n  if(CZ||CZL) return; if(window.CZ_TEST){CZ=window.CZ_TEST; czFill(document.getElementById(\'view\')); return}\n  if(!teacherOn()||!ACC||!ACC.sb) return;\n  CZL=ACC.sb.from(\'solutions\').select(\'k,html\').eq(\'app\',APP).then(function(r){ CZL=null;\n    if(r.error) CZ={__err:/solutions|relation|schema|exist/i.test(r.error.message||\'\')?\'Çözümler sunucudan alınamadı: önce veritabanı güncellemesini (göç 10) çalıştır ve Yönetim’den çözüm dosyasını yükle.\':\'Çözümler alınamadı: \'+errTr(r.error)};\n    else { CZ={}; (r.data||[]).forEach(function(x){CZ[x.k]=x.html}) }\n    czFill(document.getElementById(\'view\')) });\n}\nfunction czFill(root){\n  if(!root||!czOn()) return; var el=$$(\'.ogr[data-cz]:not([data-ok])\',root); if(!el.length) return;\n  if(!CZ){czLoad(); return}\n  el.forEach(function(e){ var h=CZ[e.getAttribute(\'data-cz\')]; e.setAttribute(\'data-ok\',\'1\');\n    if(h){ e.innerHTML=h; enhance(e) } else e.innerHTML=\'<p class="ogr-yok">\'+(CZ.__err||\'Bu çözüm sunucuda yok ya da eski. Süper admin Yönetim sayfasından güncel çözüm dosyasını yüklemeli.\')+\'</p>\' });\n}\nfunction czReset(){ CZ=null; $$(\'.ogr[data-ok]\').forEach(function(e){e.removeAttribute(\'data-ok\'); e.textContent=\'Çözüm yükleniyor…\'}) }\nfunction enhance(root){czFill(root);')
+rep("h+='<div class=\"stat\"><div><b>'+n('student')", CZCARD + "h+='<div class=\"stat\"><div><b>'+n('student')")
+rep("  $$('[data-role]',view).forEach(", CZJS + "  $$('[data-role]',view).forEach(")
+rep("function strip(h){return h.replace(", "function strip(h){return h.replace(/<div class=\"ogr\"[^>]*>[\\s\\S]*?<\\/div><!--\\/ogr-->/g,' ').replace(")
 h = h.replace(r'(\d)-(\d)$/', r'(\d)-(\d+)$/'); assert h.count(r'(\d)-(\d+)$/') == 6   # 5.10 gibi iki basamaklı ders numaraları
 rep("var APP='pt'", "var APP='py'")            # hesaplar açık; PT Usta hesaplarından ayrı (süper admin ortak)
 rep("if(SW&&'serviceWorker' in navigator", "if(false&&'serviceWorker' in navigator")   # sw.js yok
@@ -77,7 +114,7 @@ rep('<b>Föy</b> seni Packet Tracer’da tek başına çalıştırır', '<b>Föy
 rsub(r'<h3>Hesaplar</h3><p>.*?</p>', '<h3>Kod kutuları</h3><p>Kod kutularındaki <b>▶ Çalıştır</b> düğmesi kodu bu sayfanın içinde çalıştırır; kutuya tıklayıp kodu değiştirebilirsin. İlk çalıştırmada Python hazırlanır, birkaç saniye sürer. Bilgisayarında Python kuruluysa aynı kodu IDLE’da da çalıştırabilirsin.</p><h3>Hesaplar</h3><p>Öğretmenin bir sınıf açar ve sana bir katılım kodu verir; “Öğrenci kaydı” sekmesinden bu kodla kaydol. Öğretmenin onaylayınca ilerlemen, ödevlerin ve sözlü notların hesabına kaydedilir. Python Usta hesapları PT Usta hesaplarından ayrıdır; PT Usta’daki kullanıcı adınla burada giremezsin, burada ayrı kayıt olursun.</p>')
 h = re.sub(r'(<meta (?:name|property)="[^"]*" content=")[^"]*Packet Tracer[^"]*(">)', lambda q: q.group(1) + 'Python ile sıfırdan programlama: bol örnekli dersler, atölye föyleri, çözümler ve seviye sınavları.' + q.group(2), h)
 h = re.sub(r'<span id="appv">[^<]*</span>', '<span id="appv">sürüm %d</span>' % SURUM, h)
-CSS = '''<style>/*py*/.quiz.sq .ogr .ans{display:block}.quiz.sq .ogr-kilit{display:none}.quiz.sq .opt{cursor:default}.ogr{display:none}body.ogrt .ogr{display:block}body.ogrt .ogr-kilit{display:none}.ogr-kilit{font-size:13px;color:var(--ink2);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}.box h4.dfo{margin:16px 0 4px;font-size:15px}.box h4.dfo:first-of-type{margin-top:6px}.fgp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start;margin:10px 0 16px}.fgp>div>.fig,.fgp>div>.cli,.fgp>.fgw{margin:0}.fgp>div>.fig{margin-bottom:6px}.fgw{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0 16px;overflow:hidden}.fgh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid var(--line)}.fgh b{font-size:11px;letter-spacing:.08em;color:#7a52c7}.fgh span{font-weight:700;font-size:14px}.fgh small{margin-left:auto;color:var(--muted);font:12px var(--mono)}.fgs{background:#fff;padding:8px;text-align:center}.fgs svg{vertical-align:top;margin:4px 6px}@media (max-width:640px){.fgs{overflow-x:auto;-webkit-overflow-scrolling:touch}.fgs svg{max-width:none!important}}.fgs svg{display:inline-block}.fgc{margin:0;padding:8px 12px;font-size:13px;color:var(--ink2);overflow-wrap:anywhere}.fgd>div .fgw{margin:12px 0}.pq{min-width:0;overflow-wrap:anywhere}.pq .cli{max-width:100%}.pq .cli pre,.cli.py pre,.cli.alg pre{overflow-x:auto}.cli.py pre{white-space:pre;outline:none;min-height:1.4em}.cli.alg pre{white-space:pre}.cli .pyrun{margin-left:auto;margin-right:6px;border:0;border-radius:6px;background:#2f8f5b;color:#fff;font:600 12px/1 inherit;padding:6px 10px;cursor:pointer}.cli .pyrun[disabled]{opacity:.6;cursor:wait}
+CSS = '''<style>/*py*/.quiz.sq .ogr .ans{display:block}.quiz.sq .ogr-kilit{display:none}.ogr-yok{color:var(--bad);font-size:14px}.quiz.sq .opt{cursor:default}.ogr{display:none}body.ogrt .ogr{display:block}body.ogrt .ogr-kilit{display:none}.ogr-kilit{font-size:13px;color:var(--ink2);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}.box h4.dfo{margin:16px 0 4px;font-size:15px}.box h4.dfo:first-of-type{margin-top:6px}.fgp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;align-items:start;margin:10px 0 16px}.fgp>div>.fig,.fgp>div>.cli,.fgp>.fgw{margin:0}.fgp>div>.fig{margin-bottom:6px}.fgw{border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:10px 0 16px;overflow:hidden}.fgh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:8px 12px;border-bottom:1px solid var(--line)}.fgh b{font-size:11px;letter-spacing:.08em;color:#7a52c7}.fgh span{font-weight:700;font-size:14px}.fgh small{margin-left:auto;color:var(--muted);font:12px var(--mono)}.fgs{background:#fff;padding:8px;text-align:center}.fgs svg{vertical-align:top;margin:4px 6px}@media (max-width:640px){.fgs{overflow-x:auto;-webkit-overflow-scrolling:touch}.fgs svg{max-width:none!important}}.fgs svg{display:inline-block}.fgc{margin:0;padding:8px 12px;font-size:13px;color:var(--ink2);overflow-wrap:anywhere}.fgd>div .fgw{margin:12px 0}.pq{min-width:0;overflow-wrap:anywhere}.pq .cli{max-width:100%}.pq .cli pre,.cli.py pre,.cli.alg pre{overflow-x:auto}.cli.py pre{white-space:pre;outline:none;min-height:1.4em}.cli.alg pre{white-space:pre}.cli .pyrun{margin-left:auto;margin-right:6px;border:0;border-radius:6px;background:#2f8f5b;color:#fff;font:600 12px/1 inherit;padding:6px 10px;cursor:pointer}.cli .pyrun[disabled]{opacity:.6;cursor:wait}
 .pyo{margin:-6px 0 14px;border:1px solid var(--line);border-radius:0 0 10px 10px;background:var(--panel);padding:8px 12px}.pyo b{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.pyo pre{margin:4px 0 0;white-space:pre-wrap;font-size:13px}.pyo.err pre{color:var(--warn-i)}
 .pyx{margin:-6px 0 14px;border-left:3px solid var(--line2);padding:2px 0 2px 12px}.pyx span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.pyx pre{margin:2px 0 0;font-size:13px;white-space:pre-wrap}.pyx.err{border-left-color:var(--warn-b)}.pyx.err pre{color:var(--warn-i)}</style>'''
 JS = r'''<script>/*py*/(function(){var PY=null,loading=null;

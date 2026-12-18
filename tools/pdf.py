@@ -8,6 +8,16 @@ OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, 'pdf')
 os.makedirs(OUT, exist_ok=True)
 h = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
 D = json.loads(re.search(r'id="bookdata">(.*?)</script>', h, re.S).group(1).replace('<\\/', '</'))
+# sürüm 18: öğretmene özel içerik sayfada değil; derlemenin yazdığı cozum/ dosyalarından geri konur
+_CZD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'cozum')
+CZ = {r['k']: r['h'] for r in json.load(open(os.path.join(_CZD, 'pyusta-cozumler.json'), encoding='utf-8'))['rows']}
+SINAVK = json.load(open(os.path.join(_CZD, 'pdf-ek.json'), encoding='utf-8'))['sinav']
+def _geri(x):
+    if isinstance(x, str): return re.sub(r'<div class="ogr" data-cz="(\w+)">.*?</div><!--/ogr-->', lambda m: '<div class="ogr">%s</div><!--/ogr-->' % CZ[m.group(1)], x, flags=re.S)
+    if isinstance(x, list): return [_geri(y) for y in x]
+    if isinstance(x, dict): return {k: _geri(v) for k, v in x.items()}
+    return x
+D = _geri(D)
 SURUM = re.search(r'id="appv">([^<]*)<', h).group(1)
 E = html.escape
 
@@ -135,7 +145,7 @@ def kitap(ogrenci=False):
             b += '</section>'
             if x.get('foy'): b += foy_html(x, L) + ('' if ogrenci else coz_html(x))
         b += '<section class="ders" id="sinav%d"><span class="et" style="background:%s">SEVİYE %d</span><h1>Seviye %d Sınavı</h1>%s</section>' % (L['n'], L['color'], L['n'], L['n'], temiz(L['exam'], cevap=False))
-        sk += '<p><b>Seviye %d:</b> %s</p>' % (L['n'], ' &nbsp; '.join('%d-%s' % (i + 1, a) for i, a in enumerate(re.findall(r'class="quiz sq" data-k="(.)"', L['exam']))))
+        sk += '<p><b>Seviye %d:</b> %s</p>' % (L['n'], ' &nbsp; '.join('%d-%s' % (i + 1, a) for i, a in enumerate(SINAVK[str(L['n'])])))
     if not ogrenci: b += '<section class="ders" id="ak"><h1>Alıştırma Cevapları</h1><div class="ak">%s</div></section><section class="ders" id="sk"><h1>Sınav Cevap Anahtarı</h1>%s<p>Bölüm B görevleri öğretmen tarafından değerlendirilir.</p></section>' % (ak, sk)
     b += ''.join('<section class="ders" id="%s"><span class="et" style="background:#334">EK</span><h1>%s</h1>%s</section>' % (e['id'], e['title'], temiz(t(e['html']))) for e in EK)
     return b
