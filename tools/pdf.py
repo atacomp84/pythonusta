@@ -28,6 +28,14 @@ def temiz(s, cevap=True):
         w, h = int(m.group(1)), int(m.group(2)); k = min(150 / (w * .2646), 170 / (h * .2646), 1.0)
         return '<svg viewBox="0 0 %d %d" style="width:%.1fmm;height:%.1fmm"' % (w, h, w * .2646 * k, h * .2646 * k)
     s = re.sub(r'<svg viewBox="0 0 (\d+) (\d+)" width="\d+" height="\d+" style="max-width:100%;height:auto"', _fgboy, s)
+    def _akis(m):   # Python akış şeması: boş yanları kırp, yazı ~9 pt olsun (en çok 160 × 200 mm)
+        g = m.group(0); h = int(m.group(1)); xs = [float(v) for v in re.findall(r' x="([\d.]+)"', g)]
+        xs += [float(a) + float(b) for a, b in re.findall(r' x="([\d.]+)" y="[\d.]+" width="([\d.]+)"', g)]
+        xs += [float(v) for v in re.findall(r'(?<=[" ])([\d.]+),[\d.]+', g)]
+        x0, x1 = max(min(xs) - 34, 0), min(max(xs) + 34, 470); w = x1 - x0
+        k = min(1.25 * .3528, 160 / w, 200 / h)   # mm / birim
+        return re.sub(r'<svg width="470pt" height="\d+pt" viewBox="0 0 470 (\d+)"', '<svg style="width:%.1fmm;height:%.1fmm;max-width:none;max-height:none" viewBox="%.1f 0 %.1f %d"' % (w * k, h * k, x0, w, h), g, count=1)
+    s = re.sub(r'<svg width="470pt" height="\d+pt" viewBox="0 0 470 (\d+)".*?</svg>', _akis, s, flags=re.S)
     s = re.sub(r'<details class="kkq[^"]*"><summary>(.*?)</summary>', r'<div class="kkq"><p class="kks">\1</p>', s, flags=re.S).replace('</details>', '</div>')
     s = re.sub(r'<button class="opt" data-l="(.)"><span>.</span><em>(.*?)</em></button>', r'<div class="opt"><b>\1)</b> \2</div>', s, flags=re.S)
     s = re.sub(r'<div class="cli py">(<div class="bar">[^\n]*?</div><pre>)([^<]*)', lambda m: ('<div class="cli py uzun">' if m.group(2).count('\n') > 34 else '<div class="cli py">') + m.group(1) + m.group(2), s)
@@ -87,6 +95,7 @@ code{font:9pt "DejaVu Sans Mono",monospace;background:#eef2f6;padding:0 2px;bord
 .quiz{border:.6pt solid #c9d6e4;border-radius:1.5mm;padding:2mm 3mm;margin:3mm 0;break-inside:avoid}.quiz .q{margin-bottom:1.2mm}.opt{margin:.4mm 0 .4mm 3mm}
 .ans{margin-top:1.5mm;font-size:8.6pt;color:#556;border-top:.4pt dotted #8a97a6;padding-top:1mm}
 .step{display:flex;gap:2.5mm;margin:1.8mm 0;break-inside:avoid}.step .n{flex:none;width:5.5mm;height:5.5mm;line-height:5.5mm;text-align:center;border-radius:1.2mm;background:#e9f0f6;font:700 8.6pt "DM Sans"}
+.cizalan{display:block;height:85mm;border:.4mm dashed #9aa8b6;border-radius:2mm;margin:3mm 0;padding:1.5mm 2.5mm;break-inside:avoid}.cizalan small{color:#6b7a89;font-size:8pt;font-weight:700;letter-spacing:.04em}
 .fig{text-align:center;margin:3mm 0;break-inside:avoid}.fig svg{max-width:120mm;max-height:150mm}.fgw{border:.3mm solid #cfd6de;border-radius:2mm;margin:3mm 0;break-inside:avoid}.fgh{padding:1.5mm 3mm;border-bottom:.3mm solid #cfd6de;font-size:9.5pt}.fgh b{color:#7a52c7;font-size:7.5pt;letter-spacing:.08em;margin-right:3mm}.fgh span{font-weight:700}.fgh small{float:right;color:#667;font-size:7.5pt}.fgs{text-align:center;padding:2mm}.fgs svg{max-width:150mm}.fgc{margin:0;padding:1.5mm 3mm;font-size:8.6pt;color:#334}.fgp>div>.fig{margin-bottom:1mm}.cap{font-size:8.6pt;color:#556}
 ol.num{margin:2mm 0 3mm 5mm;padding:0}ol.num li{margin-bottom:1mm}
 .foy{break-before:page}.foyb{background:#1a2230;color:#fff;border-radius:1.5mm;padding:2.5mm 4mm;margin-bottom:3mm}.foyb small{font:700 8pt "DM Sans";letter-spacing:.14em;color:#9fe3bd}.foyb h1,.foyb h2{color:#fff;margin:0;font-size:15pt;border:0}
@@ -104,7 +113,7 @@ def sayfa(govde, ad):
     yol = os.path.join(OUT, ad + '.pdf'); d = HTML(string=doc).render(); d.write_pdf(yol); print(ad, len(d.pages), 'sayfa'); return yol
 
 def kapak(alt, acik):
-    return ('<div class="kapak"><div class="ust">ATAKAN ÜÇLER</div><h1>Python Usta</h1><p>%s</p><div class="kod">print("Merhaba, Python!")<br>for adim in range(1, 47):<br>&nbsp;&nbsp;&nbsp;&nbsp;ogren(adim)</div><div class="yazar">%s</div></div>' % (alt, acik) +
+    return ('<div class="kapak"><div class="ust">ATAKAN ÜÇLER</div><h1>Python Usta</h1><p>%s</p><div class="kod">print("Merhaba, Python!")<br>for adim in range(1, %d):<br>&nbsp;&nbsp;&nbsp;&nbsp;ogren(adim)</div><div class="yazar">%s</div></div>' % (alt, sum(len(L['lessons']) for L in D['levels']) + 1, acik) +
             '<div class="kunye"><b>Python Usta — Python Eğitim Kitabı</b><br>Yazan: Atakan Üçler<br>© 2026 Atakan Üçler. Tüm hakları saklıdır. Yazarın yazılı izni olmadan çoğaltılamaz, dağıtılamaz.<br>Kod örneklerinin “Ekranda” çıktıları, kodlar gerçekten çalıştırılarak üretilmiştir (Python 3.13).<br>Kodları bu PDF’ten kopyalamayın: PDF’ten kopyalanan metinde satır başı boşlukları (girintiler) ve boş satırlar kaybolabilir; Python kodu girintisiz çalışmaz. Kodu kendiniz yazın ya da sitedeki <b>Kopyala</b> düğmesini kullanın.<br>Uygulama %s ile aynı içerik.</div>' % SURUM)
 def foy_html(x, L):
     return '<section class="foy" id="foy%d"><div class="foyb"><small>ATÖLYE FÖYÜ %d · DERS %s · %d DK</small><h2 style="string-set:alt \'Atölye Föyü %d\'">%s</h2></div>%s</section>' % (x['foy'], x['foy'], x['num'], x.get('foy_min', 30), x['foy'], x['foy_title'], temiz(x['foy_html']))

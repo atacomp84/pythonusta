@@ -64,6 +64,8 @@ def exam(note, qs, tasks):
 def foy(amac, adimlar, sorular, dk):
     s = '<div class="fhead"><span>Ad Soyad: <u></u></span><span>Sınıf / No: <u class="s"></u></span><span>Tarih: <u class="s"></u></span><span>Süre: <b>%d dk</b></span></div>' % dk
     s += p('<b>Amaç:</b> ' + amac) + h3('Yönerge') + ''.join(step(i + 1, t) for i, t in enumerate(adimlar))
+    cz = [k for k, r in (('Akış şeması', r'(şema|akış)\S*\s+(\S+\s+)?çiz'), ('İz tablosu', r'iz tablosu')) if any(re.search(r, re.sub('<[^>]+>', '', t), re.I) for t in adimlar)]
+    if cz: s += '<div class="cizalan"><small>%s alanı</small></div>' % ' / '.join(cz)   # yalnız baskıda görünür
     return s + h3('Sorular') + ''.join('<div class="fq"><p>%d. %s</p><div class="ln"></div><div class="ln"></div></div>' % (i + 1, q) for i, q in enumerate(sorular))
 def sol(govde, cevaplar): return govde + h3('Soruların cevapları') + ''.join(step(i + 1, c) for i, c in enumerate(cevaplar))
 def ders(num, title, body, ex=None, foyno=None, foy_title=None, foy_html=None, sol_html=None, dk=20, odev=None, teslim='Program dosyası (.py) ya da ekran görüntüsü'):
