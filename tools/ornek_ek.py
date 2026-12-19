@@ -116,6 +116,66 @@ E['4.2'] = box('warn', 'Hata ayıklama: hatayı bulmanın yolu',
     h3('Hata ayıklama sırası') +
     ol('Mesajı oku: tür ve satır numarası.', 'O satıra ve bir önceki satırlara bak.', 'Ne olması gerektiğini tahmin et (elle hesapla).', 'Şüpheli yerlere <code>print</code> koyup değerleri gör.', 'Tek bir şeyi değiştir, tekrar çalıştır; düzelince kontrol satırlarını sil.'))
 
+E['6.8'] = kutu(
+  ornek('Bozuk satırları atlayarak ortalama',
+    'Öğretmen notları virgülle yazmış ama arada yanlış girilmiş değerler var. <code>try</code> döngünün <b>içinde</b> olunca hatalı değer atlanır, döngü durmaz.',
+    'giris = "70, 85, yetmiş, 90, , 100"\ntoplam = 0\nadet = 0\natlanan = 0\nfor parca in giris.split(","):\n    try:\n        puan = int(parca)\n    except ValueError:\n        atlanan += 1\n        continue\n    toplam += puan\n    adet += 1\nprint("Geçerli not:", adet, "| Atlanan:", atlanan)\nprint("Ortalama:", toplam / adet)', ad='guvenli_ortalama.py',
+    sonra='<code>int(" 85")</code> baştaki boşluğa takılmaz; ama <code>"yetmiş"</code> ve boş parça <code>ValueError</code> verir. <code>try</code> döngünün dışında olsaydı ilk hatada bütün döngü biterdi.'),
+  ornek('Sözlükte olmayan anahtar: KeyError',
+    'Kantinde olmayan bir ürün sorulunca sözlük <code>KeyError</code> verir. Bunu da yakalayabiliriz.',
+    'fiyat = {"simit": 15, "ayran": 20, "tost": 45}\nfor istek in ["tost", "pizza", "ayran"]:\n    try:\n        print(istek, fiyat[istek], "TL")\n    except KeyError:\n        print(istek, "kantinde yok")', ad='kantin.py',
+    sonra='Aynı işi <code>fiyat.get(istek)</code> ile de yapabilirsin (Ders 5.7). <code>try</code> özellikle bir işlemin birçok yerinde hata çıkabiliyorsa kullanışlıdır.'),
+  ornek('Hata mesajını yakalamak: except … as',
+    '<code>except ValueError as hata:</code> yazınca Python’un kendi açıklaması <code>hata</code> değişkenine girer; kullanıcıya ya da kayda yazdırılabilir.',
+    'for deger in ["42", "4,5", "on"]:\n    try:\n        print(int(deger) * 2)\n    except ValueError as hata:\n        print("Olmadı →", hata)', ad='hata_mesaji.py',
+    sonra='Bu kalıbı seviyenin sonundaki hesap makinesi projesinde de göreceksin.'))
+
+E['7.1'] = kutu(
+  ornek('Metin istatistiği: satır, kelime, en sık kelime',
+    'Bir dosyayı okuyup kaç satır ve kaç kelime olduğunu, en çok geçen kelimeyi bulalım. Sayma işini sözlük yapar (Ders 5.7).',
+    'with open("siir.txt", "w", encoding="utf-8") as d:\n    d.write("deniz mavi gök mavi\\nkuşlar uçar gökte\\nmavi mavi dalgalar\\n")\n\nsatir_sayisi = 0\nsayac = {}\nwith open("siir.txt", encoding="utf-8") as d:\n    for satir in d:\n        satir_sayisi += 1\n        for kelime in satir.split():\n            sayac[kelime] = sayac.get(kelime, 0) + 1\nen_sik = max(sayac, key=sayac.get)\nprint("Satır:", satir_sayisi)\nprint("Kelime:", sum(sayac.values()))\nprint("En sık:", en_sik, sayac[en_sik], "kez")', ad='metin_istatistik.py',
+    sonra='<code>max(sayac, key=sayac.get)</code>: anahtarları, sözlükteki değerlerine göre karşılaştırır ve en büyüğünü verir.'),
+  ornek('Bir dosyadan okuyup başka dosyaya yazmak',
+    'Not listesinden geçenleri <code>gecenler.txt</code>, kalanları <code>kalanlar.txt</code> dosyasına ayıralım. Üç dosya aynı anda açık olabilir.',
+    'with open("sinav_sonuclari.txt", "w", encoding="utf-8") as d:\n    d.write("Ali;70\\nEce;95\\nCan;40\\nSu;48\\nMert;50\\n")\n\nwith open("sinav_sonuclari.txt", encoding="utf-8") as kaynak, \\\n     open("gecenler.txt", "w", encoding="utf-8") as gec, \\\n     open("kalanlar.txt", "w", encoding="utf-8") as kal:\n    for satir in kaynak:\n        ad, puan = satir.strip().split(";")\n        if int(puan) >= 50:\n            gec.write(ad + "\\n")\n        else:\n            kal.write(ad + "\\n")\n\nfor dosya in ["gecenler.txt", "kalanlar.txt"]:\n    with open(dosya, encoding="utf-8") as d:\n        print(dosya, "→", d.read().split())', ad='ayir.py',
+    sonra='Satır sonundaki <code>\\</code> uzun satırı bölmeye yarar; üç <code>open</code> tek <code>with</code> içinde.'),
+  ornek('Program kaç kez açıldı? (kalıcı sayaç)',
+    'Değişkenler program kapanınca silinir; dosya kalır. Sayacı dosyada tutarsak her açılışta kaldığı yerden devam eder. Dosya ilk açılışta yoktur; <code>FileNotFoundError</code> ile sıfırdan başlarız.',
+    'def acilis():\n    try:\n        with open("acilis_sayaci.txt", encoding="utf-8") as d:\n            sayi = int(d.read())\n    except FileNotFoundError:\n        sayi = 0\n    sayi += 1\n    with open("acilis_sayaci.txt", "w", encoding="utf-8") as d:\n        d.write(str(sayi))\n    print(f"Bu program {sayi}. kez açıldı")\n\nacilis()   # programı üç kez açmış gibi\nacilis()\nacilis()', ad='sayac.py',
+    sonra='Kendi bilgisayarında fonksiyonu bir kez çağır ve programı birkaç kez çalıştır: sayı her seferinde artar. <code>acilis_sayaci.txt</code> dosyasını silersen 1’den başlar.'))
+
+E['7.2'] = kutu(
+  ornek('Kaydı güncellemek: yükle → değiştir → kaydet',
+    'JSON dosyasındaki veriyi değiştirmenin tek yolu budur: hepsini yükle, bellekte değiştir, hepsini geri yaz.',
+    'import json\n\nwith open("not_defteri.json", "w", encoding="utf-8") as d:\n    json.dump({"Ali": [70], "Ece": [95, 85]}, d, ensure_ascii=False)\n\nwith open("not_defteri.json", encoding="utf-8") as d:\n    sinif = json.load(d)\nsinif["Ali"].append(90)      # Ali’ye yeni not\nsinif["Can"] = [60]          # yeni öğrenci\nwith open("not_defteri.json", "w", encoding="utf-8") as d:\n    json.dump(sinif, d, ensure_ascii=False, indent=2)\n\nwith open("not_defteri.json", encoding="utf-8") as d:\n    for ad, notlar in json.load(d).items():\n        print(ad, notlar)', ad='guncelle.py',
+    sonra='<code>"w"</code> kipi dosyayı baştan yazar; bu yüzden önce okuyup sonra <b>bütün</b> veriyi geri yazıyoruz. Sadece yeni notu yazsaydık eski kayıtlar silinirdi.'),
+  ornek('Rehberde arama',
+    'Rehber bir sözlük olarak kaydedilir; aranan ad <code>.get()</code> ile bulunur, yoksa uyarı verilir.',
+    'import json\n\nrehber = {"Ayşe": "0555 111 22 33", "Mehmet": "0532 444 55 66"}\nwith open("telefonlar.json", "w", encoding="utf-8") as d:\n    json.dump(rehber, d, ensure_ascii=False, indent=2)\n\nwith open("telefonlar.json", encoding="utf-8") as d:\n    rehber = json.load(d)\nfor aranan in ["mehmet", "Zeynep"]:\n    tel = rehber.get(aranan.capitalize())\n    print(aranan, "→", tel if tel else "kayıtlı değil")', ad='rehber_ara.py',
+    sonra='<code>.capitalize()</code> ilk harfi büyütür; kullanıcı “mehmet” yazsa da kayıt bulunur.'),
+  ornek('Ayarlar dosyası: varsayılanlar + kayıtlı ayarlar',
+    'Oyunların ayar dosyası gibi: her ayarın bir varsayılanı vardır, kullanıcı değiştirdiği ayarları kaydeder. Açılışta ikisi birleştirilir.',
+    'import json\n\nVARSAYILAN = {"ses": 50, "zorluk": "orta", "tema": "açık"}\n\nwith open("oyun_ayarlari.json", "w", encoding="utf-8") as d:\n    json.dump({"tema": "koyu"}, d, ensure_ascii=False)   # kullanıcı yalnız temayı değiştirmiş\n\nayarlar = dict(VARSAYILAN)          # kopyası\ntry:\n    with open("oyun_ayarlari.json", encoding="utf-8") as d:\n        ayarlar.update(json.load(d))\nexcept FileNotFoundError:\n    pass\nprint(ayarlar)', ad='ayarlar.py',
+    sonra='<code>update</code>, kayıtlı ayarları varsayılanların üstüne yazar. <code>dict(VARSAYILAN)</code> kopya alır; asıl varsayılanlar bozulmaz (Ders 5.9).'))
+
+E['7.3'] = kutu(
+  ornek('Nesneyi yazdırmak: __str__',
+    'Nesneyi <code>print</code> ile yazdırınca <code>&lt;__main__.Kitap object at 0x…&gt;</code> gibi anlamsız bir yazı çıkar. <code>__str__</code> metodu nesnenin nasıl yazılacağını belirler.',
+    'class Kitap:\n    def __init__(self, ad, yazar, sayfa):\n        self.ad = ad\n        self.yazar = yazar\n        self.sayfa = sayfa\n\n    def __str__(self):\n        return f"{self.ad} ({self.yazar}, {self.sayfa} sayfa)"\n\nk = Kitap("Kayıp Ada", "Elif Yazar", 180)\nprint(k)\nprint("Okuduğum kitap:", k)', ad='kitap.py',
+    sonra='<code>__init__</code> gibi <code>__str__</code> da Python’un özel adlarından biridir: biz çağırmayız, <code>print</code> çağırır. Mutlaka bir yazı <code>return</code> etmelidir.'),
+  ornek('Kütüphane: nesnenin durumu değişir',
+    'Kitap ödünç verilince durumu değişir; ödünçteki kitap ikinci kez verilemez. Metotlar nesnenin durumunu kontrol eder.',
+    'class Kitap:\n    def __init__(self, ad):\n        self.ad = ad\n        self.kimde = None\n\n    def odunc_ver(self, ogrenci):\n        if self.kimde:\n            print(self.ad, "şu an", self.kimde, "adlı öğrencide")\n        else:\n            self.kimde = ogrenci\n            print(self.ad, "→", ogrenci)\n\n    def iade_et(self):\n        print(self.ad, "iade edildi")\n        self.kimde = None\n\nk = Kitap("Simyacı")\nk.odunc_ver("Ece")\nk.odunc_ver("Can")\nk.iade_et()\nk.odunc_ver("Can")', ad='kutuphane.py',
+    sonra='<code>None</code> “henüz değer yok” demektir; <code>if self.kimde:</code> satırında <code>None</code> yanlış sayılır.'),
+  ornek('Nesneleri tutan nesne: sınıf listesi',
+    'Bir <code>Sinif</code> nesnesi, içinde <code>Ogrenci</code> nesnelerinden oluşan bir liste tutar. Büyük programlar böyle, küçük nesnelerin birleşmesiyle kurulur.',
+    'class Ogrenci:\n    def __init__(self, ad, puan):\n        self.ad = ad\n        self.puan = puan\n\nclass Sinif:\n    def __init__(self, adi):\n        self.adi = adi\n        self.ogrenciler = []\n\n    def ekle(self, ogrenci):\n        self.ogrenciler.append(ogrenci)\n\n    def ortalama(self):\n        return sum(o.puan for o in self.ogrenciler) / len(self.ogrenciler)\n\n    def birinci(self):\n        en_iyi = self.ogrenciler[0]\n        for o in self.ogrenciler:\n            if o.puan > en_iyi.puan:\n                en_iyi = o\n        return en_iyi\n\nsinif = Sinif("9-A")\nfor ad, puan in [("Ali", 70), ("Ece", 95), ("Can", 80)]:\n    sinif.ekle(Ogrenci(ad, puan))\nprint(sinif.adi, "ortalaması:", round(sinif.ortalama(), 1))\nprint("Birinci:", sinif.birinci().ad)', ad='sinif_listesi.py',
+    sonra='<code>o.puan</code>: listedeki her eleman bir nesne olduğu için özelliğine nokta ile ulaşırız. <code>birinci()</code> sayının değil <b>nesnenin</b> kendisini döndürür; adını <code>.ad</code> ile alıyoruz.'),
+  ornek('Oyun karakteri: sınırlar içinde kalan değer',
+    'Can puanı 0’ın altına düşmemeli, 100’ü geçmemeli. Bu kuralı metotların içine koyarsak programın hiçbir yerinde bozulamaz.',
+    'class Karakter:\n    def __init__(self, ad):\n        self.ad = ad\n        self.can = 100\n\n    def hasar_al(self, miktar):\n        self.can = max(0, self.can - miktar)\n\n    def iyiles(self, miktar):\n        self.can = min(100, self.can + miktar)\n\n    def yasiyor_mu(self):\n        return self.can > 0\n\nk = Karakter("Kaşif")\nk.hasar_al(30)\nk.iyiles(50)\nprint(k.ad, k.can)\nk.hasar_al(120)\nprint(k.ad, k.can, "yaşıyor" if k.yasiyor_mu() else "oyun bitti")', ad='karakter.py',
+    sonra='İyileşme 70 + 50 = 120 değil, en çok 100 olur; ağır hasar −20 değil, 0 olur. <code>min</code> ve <code>max</code> değeri sınırda tutar.'))
+
 KONUM = '<div class="box tip"><div class="lbl">Sonraki derse köprü</div>'
 def ekle(d):
     """ders sözlüğünün html'ine, varsa, “Daha fazla örnek” kutusunu köprüden önce ekler"""
