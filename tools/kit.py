@@ -49,6 +49,7 @@ def alg(lines, name='Algoritma'):
     """çalıştırılmayan düz blok: algoritma adımları, işlem önceliği çözümü"""
     return '<div class="cli alg"><div class="bar"><i></i><i></i><i></i><span>%s</span></div><pre>%s</pre></div>' % (name, E(lines.strip('\n')))
 def kendin(q, a): return box('task', 'Şimdi kendin yap', p(q) + '<details class="kkq"><summary>Çözümü göster</summary>%s</details>' % a)
+def merak(baslik, *parca): return '<details class="mrk"><summary><small>Meraklısına · isteğe bağlı bölüm</small>%s</summary><div><p class="mrkn">Bu bölüm dersin görevleri için gerekmez. Konuyu daha derin öğrenmek istersen oku; istemezsen sonraki derse geçebilirsin.</p>%s</div></details>' % (baslik, ''.join(parca))
 def sira(q, a): return '<details class="kkq"><summary><b>Sıra sende:</b> %s</summary><div>%s</div></details>' % (q, a)
 def quiz(q, opts, a, why):
     L = 'ABCD'; assert a in L[:len(opts)]

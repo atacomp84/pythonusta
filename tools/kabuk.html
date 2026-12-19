@@ -162,7 +162,7 @@ button{font:inherit;color:inherit}
 .c{font-size:16.5px}
 .c>p,.c li,.c .step>div{max-width:70ch}
 .c p{margin:0 0 14px}
-.c h2.sec{font-weight:900;font-size:26px;letter-spacing:-.015em;margin:44px 0 12px;padding-top:22px;border-top:2px solid var(--lv)}
+.c .mrk{border:1.5px dashed var(--line);border-radius:14px;margin:40px 0 14px;padding:0 16px}.mrk>summary{cursor:pointer;padding:14px 0;font-weight:900;font-size:20px;line-height:1.3;letter-spacing:-.01em}.mrk>summary small{display:block;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--lv);margin-bottom:3px}.mrk[open]{padding-bottom:8px}.mrk[open]>summary{border-bottom:1px solid var(--line);margin-bottom:6px}.mrkn{font-size:14px;opacity:.75}h2.sec{font-weight:900;font-size:26px;letter-spacing:-.015em;margin:44px 0 12px;padding-top:22px;border-top:2px solid var(--lv)}
 .c h3{font-weight:700;font-size:19.5px;margin:30px 0 10px;letter-spacing:-.005em}
 .c b{font-weight:700}
 .c code{font:400 .86em var(--mono);background:var(--code-bg);color:var(--code-ink);padding:1px 5px;border-radius:5px;white-space:normal;word-break:break-word}
@@ -538,7 +538,34 @@ details.card>div{padding:0 16px 8px}
 @media (min-width:1300px){.two{grid-template-columns:1fr 1fr;gap:18px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.side,.top,.tabs,.bottom,.actions,.pager,.sol-gate,.cli .cp,.toast{display:none!important}.shell{display:block}.view{max-width:none;padding:0}body{background:#fff}.fhead{display:flex;gap:18px;border:1px solid #ccc;padding:6px 10px;border-radius:6px;margin-bottom:10px;font-size:12px}.fq textarea{border:0;border-bottom:1px dotted #999;border-radius:0;min-height:44px}}
-/*kx*/
+.gpop{position:fixed;inset:0;z-index:65;background:rgba(8,14,20,.55);display:flex;align-items:center;justify-content:center;padding:18px}
+.gpop .gbox{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:5px solid #e0a100;border-radius:16px;max-width:440px;width:100%;padding:22px 22px 14px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.gpop h3{margin:0 0 8px;font-size:20px}.gpop p{margin:0 0 8px;line-height:1.55}
+@media print{.gpop{display:none!important}}
+.sk-kpi{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.sk-k{min-width:0}.sk-k b{white-space:normal;overflow-wrap:anywhere;font-size:clamp(19px,2vw,25px)}.sk-ring{min-width:0}.sk-ring>div{min-width:0}.supb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--lv-soft,rgba(10,126,174,.08));font-weight:700;font-size:14px}.supb button{padding:6px 12px;border-radius:9px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.supb button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.rbk{margin-top:16px}
+.rbh{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14.5px;line-height:1.55}.rbh>summary{cursor:pointer;font-weight:800;color:var(--ink)}.rbh h4{margin:12px 0 4px}.rbh ol{margin:4px 0;padding-left:22px}.rbh li{margin:3px 0}.rbh p{margin:6px 0}
+.cls h3 .delc{margin-left:auto;padding:4px 12px;font-size:13px;color:#b91c1c;border-color:#fca5a5}.cls h3 .delc:hover{background:#fee2e2}
+.spin{display:inline-block;width:.9em;height:.9em;margin-right:7px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}button[aria-busy=true]{cursor:progress;opacity:.85}
+.tdel{color:#b91c1c;border-color:#fca5a5}.tdel:hover{background:#fee2e2}
+.books{padding:7px 12px;font-size:13.5px;gap:6px;flex:none}.books svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:520px){.books{padding:6px 10px;font-size:13px}}
+@media (max-width:340px){.books .bl-l{display:none}.books{padding:6px 8px}}
+/* telefonda tablolar kart olur: her satır bir kart, her değerin üstünde sütun adı (etiketleri cardTables() başlık satırından koyar) */
+@media (max-width:640px){
+ .ptab.cardt,.ptab.cardt>tbody{display:block;width:100%}
+ .ptab.cardt tr.thr{display:none}
+ .ptab.cardt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:10px 2px;border-bottom:1px solid var(--line)}
+ .ptab.cardt td{display:block;border:0;padding:0;min-width:0;text-align:left!important;white-space:normal!important}
+ .ptab.cardt td:first-child,.ptab.cardt td.wide{grid-column:1/-1}
+ .ptab.cardt td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+ .ptab.cardt td:empty{display:none}
+ .ptab.cardt .pill-btn{white-space:normal}
+ .ptab.cardt select{max-width:100%}
+ .rp-t:not(.rs-t).cardt tr:not(.thr){display:flex;flex-wrap:wrap;align-items:flex-start}.rp-t:not(.rs-t).cardt td{width:calc(50% - 7px)}.rp-t:not(.rs-t).cardt td:first-child{width:34px}.rp-t:not(.rs-t).cardt td:nth-child(2){width:calc(100% - 48px)}.rp-t:not(.rs-t).cardt td:nth-child(2)::before{display:none}
+ .sk-tw{overflow:visible}
+ .stat{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}.stat div{padding:10px 11px}.stat b{font-size:21px}.stat small{font-size:12px;line-height:1.3;display:block}
+}
+/*cz*/.quiz.sq .ogr .ans{display:block}.quiz.sq .ogr-kilit{display:none}.ogr-yok{color:var(--bad);font-size:14px}.ogr.ogr-acik{display:block}.ogr.ogr-acik+.ogr-kilit{display:none}.czbar{border:1px dashed var(--lv);border-radius:10px;padding:8px 10px;margin:10px 0;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.czbar small{flex-basis:100%;color:var(--muted)}.czb{border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:transparent;color:inherit;cursor:pointer;font:inherit}.czb.on{background:var(--ok);border-color:var(--ok);color:#fff}.quiz.sq .opt{cursor:default}.ogr{display:none}body.ogrt .ogr{display:block}body.ogrt .ogr-kilit{display:none}.ogr-kilit{font-size:13px;color:var(--ink2);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}/*kx*/
 .kx{margin:-8px 0 22px;border:1px solid var(--line);border-left:3px solid var(--lv);border-radius:10px;background:var(--panel);padding:10px 14px 2px}
 .kx>.kxh{font-weight:700;font-size:13.5px;color:var(--lv);margin:0 0 2px}
 .kr{display:grid;grid-template-columns:minmax(0,32%) minmax(0,1fr);gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}
@@ -579,34 +606,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
 .kst{font-weight:700;margin:26px 0 -6px}.kst span{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--lv);color:#fff;font-size:13.5px;margin-right:8px}
 @media (max-width:640px){.kr{grid-template-columns:minmax(0,1fr);gap:2px}.kx{padding:10px 11px 2px}.kkh .kks{margin-left:0;width:100%}.kk{padding:12px 12px 4px}}
 @media print{details.kxm>summary{display:none}}
-/*-kx*/.gpop{position:fixed;inset:0;z-index:65;background:rgba(8,14,20,.55);display:flex;align-items:center;justify-content:center;padding:18px}
-.gpop .gbox{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-top:5px solid #e0a100;border-radius:16px;max-width:440px;width:100%;padding:22px 22px 14px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
-.gpop h3{margin:0 0 8px;font-size:20px}.gpop p{margin:0 0 8px;line-height:1.55}
-@media print{.gpop{display:none!important}}
-.sk-kpi{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.sk-k{min-width:0}.sk-k b{white-space:normal;overflow-wrap:anywhere;font-size:clamp(19px,2vw,25px)}.sk-ring{min-width:0}.sk-ring>div{min-width:0}.supb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;padding:8px 12px;border-radius:10px;background:var(--lv-soft,rgba(10,126,174,.08));font-weight:700;font-size:14px}.supb button{padding:6px 12px;border-radius:9px;border:1.5px solid var(--line2);background:var(--paper);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.supb button.pri{background:var(--ink);color:var(--paper);border-color:var(--ink)}.rbk{margin-top:16px}
-.rbh{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;font-size:14.5px;line-height:1.55}.rbh>summary{cursor:pointer;font-weight:800;color:var(--ink)}.rbh h4{margin:12px 0 4px}.rbh ol{margin:4px 0;padding-left:22px}.rbh li{margin:3px 0}.rbh p{margin:6px 0}
-.cls h3 .delc{margin-left:auto;padding:4px 12px;font-size:13px;color:#b91c1c;border-color:#fca5a5}.cls h3 .delc:hover{background:#fee2e2}
-.spin{display:inline-block;width:.9em;height:.9em;margin-right:7px;vertical-align:-1px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}button[aria-busy=true]{cursor:progress;opacity:.85}
-.tdel{color:#b91c1c;border-color:#fca5a5}.tdel:hover{background:#fee2e2}
-.books{padding:7px 12px;font-size:13.5px;gap:6px;flex:none}.books svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:520px){.books{padding:6px 10px;font-size:13px}}
-@media (max-width:340px){.books .bl-l{display:none}.books{padding:6px 8px}}
-/* telefonda tablolar kart olur: her satır bir kart, her değerin üstünde sütun adı (etiketleri cardTables() başlık satırından koyar) */
-@media (max-width:640px){
- .ptab.cardt,.ptab.cardt>tbody{display:block;width:100%}
- .ptab.cardt tr.thr{display:none}
- .ptab.cardt tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;padding:10px 2px;border-bottom:1px solid var(--line)}
- .ptab.cardt td{display:block;border:0;padding:0;min-width:0;text-align:left!important;white-space:normal!important}
- .ptab.cardt td:first-child,.ptab.cardt td.wide{grid-column:1/-1}
- .ptab.cardt td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
- .ptab.cardt td:empty{display:none}
- .ptab.cardt .pill-btn{white-space:normal}
- .ptab.cardt select{max-width:100%}
- .rp-t:not(.rs-t).cardt tr:not(.thr){display:flex;flex-wrap:wrap;align-items:flex-start}.rp-t:not(.rs-t).cardt td{width:calc(50% - 7px)}.rp-t:not(.rs-t).cardt td:first-child{width:34px}.rp-t:not(.rs-t).cardt td:nth-child(2){width:calc(100% - 48px)}.rp-t:not(.rs-t).cardt td:nth-child(2)::before{display:none}
- .sk-tw{overflow:visible}
- .stat{grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}.stat div{padding:10px 11px}.stat b{font-size:21px}.stat small{font-size:12px;line-height:1.3;display:block}
-}
-/*cz*/.quiz.sq .ogr .ans{display:block}.quiz.sq .ogr-kilit{display:none}.ogr-yok{color:var(--bad);font-size:14px}.ogr.ogr-acik{display:block}.ogr.ogr-acik+.ogr-kilit{display:none}.czbar{border:1px dashed var(--lv);border-radius:10px;padding:8px 10px;margin:10px 0;font-size:13.5px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.czbar small{flex-basis:100%;color:var(--muted)}.czb{border:1px solid var(--line);border-radius:8px;padding:4px 10px;background:transparent;color:inherit;cursor:pointer;font:inherit}.czb.on{background:var(--ok);border-color:var(--ok);color:#fff}.quiz.sq .opt{cursor:default}.ogr{display:none}body.ogrt .ogr{display:block}body.ogrt .ogr-kilit{display:none}.ogr-kilit{font-size:13px;color:var(--ink2);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:10px 0}</style>
+/*-kx*/</style>
 </head>
 <body>
 <div class="shell" id="shell">
@@ -617,7 +617,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 43</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 49</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
