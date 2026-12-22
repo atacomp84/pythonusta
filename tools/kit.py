@@ -8,7 +8,16 @@ def box(k, lbl, body): return '<div class="box %s"><div class="lbl">%s</div>%s</
 def tip(l, b): return box('tip', l, b)
 def life(b): return box('life', 'Gerçek hayattan', b)
 def warn(b): return box('warn', 'Dikkat — sık yapılan hata', b)
-def gorev(b): return box('task', 'Görev', b)
+def gorev(b):
+    """“Görev: (1) … (2) … (3) …” metnini numaralı listeye çevirir."""
+    import re
+    par = re.split(r'\((\d)\)\s+', b)
+    if len(par) >= 5 and par[1] == '1':
+        giris = par[0].strip(); mad = [x.strip() for x in par[2::2]]
+        if giris in ('Görev:', 'Görev'): giris = ''
+        elif giris.startswith('Görev:'): giris = giris[6:].strip()
+        return box('task', 'Görev', (p(giris) if giris else '') + ol(*mad))
+    return box('task', 'Görev', b)
 def ara(b): return box('verify', 'Ara kontrol', b)
 def geldik(b): return box('tip', 'Buraya nasıl geldik?', b)
 def kopru(b): return box('tip', 'Sonraki derse köprü', b)
