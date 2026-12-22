@@ -7,9 +7,10 @@ SRC = os.path.join(HERE, 'kabuk.html')   # PT Usta kabuğunun içeriği boşalt�
 OUT = os.path.join(HERE, '..', 'index.html')
 import kit, s1, s2, s3, s4, s5, s6, s7, al, s4ek, s5ek, td_a, td_b, ekler, fg, fg_s1, fg_ornek, ornek_ek
 SEVIYELER = [s1.SEVIYE, s2.SEVIYE, s3.SEVIYE, s4.SEVIYE, s5.SEVIYE, s6.SEVIYE, s7.SEVIYE]
-SURUM = 37
+SURUM = 38
 
 D = {'levels': [], 'foys': [], 'cmd': '', 'ekler': [], 's6labs': [], 'labs13': [], 'practice': [], 'odev': {}, 'odev_sinav': {}}
+KONU = json.load(open(os.path.join(HERE, 'konu.json'), encoding='utf-8'))   # föy sorusu → [ders, o bölümde geçen metin]
 nums = set(); foys = []; SIRA = []
 EKO = dict(al.EK); EKO.update(s4ek.EK4); EKO.update(s5ek.EK5)
 for S in SEVIYELER:
@@ -19,8 +20,11 @@ for S in SEVIYELER:
         assert d['num'] not in nums, d['num']; nums.add(d['num']); SIRA.append(d['num'])
         if o: o = dict(o); o['g'] = list(o['g']) + EKO.get(d['num'], []); D['odev'][d['num']] = o
         if 'foy' in d: foys.append(d['foy']); d['sol_html'] = kit.ogretmene(d['sol_html'], 'Föy çözümü')
+        if 'foy' in d:
+            d['kn'] = KONU.pop(d['num']); assert len(d['kn']) == d['foy_html'].count('class="fq"'), ('konu.json soru sayısı', d['num'])
         L['lessons'].append(d)
     D['levels'].append(L)
+assert not KONU, ('konu.json fazla ders', list(KONU))
 TUM = al.A + s4ek.A4 + s5ek.A5 + td_a.TD + td_b.TD
 assert len({s['id'] for s in TUM}) == len(TUM), 'alıştırma seti kimliği tekrar ediyor'
 assert {s['lesson'] for s in TUM} == nums, ('alıştırması olmayan ya da fazla ders', nums ^ {s['lesson'] for s in TUM})
