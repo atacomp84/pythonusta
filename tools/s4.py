@@ -137,7 +137,7 @@ d44 = mk('4.4', 'break, continue ve while True', [
  ft='break ve continue', amac='Döngüyü break ile bitirmek, continue ile tur atlamak ve while True ile menü döngüsü kurmak.', dk=35,
  adimlar=['1’den 20’ye sayarken 12’ye gelince duran döngüyü yaz.', '1’den 15’e kadar 5’in katlarını atlayarak yazdır.', '<code>while True</code> ile kullanıcı “çıkış” yazana kadar ad sor ve her ada “Merhaba” de.', 'Üç deneme hakkı veren parola programını yaz.', 'Şu döngünün ekrana yazdığı son sayıyı tahmin et: <code>for i in range(6):</code> ⏎ <code>if i == 3: break</code> ⏎ <code>print(i)</code> → son yazılan sayı: ........'],
  sorular=['break ile continue arasındaki fark nedir?', 'while True döngüsünden nasıl çıkılır?'],
- solcode='for i in range(1, 21):\n    if i == 12:\n        break\n    print(i, end=" ")\nprint()\nfor i in range(1, 16):\n    if i % 5 == 0:\n        continue\n    print(i, end=" ")\nprint()\nwhile True:\n    ad = input("Ad (çıkış): ").strip().lower()\n    if ad == "çıkış":\n        break\n    print("Merhaba", ad)', solinp=['ali', 'çıkış'],
+ solcode='for i in range(1, 21):\n    if i == 12:\n        break\n    print(i, end=" ")\nprint()\nfor i in range(1, 16):\n    if i % 5 == 0:\n        continue\n    print(i, end=" ")\nprint()\nwhile True:\n    ad = input("Ad (çıkış): ").strip().lower()\n    if ad == "çıkış":\n        break\n    print("Merhaba", ad)\n# 4. adım: üç deneme hakkı\nhak = 3\nwhile hak > 0:\n    parola = input("Parola: ")\n    if parola == "1234":\n        print("Giriş başarılı")\n        break\n    hak -= 1\n    print("Yanlış parola, kalan hak:", hak)\nif hak == 0:\n    print("Hakkın bitti")', solinp=['ali', 'çıkış', '1111', '1234'],
  cevaplar=['break döngüyü bitirir; continue yalnızca o turu atlar.', 'İçindeki bir if koşulu sağlandığında break ile.'],
  odev=['Kullanıcı negatif sayı girene kadar sayı alıp en büyüğünü bulan programı yaz.', 'Menülü hesap makinesi: kullanıcı “q” yazana kadar işlem yapsın.', 'Bir sayının asal olup olmadığını break kullanarak bul ve 1–50 arasındaki asalları listele.'])
 
@@ -148,7 +148,7 @@ d45 = mk('4.5', 'İç İçe Döngüler', [
   life('Saat gibi düşün: akrep bir adım atana kadar yelkovan tam tur atar. Dıştaki döngü akrep, içteki yelkovan.'),
   kst(1, 'Yıldızlardan dikdörtgen'),
   py('for satir in range(3):\n    for sutun in range(6):\n        print("*", end=" ")\n    print()', name='dikdortgen.py'),
-  p('İçteki döngü yıldızları <b>aynı satıra</b> dizer (<code>end=" "</code>); o bitince girintisi dış döngü hizasında olan boş <code>print()</code> alt satıra geçirir.'),
+  p('İçteki döngü yıldızları <b>aynı satıra</b> dizer (<code>end=" "</code>); o bitince, içteki <code>for</code> ile aynı hizada duran (yani dış döngünün bloğundaki) boş <code>print()</code> alt satıra geçirir.'),
   kst(2, 'Üçgen'),
   py('for satir in range(1, 6):\n    for sutun in range(satir):\n        print("*", end=" ")\n    print()', name='ucgen.py'),
   p('İçteki döngünün tur sayısı dıştaki değişkene bağlandı: 1. satırda 1, 5. satırda 5 yıldız.'),
@@ -171,7 +171,7 @@ d45 = mk('4.5', 'İç İçe Döngüler', [
  adimlar=['4 satır, 8 sütunluk <code>#</code> dikdörtgeni yazdır.', '6 satırlık yıldız üçgeni yazdır.', '2’den 5’e kadar sayıların çarpım tablolarını yazdır.', 'İki zarın toplamının 7 olduğu bütün durumları yazdır. Kaç durum var? ........', 'Dış 3, iç 4 turluk bir döngüde içteki satır kaç kez çalışır? ........'],
  sorular=['Dıştaki döngü bir tur attığında içteki ne yapar?', 'Alt satıra geçiren print() nereye yazılır?'],
  solcode='for s in range(4):\n    for k in range(8):\n        print("#", end="")\n    print()\nsay = 0\nfor a in range(1, 7):\n    for b in range(1, 7):\n        if a + b == 7:\n            print(a, b)\n            say += 1\nprint("Durum sayısı:", say)',
- cevaplar=['Baştan sona bütün turlarını tamamlar.', 'İç döngünün dışına, dış döngünün içine (dış döngü hizasında girintili).'],
+ cevaplar=['Baştan sona bütün turlarını tamamlar.', 'İç döngünün dışına, dış döngünün içine (içteki for ile aynı hizada).'],
  odev=['Yıldızlardan piramit yazdır (boşluklarla ortalanmış).', '1–100 arasındaki asal sayıları iç içe döngüyle bul.', '1–20 arasında a² + b² = c² eşitliğini sağlayan üçlüleri bul.'])
 
 d46 = mk('4.6', 'Uygulama: Sayı Tahmin Oyunu', [

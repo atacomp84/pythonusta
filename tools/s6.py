@@ -147,7 +147,7 @@ d65 = mk('6.5', 'Gömülü Fonksiyonlar', [
   h3('1. adım: sayılarla'),
   py('print(abs(-7))\nprint(round(3.14159, 2))\nprint(round(7.5), round(8.5))\nprint(pow(2, 10))\nprint(divmod(17, 5))', name='sayi.py'),
   tw(['Fonksiyon', 'Ne verir?'], [['<code>abs(x)</code>', 'Mutlak değer.'], ['<code>round(x, n)</code>', 'n basamağa yuvarlar; n yoksa tam sayıya.'], ['<code>pow(a, b)</code>', 'a üzeri b (<code>a ** b</code> ile aynı).'], ['<code>divmod(a, b)</code>', '(bölüm, kalan) demeti.']]),
-  p('<code>round(8.5)</code> 8 verdi: Python tam ortadaki sayıları <b>çift</b> olana yuvarlar. Para hesabında gösterim için <code>f"{x:.2f}"</code> kullanmak daha güvenlidir.'),
+  p('<code>round(8.5)</code> 8 verdi: Python tam ortadaki sayıları <b>çift</b> olana yuvarlar. Bir tutarı ekranda iki basamakla göstermek için <code>f"{x:.2f}"</code> kullanılır.'),
   h3('2. adım: tür dönüşümleri'),
   py('print(int("42") + 1, float("3.5"), str(42) + "!")\nprint(bool(0), bool(5), bool(""), bool("a"))\nprint(list("abc"), tuple([1, 2]), list(range(5)))', name='tur.py'),
   p('<code>bool()</code> bir değerin True mu False mu sayıldığını gösterir: 0, boş yazı ve boş liste False sayılır; geri kalan her şey True sayılır. Bu yüzden <code>if liste:</code> “liste boş değilse” demektir.'),
