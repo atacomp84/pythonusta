@@ -41,3 +41,4 @@
 - **Henüz yok:** kendi logosu bu depoda (şimdilik PT Usta simgeleri). Turtle çizimleri ve iki dosyalı modül örneği kurulu Python'da denenmedi; IDLE adımları bilgiden yazıldı.
 - **Dil:** Kullanıcıyla Türkçe konuş; arayüz ve içerik Türkçe.
 - **Sürüm 33:** “Sıra sende” cevapları öğretmen çözümlerine taşındı: `kit.sira()` cevabı `ogr sr` kutusuna koyar, `build.py` `_ayir_sira` ile grup `sira-<seviye>-<ders>` verir (proje çözümlerinden ayrı). “Şimdi kendin yap” çözümleri açık kalır. Çözüm kodu bu sürümde değişti.
+- **Sürüm 35 (anlatım taraması):** bütün derslerin anlatım metni ve föy adımları kesik anlatım için tarandı; 104 paragraf/kutu ve 66 föy adımı bağlı, nedenini söyleyen tam cümlelerle yeniden yazıldı. Kodlar, tablolar, testler, çözümler değişmedi (çözüm kodu aynı). `gorev(...)` kutularındaki “(1) … (2) … (3)” görev listeleri bilerek bırakıldı. Yeni metin yazarken aynı üslup: yüklemsiz not cümlesi, “Etiket: ….” biçimi ve noktalı virgül zinciri yok.

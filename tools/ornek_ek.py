@@ -53,7 +53,7 @@ E['4.3'] = kutu(
     'for i in range(1, 21):\n    if i % 15 == 0:\n        print("FizzBuzz")\n    elif i % 3 == 0:\n        print("Fizz")\n    elif i % 5 == 0:\n        print("Buzz")\n    else:\n        print(i)', ad='fizzbuzz.py',
     sonra='<code>i % 15</code> sorusunu en alta koyarsan 15 hiçbir zaman “FizzBuzz” olmaz, çünkü önce <code>i % 3 == 0</code> doğru çıkar.'),
   ornek('0–1000 arasında 9’a bölünenler',
-    'İki yol: her sayıyı <code>%</code> ile sınamak ya da doğrudan 9’ar 9’ar saymak. İkisi aynı sonucu verir.',
+    'Bunu iki yoldan yapabilirsin: ya her sayıyı <code>%</code> ile sınarsın ya da doğrudan 9’ar 9’ar sayarsın. İkisi de aynı sonucu verir.',
     'adet = 0\ntoplam = 0\nfor i in range(0, 1001):\n    if i % 9 == 0:\n        adet += 1\n        toplam += i\nprint("1. yol:", adet, "sayı, toplamı", toplam)\n\nadet = 0\nfor i in range(0, 1001, 9):\n    adet += 1\nprint("2. yol:", adet, "sayı")\nprint("Son üç:", i - 18, i - 9, i)', ad='dokuz.py',
     sonra='İkinci yol 1001 tur yerine 112 tur döner: aynı işi daha az adımda yapmak da algoritma düşüncesidir.'),
   ornek('Permütasyon P(n, r)',
@@ -74,10 +74,10 @@ E['5.8'] = kutu(ornek('Adam asmaca',
     'Bilinen harfleri bir <b>küme</b>de tutuyoruz: aynı harf iki kez söylense de bir kez sayılır ve “bu harf var mı?” sorusu hızlıdır. Kelime, kümedeki harflerle tamamen açılınca oyun biter.',
     'kelime = "python"\nbilinen = set()\nhak = 6\nwhile hak > 0:\n    gorunen = ""\n    for h in kelime:\n        if h in bilinen:\n            gorunen += h\n        else:\n            gorunen += "_"\n    print(gorunen, "| hak:", hak)\n    if "_" not in gorunen:\n        print("Kazandın!")\n        break\n    harf = input("Harf: ").lower()\n    if harf in bilinen:\n        print("Bunu zaten söyledin.")\n    elif harf in kelime:\n        bilinen.add(harf)\n    else:\n        hak -= 1\n        print("Yok!")\nelse:\n    print("Kaybettin. Kelime:", kelime)',
     inp=['p', 'a', 'o', 'o', 'n', 't', 'y', 'h'], ad='adam_asmaca.py',
-    sonra='Kelimeyi listeden rastgele seçmek için Ders 6.6’daki <code>random.choice(["python", "liste", "sozluk"])</code> kullanılır. <code>while … else</code>: döngü <code>break</code> olmadan biterse <code>else</code> çalışır.'))
+    sonra='Kelimeyi listeden rastgele seçmek için Ders 6.6’daki <code>random.choice(["python", "liste", "sozluk"])</code> kullanılır. Programın sonundaki <code>while … else</code> yapısında <code>else</code>, döngü <code>break</code> olmadan biterse çalışır; yani haklar tükenince “Kaybettin” yazılır.'))
 
 E['5.9'] = kutu(ornek('İç içe listeyi düzleştirmek',
-    'Şubelerin not listeleri tek listede birleşsin. İç içe iki döngü: dıştaki şubeleri, içteki notları dolaşır.',
+    'Şubelerin not listelerini tek bir listede birleştirmek istiyoruz. Bunun için iç içe iki döngü kurarız: dıştaki döngü şubeleri, içteki döngü o şubenin notlarını dolaşır.',
     'subeler = [[70, 85], [90], [55, 60, 100]]\nduz = []\nfor sube in subeler:\n    for puan in sube:\n        duz.append(puan)\nprint(duz)\nprint("Ortalama:", sum(duz) / len(duz))\n\n# aynı iş liste üreteciyle (Ders 5.10)\nprint([puan for sube in subeler for puan in sube])', ad='duzlestir.py',
     sonra='<code>duz += sube</code> da olurdu; ama <code>duz.append(sube)</code> yazarsan listenin içine liste eklersin, düzleşmez.'))
 
@@ -85,7 +85,7 @@ E['6.6'] = kutu(
   ornek('Dereceyi radyan ve grada çevirmek',
     'Tam açı 360 derece = 2π radyan = 400 grad. <code>math</code> modülünde dönüşüm hazırdır; grad için orantı kurarız.',
     'import math\n\ndef donustur(derece):\n    radyan = math.radians(derece)\n    grad = derece * 400 / 360\n    return radyan, grad\n\nfor d in (90, 180, 45):\n    r, g = donustur(d)\n    print(f"{d} derece = {r:.4f} radyan = {g:.1f} grad")', ad='aci.py',
-    sonra='<code>math.radians(d)</code>, <code>d * math.pi / 180</code> ile aynıdır. Geri çevirmek için <code>math.degrees()</code>.'),
+    sonra='<code>math.radians(d)</code>, <code>d * math.pi / 180</code> ile aynıdır. Radyanı dereceye geri çevirmek için <code>math.degrees()</code> kullanılır.'),
   ornek('Eğik atış',
     'Top 30 m/s hızla, yatayla 45° açıyla atılıyor. Konum <code>x = v·cos(α)·t</code>, <code>y = v·sin(α)·t − g·t²/2</code>. Top yere düşene kadar her yarım saniyede konumu ve en yüksek noktayı bulalım.',
     'import math\n\nv, aci, g = 30, 45, 9.8\nvx = v * math.cos(math.radians(aci))\nvy = v * math.sin(math.radians(aci))\nt = 0.0\nen_yuksek = 0\nwhile True:\n    x = vx * t\n    y = vy * t - g * t ** 2 / 2\n    if y < 0:\n        break\n    en_yuksek = max(en_yuksek, y)\n    print(f"t={t:3.1f}  x={x:5.1f} m  y={y:5.1f} m")\n    t += 0.5\nprint(f"En yüksek nokta ≈ {en_yuksek:.1f} m")\nprint(f"Formülle: {vy ** 2 / (2 * g):.1f} m, menzil: {2 * vx * vy / g:.1f} m")', ad='atis.py',
