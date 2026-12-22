@@ -598,7 +598,8 @@ details.kxc>summary small{margin-left:auto;font-weight:400;font-size:12.5px;colo
 .kk .kg{margin:0 0 10px}.kk p.kh{font-size:.94em;color:var(--warn-i);background:var(--warn);border:1px solid var(--warn-b);border-radius:8px;padding:6px 10px}
 details.kkq{border:1px solid var(--task-b);background:var(--task);border-radius:10px;margin:2px 0 10px}
 details.kkq>summary{cursor:pointer;padding:9px 12px;line-height:1.5}details.kkq>summary b{color:var(--task-i)}
-details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{border-bottom:1px solid var(--task-b);margin-bottom:9px}
+details.kkq>div{padding:0 12px 10px;line-height:1.55}
+.kkq>.ogr-kilit{margin:0 12px 10px}details.kkq[open]>summary{border-bottom:1px solid var(--task-b);margin-bottom:9px}
 .kx.kxp{border-left-color:var(--life-i,#9a7b22);background:var(--life)}.kx.kxp>.kxh{color:var(--life-i,#9a7b22)}
 .kx .kxn{margin:4px 0 8px;font-size:.95em;line-height:1.55}
 .cli.pv{opacity:.92}.cli.pv .bar span{color:#e0c27a}
@@ -618,7 +619,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}details.kkq[open]>summary{b
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 55</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 56</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -733,7 +734,7 @@ function czBars(root){
   var seen={}; $$('.ogr[data-g]',root).forEach(function(e){ var g=e.getAttribute('data-g'); if(seen[g]) return; seen[g]=1;
     if($('.czbar[data-g="'+g+'"]',document.getElementById('view')||document)) return;
     var b=document.createElement('div'); b.className='czbar'; b.setAttribute('data-g',g); b.innerHTML=czBarHtml(g);
-    var card=e.closest('details.card'), at=e.closest('.exq')||e;
+    var card=e.closest('details.card'), at=e.closest('.exq')||e.closest('details.kkq')||e;
     if(card&&/^ek-/.test(g)){ var sm=$('summary',card); sm.parentNode.insertBefore(b,sm.nextSibling) } else at.parentNode.insertBefore(b,at) });
 }
 document.addEventListener('click',async function(ev){ var t=ev.target.closest&&ev.target.closest('.czb'); if(!t||t.disabled) return;

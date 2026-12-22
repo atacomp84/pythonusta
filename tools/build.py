@@ -7,7 +7,7 @@ SRC = os.path.join(HERE, 'kabuk.html')   # PT Usta kabuğunun içeriği boşalt�
 OUT = os.path.join(HERE, '..', 'index.html')
 import kit, s1, s2, s3, s4, s5, s6, s7, al, s4ek, s5ek, td_a, td_b, ekler, fg, fg_s1, fg_ornek, ornek_ek
 SEVIYELER = [s1.SEVIYE, s2.SEVIYE, s3.SEVIYE, s4.SEVIYE, s5.SEVIYE, s6.SEVIYE, s7.SEVIYE]
-SURUM = 32
+SURUM = 33
 
 D = {'levels': [], 'foys': [], 'cmd': '', 'ekler': [], 's6labs': [], 'labs13': [], 'practice': [], 'odev': {}, 'odev_sinav': {}}
 nums = set(); foys = []; SIRA = []
@@ -54,17 +54,22 @@ def _ayir(x, g):
     def f(m):
         k = hashlib.sha1((g + '|' + m.group(1)).encode('utf-8')).hexdigest()[:16]; CZ[k] = m.group(1); CZG[k] = g
         return '<div class="ogr" data-cz="%s" data-g="%s">Çözüm yükleniyor…</div><!--/ogr-->' % (k, g)
-    return re.sub(r'<div class="ogr">(.*?)</div><!--/ogr-->', f, x, flags=re.S) if isinstance(x, str) else x
+    return re.sub(r'<div class="ogr(?: sr)?">(.*?)</div><!--/ogr-->', f, x, flags=re.S) if isinstance(x, str) else x
+def _ayir_sira(x, g):
+    """“Sıra sende” cevapları (kit.sira → 'ogr sr'): proje çözümlerinden ayrı grup (sira-S-D)"""
+    return re.sub(r'<div class="ogr sr">.*?</div><!--/ogr-->', lambda m: _ayir(m.group(0), g), x, flags=re.S) if isinstance(x, str) else x
 for L in D['levels']:
     SINAVK[str(L['n'])] = re.findall(r'class="quiz sq" data-k="(.)"', L['exam'])
     L['exam'] = _ayir(re.sub(r' data-k="."', '', L['exam']), 'sinav-%d' % L['n'])
     for d in L['lessons']:
         if d.get('sol_html'): d['sol_html'] = _ayir(d['sol_html'], 'foy-%d' % d['foy'])
+        for _a in ('html', 'ex'):
+            if d.get(_a): d[_a] = _ayir_sira(d[_a], 'sira-' + d['num'].replace('.', '-'))
         d['html'] = _ayir(d['html'], 'proje-' + d['num'])
 for e in D['ekler']: e['html'] = _ayir(e['html'], e['id'] if e['id'].startswith('ek-') else 'ek-' + e['id'])
 D['czk'] = sorted(CZ)
 _dj = json.dumps(D, ensure_ascii=False)
-assert 'class="ogr">' not in _dj, 'sayfada çözüm kaldı (yeni bir yerde ogretmene() kullanıldıysa build.py _ayir listesine ekle)'
+assert 'class="ogr">' not in _dj and 'class="ogr sr">' not in _dj, 'sayfada çözüm kaldı (yeni bir yerde ogretmene() kullanıldıysa build.py _ayir listesine ekle)'
 os.makedirs(os.path.join(HERE, '..', 'cozum'), exist_ok=True)
 json.dump({'app': 'py', 'surum': SURUM, 'rows': [{'k': k, 'g': CZG[k], 'h': v} for k, v in sorted(CZ.items())]}, open(os.path.join(HERE, '..', 'cozum', 'pyusta-cozumler.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 json.dump({'sinav': SINAVK}, open(os.path.join(HERE, '..', 'cozum', 'pdf-ek.json'), 'w', encoding='utf-8'), ensure_ascii=False)
