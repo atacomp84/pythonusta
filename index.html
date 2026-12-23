@@ -6,11 +6,11 @@
 <title>Python Usta — Python Eğitim Kitabı</title>
 <meta name="author" content="Atakan Üçler">
 <meta name="copyright" content="© 2026 Atakan Üçler · Tüm hakları saklıdır.">
-<link rel="canonical" href="https://ptusta.netlify.app/">
+<link rel="canonical" href="https://atapedia.com/python/">
 <meta property="og:title" content="Python Usta — Python Eğitim Kitabı">
 <meta property="og:description" content="Python ile sıfırdan programlama: bol örnekli dersler, atölye föyleri, çözümler ve seviye sınavları.">
-<meta property="og:url" content="https://ptusta.netlify.app/">
-<meta property="og:image" content="https://ptusta.netlify.app/icon-512.png">
+<meta property="og:url" content="https://atapedia.com/python/">
+<meta property="og:image" content="https://atapedia.com/python/icon-512.png">
 <meta name="description" content="Python ile sıfırdan programlama: bol örnekli dersler, atölye föyleri, çözümler ve seviye sınavları.">
 <meta name="theme-color" content="#13202c">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -638,7 +638,7 @@ details.kkq>div{padding:0 12px 10px;line-height:1.55}
     <nav class="navx" id="navx"></nav>
     <nav id="lvnav"></nav>
     <div style="height:40px"></div>
-  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 40</span></p></aside>
+  <label class="tmode" style="display:none"><input type="checkbox" id="tmodeCb"> Öğretmen modu (ödev ver)</label><p class="copyr">© 2026 Atakan Üçler · Tüm hakları saklıdır.<br><span id="appv">sürüm 41</span></p></aside>
   <div class="main">
     <header class="top">
       <button class="ib menu-btn" id="menuBtn" aria-label="İçindekiler panelini aç veya kapat" aria-controls="side" aria-expanded="true" title="İçindekiler (Ctrl+B)"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -1347,7 +1347,7 @@ async function accSignOut(){ try{ await ACC.sb.auth.signOut() }catch(e){} PROG.o
 function vUser(u){ return /^[a-z0-9._]{3,20}$/.test(u) }
 function accPage(){
   lvColor(null); crumb([['Ana sayfa','#ana-sayfa'],['Hesabım']]);
-  if(!ACCOUNTS){ view.innerHTML='<header class="lhead"><h1>Hesabım</h1></header><p>Hesaplar yalnızca <a href="https://ptusta.netlify.app">ptusta.netlify.app</a> adresinde çalışır.</p>'; view.className='view'; return }
+  if(!ACCOUNTS){ view.innerHTML='<header class="lhead"><h1>Hesabım</h1></header><p>Hesaplar yalnızca <a href="https://atapedia.com">atapedia.com</a> adresinde çalışır.</p>'; view.className='view'; return }
   if(ACC.failed||!ACC.ready){ gatePage(); return }
   var p=ACC.profile;
   if(ACC.user){

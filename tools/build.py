@@ -7,7 +7,7 @@ SRC = os.path.join(HERE, 'kabuk.html')   # PT Usta kabuğunun içeriği boşalt�
 OUT = os.path.join(HERE, '..', 'index.html')
 import kit, s1, s2, s3, s4, s5, s6, s7, al, s4ek, s5ek, td_a, td_b, ekler, fg, fg_s1, fg_ornek, ornek_ek
 SEVIYELER = [s1.SEVIYE, s2.SEVIYE, s3.SEVIYE, s4.SEVIYE, s5.SEVIYE, s6.SEVIYE, s7.SEVIYE]
-SURUM = 40
+SURUM = 41
 
 D = {'levels': [], 'foys': [], 'cmd': '', 'ekler': [], 's6labs': [], 'labs13': [], 'practice': [], 'odev': {}, 'odev_sinav': {}}
 KONU = json.load(open(os.path.join(HERE, 'konu.json'), encoding='utf-8'))   # föy sorusu → [ders, o bölümde geçen metin]
@@ -136,6 +136,7 @@ btn.disabled=false},function(e){o.className='pyo err';o.querySelector('pre').tex
 function arm(){document.querySelectorAll('.cli.py').forEach(function(b){if(b.dataset.py)return;b.dataset.py=1;var pre=b.querySelector('pre');pre.contentEditable='plaintext-only';if(pre.contentEditable!=='plaintext-only')pre.contentEditable='true';pre.spellcheck=false;
 var btn=document.createElement('button');btn.className='pyrun';btn.type='button';btn.textContent='▶ Çalıştır';btn.onclick=function(){run(b,btn)};var bar=b.querySelector('.bar');bar.style.display='flex';bar.style.alignItems='center';bar.appendChild(btn)})}
 new MutationObserver(arm).observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',arm)})();</script>'''
+assert h.count('https://atapedia.com/packet-tracer/') == 3; h = h.replace('https://atapedia.com/packet-tracer/', 'https://atapedia.com/python/')   # canonical ve og adresleri
 h = h.replace('</head>', CSS + '</head>', 1); i = h.rfind('</body>'); h = h[:i] + JS + h[i:]
 open(OUT, 'w', encoding='utf-8').write(h)
 print('pythonusta/index.html yazıldı:', len(h), '| seviye', len(SEVIYELER), 'ders', nl, 'föy', nf, 'ödev', sum(len(o['g']) for o in D['odev'].values()), 'alıştırma', NAL, '| PT kalıntısı:', h.count('Packet Tracer'), h.count('ptusta'))

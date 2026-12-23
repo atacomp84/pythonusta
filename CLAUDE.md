@@ -47,3 +47,4 @@
 - **Sürüm 38:** föy sorularında “Konusuna git” bağlantısı ve derste “Föye dön” düğmesi (kabuk: PT Usta sürüm 66). Eşleme `tools/konu.json`: her ders için soru başına `[ders no, o bölümde aynen geçen metin parçası]`. Ders metni ya da föy sorusu değişirse güncelle.
 - **Sürüm 39:** “Sınıflarım” sayfasında açılır kapanır sınıflar (kabuk: PT Usta sürüm 70).
 - **Sürüm 40:** artı/eksi kodu (kabuk: PT Usta sürüm 71, göç 19).
+- **Sürüm 41:** kabuktaki eski Netlify adresi atapedia.com oldu (kabuk: PT Usta sürüm 72).
