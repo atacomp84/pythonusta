@@ -46,3 +46,4 @@
 - **Sürüm 37:** `gorev('Görev: (1) … (2) …')` metinleri `kit.gorev` içinde otomatik numaralı listeye (`ol.num`) çevrilir; kaynakta yazım aynı kalır. Föy adımlarındaki nokta nokta boşluklar kabuktan gelen özellikle yazı kutusu olur (PT Usta sürüm 64).
 - **Sürüm 38:** föy sorularında “Konusuna git” bağlantısı ve derste “Föye dön” düğmesi (kabuk: PT Usta sürüm 66). Eşleme `tools/konu.json`: her ders için soru başına `[ders no, o bölümde aynen geçen metin parçası]`. Ders metni ya da föy sorusu değişirse güncelle.
 - **Sürüm 39:** “Sınıflarım” sayfasında açılır kapanır sınıflar (kabuk: PT Usta sürüm 70).
+- **Sürüm 40:** artı/eksi kodu (kabuk: PT Usta sürüm 71, göç 19).
