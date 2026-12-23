@@ -49,3 +49,4 @@
 - **Sürüm 40:** artı/eksi kodu (kabuk: PT Usta sürüm 71, göç 19).
 - **Sürüm 41:** kabuktaki eski Netlify adresi atapedia.com oldu (kabuk: PT Usta sürüm 72).
 - **Sürüm 42:** artı/eksi penceresinde “Kod belirle” uyarısı (kabuk: PT Usta sürüm 73).
+- **Sürüm 43:** artı/eksi kodunda yanlış “Kaydedilemedi” uyarısı düzeltildi (kabuk: PT Usta sürüm 74).
