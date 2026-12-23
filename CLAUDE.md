@@ -48,3 +48,4 @@
 - **Sürüm 39:** “Sınıflarım” sayfasında açılır kapanır sınıflar (kabuk: PT Usta sürüm 70).
 - **Sürüm 40:** artı/eksi kodu (kabuk: PT Usta sürüm 71, göç 19).
 - **Sürüm 41:** kabuktaki eski Netlify adresi atapedia.com oldu (kabuk: PT Usta sürüm 72).
+- **Sürüm 42:** artı/eksi penceresinde “Kod belirle” uyarısı (kabuk: PT Usta sürüm 73).
