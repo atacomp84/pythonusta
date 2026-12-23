@@ -51,3 +51,4 @@
 - **Sürüm 42:** artı/eksi penceresinde “Kod belirle” uyarısı (kabuk: PT Usta sürüm 73).
 - **Sürüm 43:** artı/eksi kodunda yanlış “Kaydedilemedi” uyarısı düzeltildi (kabuk: PT Usta sürüm 74).
 - **Sürüm 44:** Hesabım’da “Artı / eksi kodu” kartı (kabuk: PT Usta sürüm 75).
+- **Sürüm 45:** “Kodumu unuttum” (kabuk: PT Usta sürüm 76, göç 20).
