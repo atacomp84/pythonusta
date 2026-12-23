@@ -45,3 +45,4 @@
 - **Sürüm 36 (içerik düzeltmeleri):** 2.2 kendin yap (18 ve 12), 5.2 örnek numaraları, 5.1 `kelime[0] = "h"`, 3.4 föyüne eşik puanları, 3.5 ve 4.4 föy çözümlerine eksik adımlar, 4.5 `print()` hizası, 5.5 “kopya” yerine “geçici ad”, 4.7 testi, 6.5 ve 7.5 ifadeleri. Föy çözümleri değiştiği için **çözüm kodu yenilendi**.
 - **Sürüm 37:** `gorev('Görev: (1) … (2) …')` metinleri `kit.gorev` içinde otomatik numaralı listeye (`ol.num`) çevrilir; kaynakta yazım aynı kalır. Föy adımlarındaki nokta nokta boşluklar kabuktan gelen özellikle yazı kutusu olur (PT Usta sürüm 64).
 - **Sürüm 38:** föy sorularında “Konusuna git” bağlantısı ve derste “Föye dön” düğmesi (kabuk: PT Usta sürüm 66). Eşleme `tools/konu.json`: her ders için soru başına `[ders no, o bölümde aynen geçen metin parçası]`. Ders metni ya da föy sorusu değişirse güncelle.
+- **Sürüm 39:** “Sınıflarım” sayfasında açılır kapanır sınıflar (kabuk: PT Usta sürüm 70).
